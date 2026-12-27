@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import DemoLink from "@/components/DemoLink";
 import HowScene from "@/components/HowScene";
 import ScrollButton from "@/components/ScrollButton";
 import SiteEffects from "@/components/SiteEffects";
@@ -25,9 +25,7 @@ export default function HowPage() {
             {lead}
           </p>
           <div className="actions fade" style={{ animationDelay: ".45s" }}>
-            <Link className="btn btn-p" href="/demo">
-              Book a demo
-            </Link>
+            <DemoLink />
             <ScrollButton>Walk the stages</ScrollButton>
           </div>
         </div>
@@ -83,9 +81,7 @@ export default function HowPage() {
               Get started
             </div>
             <h2>See your own project in a demo.</h2>
-            <Link className="btn btn-p" href="/demo">
-              Book a demo
-            </Link>
+            <DemoLink />
           </div>
         </div>
       </section>

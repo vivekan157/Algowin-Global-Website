@@ -6,9 +6,9 @@ export const company = {
   name: "Algowin",
   line: "Telecom, GIS, BIM and AI solutions.",
   copyright: "© 2026 Algowin",
-  // TODO: test inbox, change both to vivekan157@gmail.com before going live
-  salesEmail: "akhilkorra100@gmail.com",
-  careersEmail: "akhilkorra100@gmail.com",
+  // the inbox that receives both forms: set MAIL_TO on the host
+  salesEmail: process.env.MAIL_TO ?? "",
+  careersEmail: process.env.MAIL_TO ?? "",
 };
 
 // TODO: placeholders, put the real profile addresses here
@@ -64,23 +64,10 @@ export const numbers = [
   { value: "20+", label: "US states" },
 ];
 
+// shown on the ALGO GIS page
 export const facts = [
-  {
-    value: "20M+",
-    label: "Feet designed",
-  },
-  {
-    value: "150+",
-    label: "Municipalities",
-  },
-  {
-    value: "20+",
-    label: "US states",
-  },
-  {
-    value: "8",
-    label: "Permit types",
-  },
+  { value: "150+", label: "Municipalities" },
+  { value: "20+", label: "US states" },
 ];
 
 // icon: drawn in a 24 x 24 box

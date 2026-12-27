@@ -1,9 +1,9 @@
 // Positions (stops, turns, from, to) match the camera path in public/story/story3d.js: change them together.
 // All figures on the panels are examples, not client results.
 
-export type Chip = { label: string; href?: string };
+type Chip = { label: string; href?: string };
 
-export type Step = {
+type Step = {
   topic: string; // steps with the same topic share one word in the side list
   label: string;
   text: string;
@@ -12,7 +12,7 @@ export type Step = {
 };
 
 // bar: percent filled. key: the label on the picture this row belongs to.
-export type Card = {
+type Card = {
   from: number;
   to: number;
   title: string;

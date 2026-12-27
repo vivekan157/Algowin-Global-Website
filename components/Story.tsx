@@ -66,6 +66,7 @@ export default function Story() {
       <header className="stage">
         <h1 className="sr">Algowin: telecom, GIS, BIM and AI solutions</h1>
         <canvas aria-hidden="true" />
+        <canvas className="wait" aria-hidden="true" />
         <svg className="globe" aria-hidden="true" />
 
         <div className="st-copy">

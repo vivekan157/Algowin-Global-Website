@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoBand, Glance } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import SiteEffects from "@/components/SiteEffects";
 import { facts, products } from "@/content/site";
@@ -24,9 +25,7 @@ export default function AlgoGisPage() {
         heading="ALGO GIS. *Every asset* on the map."
         lead={lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <Link className="btn btn-g" href="/gis">
           GIS services
         </Link>
@@ -44,8 +43,7 @@ export default function AlgoGisPage() {
             </div>
           </div>
         </section>
-        {/* municipalities and US states */}
-        <Glance name="ALGO GIS" items={facts.slice(1, 3)} />
+        <Glance name="ALGO GIS" items={facts} />
         <DemoBand />
       </div>
       <SiteEffects />

@@ -110,8 +110,7 @@ nav.cap .logo svg {
   transition: 0.2s;
 }
 li:hover > .dd,
-li:focus-within > .dd,
-.dd.open {
+li:focus-within > .dd {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -125,16 +124,6 @@ li:focus-within > .dd,
 }
 .dd a:hover {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-.dd a span {
-  font: var(--fs-micro)/1.25 var(--mono);
-  color: var(--accent);
-  padding-top: 2px;
-}
-.dd hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 6px 0;
 }
 .burger {
   display: none;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BizList from "@/components/BizList";
 import { DemoBand, Numbers } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import ScrollButton from "@/components/ScrollButton";
 import SiteEffects from "@/components/SiteEffects";
@@ -22,9 +23,7 @@ export default function TelecomPage() {
         heading="Wireless and wireline, *engineered end to end.*"
         lead={lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <ScrollButton>See the eight services</ScrollButton>
       </PageTop>
       <div className="hb">

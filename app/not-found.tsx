@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DemoLink from "@/components/DemoLink";
 import SiteEffects from "@/components/SiteEffects";
 
 export default function NotFound() {
@@ -16,9 +17,7 @@ export default function NotFound() {
               <Link className="btn btn-p" href="/">
                 Go to the home page
               </Link>
-              <Link className="btn btn-g" href="/demo">
-                Book a demo
-              </Link>
+              <DemoLink className="btn btn-g" />
             </div>
           </div>
         </section>

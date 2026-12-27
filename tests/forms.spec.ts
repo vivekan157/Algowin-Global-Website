@@ -1,4 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { RESUME_MAX } from "../lib/validate";
+
+const resume = (buffer: Buffer) => ({
+  name: "resume.pdf",
+  mimeType: "application/pdf",
+  buffer,
+});
 
 // No test sends a real email: server answers are mocked, and real requests are ones it must refuse.
 
@@ -52,22 +59,16 @@ test("Careers: a resume that is too large is refused before it is uploaded", asy
   await job.locator("summary").click();
   await job.getByLabel("Name").fill("Ada Lovelace");
   await job.getByLabel("Email").fill("ada@example.com");
-  await job.getByLabel("Resume").setInputFiles({
-    name: "resume.pdf",
-    mimeType: "application/pdf",
-    buffer: Buffer.alloc(4 * 1024 * 1024 + 1),
-  });
+  await job
+    .getByLabel("Resume")
+    .setInputFiles(resume(Buffer.alloc(RESUME_MAX + 1)));
   await job.getByRole("button", { name: "Apply for this role" }).click();
   await expect(job.locator(".note")).toHaveText(
     "The resume is larger than 4 MB.",
   );
   expect(posted).toBe(false);
 
-  await job.getByLabel("Resume").setInputFiles({
-    name: "resume.pdf",
-    mimeType: "application/pdf",
-    buffer: Buffer.from("%PDF-1.4"),
-  });
+  await job.getByLabel("Resume").setInputFiles(resume(Buffer.from("%PDF-1.4")));
   await job.getByRole("button", { name: "Apply for this role" }).click();
   await expect(job.getByText("Application sent")).toBeVisible();
   expect(posted).toBe(true);
@@ -83,11 +84,7 @@ test("the server refuses what the browser check would have stopped", async ({
   expect(Object.keys((await demo.json()).errors)).toEqual(["name", "email"]);
 
   const person = { name: "Ada Lovelace", email: "ada@example.com" };
-  const program = {
-    name: "resume.pdf",
-    mimeType: "application/pdf",
-    buffer: Buffer.from("MZ this is a program"),
-  };
+  const program = resume(Buffer.from("MZ this is a program"));
   const apply = await request.post("/api/apply", {
     multipart: { ...person, resume: program },
   });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { DemoBand, Glance } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import Photo from "@/components/Photo";
 import ScrollButton from "@/components/ScrollButton";
@@ -38,9 +39,7 @@ export default function TelecomServicePage({
         heading={service.heading}
         lead={service.lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <ScrollButton>See what&apos;s inside</ScrollButton>
       </PageTop>
       <div className="hb">

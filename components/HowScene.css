@@ -74,30 +74,17 @@
     opacity: 0;
   }
 }
-:is(.draw, .flow, .ring) {
+:is(.draw, .ring) {
   stroke: color-mix(in srgb, var(--accent) 80%, #fff);
 }
 .draw {
   filter: drop-shadow(0 0 6px var(--glow));
 }
-.label rect {
-  fill: color-mix(in srgb, var(--bg) 93%, transparent);
-  stroke: var(--accent);
-}
-.label line {
-  stroke: var(--accent);
-}
-.label text,
 .t {
   font-family: var(--mono);
   font-size: var(--fs-small);
   fill: var(--txt);
 }
-.label .s {
-  font-size: var(--fs-micro);
-  fill: var(--mut);
-}
-.label .a,
 .t.a {
   font-size: var(--fs-micro);
   fill: var(--accent);

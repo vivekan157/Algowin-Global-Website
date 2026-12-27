@@ -2,7 +2,7 @@
 
 import Photo from "./Photo";
 
-// --x: position of the line, 0 to 100
+// --cmp-x: position of the line, 0 to 100
 export default function BeforeAfter({
   before,
   after,
@@ -26,7 +26,7 @@ export default function BeforeAfter({
           // set on the element, not through React: the scroll reveal's class must stay
           const box = e.currentTarget.parentElement!;
           box.classList.add("used");
-          box.style.setProperty("--x", e.currentTarget.value);
+          box.style.setProperty("--cmp-x", e.currentTarget.value);
         }}
       />
       <i />

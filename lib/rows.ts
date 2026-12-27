@@ -4,7 +4,6 @@ import type { TelecomService } from "@/content/telecom";
 export const telecomRow = (s: TelecomService): BizRow => ({
   key: s.key,
   href: `/telecom/${s.key}`,
-  number: s.number,
   name: s.name,
   line: s.short,
   photo: {

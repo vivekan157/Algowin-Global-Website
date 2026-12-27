@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useId,
+  useState,
+  type ComponentProps,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { checkApplication, checkDemo, type Errors } from "@/lib/validate";
 
 type State = "idle" | "sending" | "sent" | "failed";
@@ -80,6 +86,19 @@ function Sent({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+function Field({
+  label,
+  ...input
+}: { label: string } & ComponentProps<"input">) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id}>{label}</label>
+      <input id={id} {...input} />
+    </div>
+  );
+}
+
 // honeypot: people leave it empty, bots fill it
 const Trap = () => (
   <input
@@ -108,36 +127,27 @@ export function DemoForm({
     );
   return (
     <form className="wipe" onSubmit={send}>
-      <div>
-        <label htmlFor={`${id}name`}>Name</label>
-        <input
-          id={`${id}name`}
-          name="name"
-          required
-          maxLength={100}
-          autoComplete="name"
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}email`}>Work email</label>
-        <input
-          id={`${id}email`}
-          name="email"
-          type="email"
-          required
-          maxLength={200}
-          autoComplete="email"
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}company`}>Company</label>
-        <input
-          id={`${id}company`}
-          name="company"
-          maxLength={150}
-          autoComplete="organization"
-        />
-      </div>
+      <Field
+        label="Name"
+        name="name"
+        required
+        maxLength={100}
+        autoComplete="name"
+      />
+      <Field
+        label="Work email"
+        name="email"
+        type="email"
+        required
+        maxLength={200}
+        autoComplete="email"
+      />
+      <Field
+        label="Company"
+        name="company"
+        maxLength={150}
+        autoComplete="organization"
+      />
       <div>
         <label htmlFor={`${id}service`}>Service</label>
         <select id={`${id}service`} name="service">
@@ -177,47 +187,35 @@ export function ApplyForm({ role, inbox }: { role?: string; inbox: string }) {
   return (
     <form onSubmit={send}>
       <input type="hidden" name="role" value={role ?? ""} />
-      <div>
-        <label htmlFor={`${id}name`}>Name</label>
-        <input
-          id={`${id}name`}
-          name="name"
-          required
-          maxLength={100}
-          autoComplete="name"
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}email`}>Email</label>
-        <input
-          id={`${id}email`}
-          name="email"
-          type="email"
-          required
-          maxLength={200}
-          autoComplete="email"
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}phone`}>Phone</label>
-        <input
-          id={`${id}phone`}
-          name="phone"
-          type="tel"
-          maxLength={40}
-          autoComplete="tel"
-        />
-      </div>
-      <div>
-        <label htmlFor={`${id}resume`}>Resume (PDF or Word, up to 4 MB)</label>
-        <input
-          id={`${id}resume`}
-          name="resume"
-          type="file"
-          required
-          accept=".pdf,.doc,.docx"
-        />
-      </div>
+      <Field
+        label="Name"
+        name="name"
+        required
+        maxLength={100}
+        autoComplete="name"
+      />
+      <Field
+        label="Email"
+        name="email"
+        type="email"
+        required
+        maxLength={200}
+        autoComplete="email"
+      />
+      <Field
+        label="Phone"
+        name="phone"
+        type="tel"
+        maxLength={40}
+        autoComplete="tel"
+      />
+      <Field
+        label="Resume (PDF or Word, up to 4 MB)"
+        name="resume"
+        type="file"
+        required
+        accept=".pdf,.doc,.docx"
+      />
       <div className="full">
         <label htmlFor={`${id}note`}>Anything to add?</label>
         <textarea id={`${id}note`} name="note" rows={4} maxLength={5000} />

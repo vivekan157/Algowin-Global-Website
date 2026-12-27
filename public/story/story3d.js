@@ -217,22 +217,22 @@ cityM.onBeforeCompile=s=>{Object.assign(s.uniforms,UC);
     emi+=uAc*(1.-vA)*(1.-vA)*mix(.5,.3,uInk);
     float det=(vK.y>6.5&&vK.y<7.5)||(vW.x>8.&&vW.x<11.&&abs(vW.z-40.)<1.2)?found(.385,.475):vK.y>7.5&&vK.y<8.5?found(.535,.65)*(mi==3?1.:.12):0.;base=mix(base,uAc,det*mix(.55,.85,uInk));emi+=uAc*det*(.10+.5*pow(max(0.,1.-abs(dot(N0,normalize(cameraPosition-vW)))),2.))*(1.-uInk);
     if(vK.y>9.5&&vK.y<10.5&&mi==18){   // survey car, painted by place: q = across, up, forward
-      vec3 q=vec3(abs(vW.x+1.75),vW.y,vW.z),Nv=normalize((viewMatrix*vec4(N0,0.)).xyz),Vv=normalize(vViewPosition);float px=length(fwidth(vW))+.002,az=abs(q.z),hub=length(vec2(abs(q.z-.02)-1.4,q.y-.355)),side=step(.5,abs(N0.x))*step(q.x,.935),back=step(q.z,-2.15);
-      if(q.x>.6&&q.y<.9&&hub<.435)discard;   // wheel arches
-      // glass and its black seal
-      float dS=max(max(1.118-.02*q.z-q.y,q.y-1.535),max(q.z-1.+(q.y-1.1)*1.5,(q.y-1.1)*.58-1.96-q.z)),dW=max(max(.33-q.z,q.z-1.06),q.x-.62-(q.z-.3)*.14),dR=max(max(1.19-q.y,q.y-1.585),q.x-.75+(q.y-1.2)*.3),kW=step(1.05,q.y),kR=step(q.z,-1.86)*step(.3,-N0.z);
-      float glass=max(max(side*cut(dS,px),kW*cut(dW,px)),kR*cut(dR,px)),seal=max(max(side*cut(dS-.028,px),kW*cut(dW-.028,px)),kR*cut(dR-.028,px));
-      // rear lamps, plate, reflectors; head lamps, grille
-      float lamp=cut(max(max(.955-q.y,q.y-1.085),max(.36-q.x,q.z+1.9)),px),led=cut(max(abs(q.y-1.02)-.03,max(.4-q.x,q.z+1.94)),px),strip=back*cut(max(abs(q.y-1.02)-.065,q.x-.36),px),thin=back*step(q.x,.4)*cut(abs(q.y-1.02)-.011,px),stop=kR*cut(max(abs(q.y-1.562)-.008,q.x-.2),px);
-      float plate=back*cut(max(abs(q.y-.765)-.065,q.x-.26),px),refl=back*cut(max(abs(q.x-.62)-.11,abs(q.y-.47)-.026),px),head=cut(max(max(.8-q.y,q.y-.9),max(.34-q.x,1.98-q.z)),px),grille=step(2.2,q.z)*cut(max(abs(q.y-.75)-.15,q.x-.34),px);
-      // lower trim, door gaps, handles
-      float clad=max(cut(q.y-.4-.18*smoothstep(1.8,2.15,az),px),step(.6,q.x)*step(q.y,.95)*cut(hub-.495,px));
-      float gap=side*step(.41,q.y)*step(q.y,1.07-.02*q.z)*cut(min(min(abs(q.z-.8),abs(q.z+.04)),abs(q.z+1.06))-.006,px)+side*cut(max(abs(q.y-1.)-.014,min(abs(q.z-.1),abs(q.z+.92))-.08),px)+back*(step(.62,q.y)*step(q.y,1.14)*cut(abs(q.x-.8)-.006,px)+step(q.x,.8)*cut(abs(q.y-.62)-.006,px));
+      vec3 q=vec3(abs(vW.x+1.75),vW.y,vW.z),Nv=normalize((viewMatrix*vec4(N0,0.)).xyz),Vv=normalize(vViewPosition);float px=length(fwidth(vW))+.002,hub=length(vec2(abs(q.z-.03)-1.33,q.y-.32)),side=step(.5,abs(N0.x))*step(q.x,.915),back=step(q.z,-1.86),front=step(2.,q.z);
+      if(q.x>.6&&q.y<.8&&hub<.385)discard;   // wheel arches
+      // glass and its black seal: side windows with their pillars, windscreen, rear window
+      float dS=max(max(.979-.023*q.z-q.y,q.y-1.35-.03*min(q.z+.3,0.)),max(q.z-.885+(q.y-.96)*1.82,(q.y-1.)*.8-1.6-q.z)),dW=max(max(.25-q.z,q.z-.93),q.x-.58-(q.z-.25)*.2),dR=max(max(1.075-q.y,q.y-1.365),q.x-.7+(q.y-1.075)*.45),kW=step(1.,q.y),kR=step(q.z,-1.5)*step(.3,-N0.z);
+      float pil=max(cut(abs(q.z+.02)-.045,px),cut(abs(q.z+.95)-.02,px)),glass=max(max(side*cut(dS,px)*(1.-pil),kW*cut(dW,px)),kR*cut(dR,px)),seal=max(max(side*cut(dS-.028,px),kW*cut(dW-.028,px)),kR*cut(dR-.028,px));
+      // rear: lamps round the corners, a dark strip with a thin light between them, brake light, plate, reflectors. Front: lamps and grille
+      float lamp=cut(max(max(.87-q.y,q.y-1.),max(.36-q.x,q.z+1.86)),px),led=lamp*step(.4,q.x)*cut(abs(abs(q.y-.935)-.03)-.011,px),strip=back*cut(max(abs(q.y-.935)-.045,q.x-.36),px),thin=back*step(q.x,.4)*cut(abs(q.y-.935)-.008,px),stop=kR*cut(max(abs(q.y-1.402)-.009,q.x-.24),px);
+      float rec=back*cut(max(abs(q.y-.72)-.085,q.x-.33),px),plate=back*cut(max(abs(q.y-.72)-.06,q.x-.26),px),refl=back*cut(max(abs(q.x-.6)-.1,abs(q.y-.475)-.016),px),head=cut(max(max(.64-q.y,q.y-.73),max(.36-q.x,2.-q.z)),px),grille=front*cut(max(abs(q.y-.57)-.06,q.x-.36),px);
+      // black sill, lower bumpers and arch lips; door gaps, handles, hatch outline
+      float clad=max(max(cut(q.y-.235,px),step(.6,q.x)*step(q.y,.8)*cut(hub-.405,px)),max(back*cut(max(q.y-.43,q.x-.72),px),front*cut(max(q.y-.46,q.x-.64),px)));
+      float gap=side*step(.24,q.y)*step(q.y,.975-.023*q.z)*cut(min(min(abs(q.z-.86),abs(q.z+.02)),abs(q.z+.9))-.005,px)+side*cut(max(abs(q.y-.9)-.013,min(abs(q.z-.1),abs(q.z+.78))-.075),px)+back*(step(.6,q.y)*step(q.y,1.06)*cut(abs(q.x-.77)-.005,px)+step(q.x,.77)*cut(abs(q.y-.6)-.005,px));
       float coat=1.-max(clad,max(glass,plate));base=vec3(.3,.009,.014)*(1.-.8*min(1.,gap));ro=.24;me=.45;
       base=mix(base,vec3(.022,.023,.026),clad);ro=mix(ro,.62,clad);me*=1.-clad;base=mix(base,vec3(.3,.008,.008),refl);
-      float dark=max(seal,max(strip,grille));base=mix(base,vec3(.012),dark);ro=mix(ro,mix(.14,.45,seal),dark);me*=1.-dark;base=mix(base,uPal[7]*.3,glass);ro=mix(ro,.05,glass);me*=1.-glass;
+      float dark=max(max(seal,rec),max(strip,grille));base=mix(base,vec3(.012),dark);ro=mix(ro,mix(.14,.45,seal),dark);me*=1.-dark;base=mix(base,uPal[7]*.3,glass);ro=mix(ro,.05,glass);me*=1.-glass;
       base=mix(base,vec3(.22,.004,.006),lamp);ro=mix(ro,.1,lamp);emi+=vec3(1.,.05,.03)*(lamp*.2+led*2.+thin*.8+stop*.7);
-      float f=fract(q.x/.048),pw=px/.048,text=plate*cut(abs(q.y-.765)-.036,px)*step(.02,q.x)*step(q.x,.215)*smoothstep(.32-pw,.32+pw,f)*(1.-smoothstep(1.-pw,1.,f));base=mix(base,mix(vec3(.75,.76,.74),vec3(.03,.04,.08),text),plate);ro=mix(ro,.5,plate);me*=1.-plate;emi+=vec3(.9,.9,.85)*plate*.1;base=mix(base,vec3(.8),head);emi+=vec3(1.,.95,.85)*head*2.4;
+      float f=fract(q.x/.048),pw=px/.048,text=plate*cut(abs(q.y-.72)-.034,px)*step(.02,q.x)*step(q.x,.215)*smoothstep(.32-pw,.32+pw,f)*(1.-smoothstep(1.-pw,1.,f));base=mix(base,mix(vec3(.75,.76,.74),vec3(.03,.04,.08),text),plate);ro=mix(ro,.5,plate);me*=1.-plate;emi+=vec3(.9,.9,.85)*plate*.1;base=mix(base,vec3(.8),head);emi+=vec3(1.,.95,.85)*head*2.4;
       #ifdef USE_ENVMAP
       emi+=getIBLRadiance(Vv,Nv,.05)*(.04+.5*pow(1.-clamp(dot(Vv,Nv),0.,1.),5.))*coat;   // clear coat
       #endif
@@ -307,24 +307,28 @@ const CARIN=[-.1,0,0,0],hull=(S,m)=>{const p=[],ix=[],R=[[.1,.25],[.4,.4],[.25,.
   const q=new T3.BufferGeometry;q.setAttribute('position',new T3.Float32BufferAttribute(p,3));q.setIndex(ix);q.computeVertexNormals();shape(q,m,18,CARIN,10)};
 function car(x,z){const m=at(x,0,z),P=(a,b,c)=>new T3.Vector3(a,b,c).applyMatrix4(m).toArray(),bar=(a,b,q,k,kind=10,n=16)=>rod(P(...a),P(...b),q,q,n,k,CARIN,kind),
     part=(geo,k,...M)=>shape(geo,M.reduce((a,b)=>a.multiply(b),m.clone()),k,CARIN,10),size=(a,b,c)=>new T3.Matrix4().makeScale(a,b,c),V2=a=>a.map(v=>new T3.Vector2(...v));
-  // glass, lamps, plate and trim are painted by the shader ("survey car")
-  hull([[-2.33,.31,0,0,.45,0,.56,0,.62,.655],[-2.325,.3,.64,.72,.45,.72,.56,.68,.62,.66],[-2.3,.27,.76,.835,.5,.835,.68,.8,.81,.86],[-2.26,.25,.8,.875,.62,.875,.87,.84,.985,1.03],[-2.21,.24,.82,.9,.76,.89,1.02,.86,1.1,1.14],
-    [-2.12,.23,.84,.915,.84,.9,1.1,.82,1.27,1.31],[-2.02,.23,.85,.925,.87,.905,1.11,.77,1.44,1.5],[-1.93,.23,.855,.93,.88,.905,1.11,.725,1.58,1.655],[-1.84,.23,.86,.93,.88,.905,1.105,.715,1.605,1.695],[-1.38,.23,.86,.93,.88,.905,1.1,.71,1.615,1.715],
-    [-.6,.23,.86,.93,.88,.905,1.085,.71,1.62,1.72],[.28,.23,.86,.93,.87,.9,1.065,.69,1.585,1.675],[.55,.23,.86,.93,.87,.895,1.055,.72,1.44,1.52],[.85,.23,.86,.925,.86,.89,1.045,.77,1.26,1.33],[1.1,.23,.855,.925,.85,.885,1.035,.8,1.09,1.13],
-    [1.42,.23,.85,.92,.84,.88,1,.74,1.045,1.085],[1.85,.24,.83,.9,.78,.85,.94,.7,.985,1.02],[2.12,.25,.8,.86,.7,.8,.86,.64,.905,.94],[2.25,.27,.74,.8,.58,.74,.72,.58,.78,.8],[2.31,.3,.6,.68,.46,.66,.56,.5,.62,.64],[2.315,.31,0,0,.46,0,.56,0,.62,.635]],m);
+  // a five-door hatchback. Glass, lamps, plate and trim are painted by the shader ("survey car")
+  hull([[-2.085,.4,0,0,.46,0,.5,0,.53,.545],[-2.08,.39,.6,.7,.46,.7,.5,.65,.53,.55],[-2.055,.33,.77,.84,.5,.84,.65,.8,.77,.81],[-2.02,.29,.815,.88,.57,.88,.83,.83,.945,.98],[-1.985,.27,.83,.895,.61,.89,.9,.8,1.02,1.055],
+    [-1.9,.25,.84,.905,.64,.89,.96,.74,1.11,1.145],[-1.8,.24,.845,.905,.66,.885,.975,.695,1.2,1.235],[-1.7,.24,.845,.905,.66,.88,.98,.655,1.285,1.32],[-1.6,.24,.845,.905,.66,.88,.978,.63,1.35,1.385],[-1.585,.24,.845,.905,.66,.88,.977,.63,1.37,1.42],
+    [-1.3,.2,.845,.905,.66,.88,.975,.63,1.395,1.455],[-.3,.2,.845,.905,.66,.875,.955,.64,1.415,1.48],[.2,.2,.845,.905,.66,.87,.94,.63,1.385,1.447],[.45,.2,.845,.905,.66,.87,.935,.68,1.25,1.305],[.72,.2,.845,.905,.66,.865,.93,.74,1.09,1.14],
+    [.98,.2,.845,.9,.66,.86,.925,.79,.955,.985],[1.36,.2,.84,.895,.64,.85,.89,.74,.915,.945],[1.75,.22,.82,.875,.6,.82,.82,.69,.85,.875],[2.02,.25,.78,.83,.55,.78,.73,.64,.76,.785],[2.18,.28,.72,.77,.5,.72,.62,.58,.66,.68],
+    [2.26,.32,.6,.66,.45,.64,.53,.52,.57,.585],[2.275,.33,0,0,.45,0,.53,0,.57,.585]],m);
   // wheels. The shader cuts the arches; a dark wall inside closes them
-  const tyre=new T3.LatheGeometry(V2([[.225,-.105],[.3,-.118],[.335,-.105],[.352,-.075],[.355,-.03],[.355,.03],[.352,.075],[.335,.105],[.3,.118],[.225,.105]]),30),rim=new T3.LatheGeometry(V2([[.236,.05],[.238,.108],[.224,.113],[.205,.09]]),30),spoke=new T3.BoxGeometry(.045,.018,.19);
-  for(const s of[-1,1]){const w=[[.78,.27,-1.95],[.78,.27,1.95],[.78,.9,1.95],[.78,.9,-1.95]].map(v=>P(s*v[0],v[1],v[2]));face(s>0?w.reverse():w,11,10,CARIN);
-    for(const a of[-1.38,1.42]){const W=at(s*.79,.355,a,0,0,-s*Math.PI/2);part(tyre,11,W);part(rim,3,W);bar([s*.8,.355,a],[s*.875,.355,a],.232,4,10,24);bar([s*.875,.355,a],[s*.9,.355,a],.05,3);
-      for(let i=0;i<5;i++)part(spoke,3,W,at(0,.09,0,0,i*1.2566),at(0,0,.13))}
-    // mirror, roof rail, GPS antenna
-    bar([s*.885,1.13,.76],[s*.95,1.16,.75],.02,4);part(new T3.SphereGeometry(1,14,10),18,at(s*.995,1.175,.745),size(.09,.058,.04));part(new T3.CircleGeometry(1,16),7,at(s*.995,1.175,.702,0,Math.PI),size(.07,.04,1));
-    bar([s*.6,1.7,-1.62],[s*.6,1.68,.08],.017,4);for(const a of[-1.5,-.77,-.04])bar([s*.6,1.62,a],[s*.6,1.69,a],.014,4);
-    bar([s*.2,1.775,-1.09],[s*.2,1.84,-1.09],.012,3);bar([s*.2,1.84,-1.09],[s*.2,1.872,-1.09],.07,5)}
-  // cross bars, plate, laser scanner
-  for(const a of[-1.2,-.5])part(new T3.BoxGeometry(1.24,.028,.075),4,at(0,1.73,a));part(new T3.BoxGeometry(1.16,.03,.86),4,at(0,1.76,-.85));
-  bar([0,1.775,-.85],[0,1.9,-.85],.06,4);bar([0,1.9,-.85],[0,2.02,-.85],.105,4,10,24);bar([0,2.02,-.85],[0,2.08,-.85],.108,8,6,24);bar([0,2.08,-.85],[0,2.15,-.85],.105,4,10,24)}
-car(-1.75,0);const vanMesh=mesh(false),VAN=[-1.75,2.3,-6];
+  const tyre=new T3.LatheGeometry(V2([[.2,-.1],[.27,-.112],[.3,-.1],[.317,-.072],[.32,-.03],[.32,.03],[.317,.072],[.3,.1],[.27,.112],[.2,.1]]),32),rim=new T3.LatheGeometry(V2([[.214,.05],[.216,.103],[.203,.108],[.186,.088]]),32),spoke=new T3.BoxGeometry(.028,.018,.165);
+  for(const s of[-1,1]){const w=[[.76,.2,-1.8],[.76,.2,1.86],[.76,.8,1.86],[.76,.8,-1.8]].map(v=>P(s*v[0],v[1],v[2]));face(s>0?w.reverse():w,11,10,CARIN);
+    for(const a of[-1.3,1.36]){const W=at(s*.775,.32,a,0,0,-s*Math.PI/2);part(tyre,11,W);part(rim,3,W);bar([s*.785,.32,a],[s*.855,.32,a],.21,4,10,24);bar([s*.855,.32,a],[s*.88,.32,a],.045,3);
+      for(let i=0;i<10;i++)part(spoke,3,W,at(0,.085,0,0,i*.6283),at(0,0,.118))}
+    // mirror, feet of the roof bars, stays of the mast, a laser puck on each side
+    bar([s*.86,.99,.8],[s*.925,1.015,.785],.017,4);part(new T3.SphereGeometry(1,14,10),18,at(s*.975,1.03,.775),size(.085,.052,.04));part(new T3.CircleGeometry(1,16),7,at(s*.975,1.03,.733,0,Math.PI),size(.066,.036,1));
+    for(const a of[.05,-.95])bar([s*.56,1.4,a],[s*.56,1.53,a],.016,4);
+    bar([s*.2,1.56,.05],[s*.2,1.56,-.95],.015,4);for(const t of[-1,1])bar([s*.2,1.57,-.45+t*.42],[0,2.02,-.45],.011,4);
+    bar([0,1.93,-.45],[s*.13,1.96,-.45],.012,4);part(new T3.CylinderGeometry(.05,.05,.09,16),3,at(s*.165,1.985,-.45,0,0,-s*.8))}
+  // roof bars, aerial, GPS antenna, and the mast: laser scanner with its lit ring under the camera head
+  for(const a of[.05,-.95])part(new T3.BoxGeometry(1.2,.026,.07),4,at(0,1.54,a));part(new T3.BoxGeometry(.46,.02,.5),4,at(0,1.578,-.45));part(new T3.SphereGeometry(1,10,8),18,at(0,1.45,-1.36),size(.028,.05,.1));
+  bar([0,1.55,-.95],[0,1.6,-.95],.011,3);part(new T3.CylinderGeometry(.055,.06,.03,16),5,at(0,1.615,-.95));
+  bar([0,1.585,-.45],[0,2.17,-.45],.03,4);part(new T3.CylinderGeometry(.095,.095,.13,24),4,at(0,2.235,-.45));bar([0,2.3,-.45],[0,2.345,-.45],.1,8,6,24);part(new T3.SphereGeometry(.125,20,14),5,at(0,2.455,-.45));
+  for(let i=0;i<6;i++)part(new T3.CircleGeometry(.042,12),7,at(0,2.455,-.45,0,i*1.0472),at(0,0,.1265))}
+car(-1.75,0);const vanMesh=mesh(false),VAN=[-1.75,2.6,-6];   // VAN: where the label points, the camera head on the mast
 {const cap=(a,b,q,kind=8)=>rod(a,b,q,q*.75,12,3,IN,kind);
  for(const s of[-1]){const x=s*7.9,z=65.5-s*3.1,f=s;block(x-.25,z-.25,.5,.5,.1,.4,{k:4,c:.05,kind:8});cap([x,.3,z],[x,7.1,z],.12);cap([x,6.5,z],[s*1.5,6.9,z],.08);
    for(const[a,y]of[[s*1.9,6.35],[s*4.8,6.18],[x,3.5]]){const u=a===x?s*-.32:0;block(a+u-.29,z-.03+f*.10,.58,.05,y-.68,y+.68,{k:4,c:.01,kind:8,under:1});block(a+u-.17,z-.12+f*.22,.34,.24,y-.55,y+.55,{k:4,c:.04,kind:8,under:1});
@@ -389,7 +393,7 @@ groundM.onBeforeCompile=s=>{Object.assign(s.uniforms,UC,uG);s.vertexShader=s.ver
     float band=fract(d/14.-uTm*.9),rg=smoothstep(w.x*.12+.045,0.,min(band,1.-band)),heat=smoothstep(grow,grow-12.,d)*exp(-d/52.);emi+=uAc*exp(-ho*9.)*1.2;emi+=uAc*cv*heat*(.13+rg*.9);base=mix(base,uAc*.55,cv*heat*.34);
     // the plot of the new building, until it is built
     vec2 bq=abs(P-vec2(${BIM[0]+13}.,${BIM[1]+15}.))-vec2(14.5,16.5);float bd=max(bq.x,bq.y),pl=(1.-smoothstep(2.3,2.6,uP))*on;emi+=uAc*pl*(ln(bd,.16,max(w.x,w.y))*1.2+step(bd,0.)*(.05+.10*step(fract((P.x+P.y)/2.4),.5*(1.-far)+.25*far)));
-    if(uP>.1&&uP<.9){vec2 c=P-vec2(-1.75,uScn);float t=max(c.y-2.3,0.),h=c.x/(1.+t*.2),k=smoothstep(0.,1.5,t)*exp(-t*.08-h*h);base*=mix(.22,1.,smoothstep(0.,.8,length(max(abs(c)-vec2(.75,2.),0.))));emi+=vec3(1.,.88,.7)*(base*2.4+.03)*k*(1.-uInk);}   // under the survey car, and its headlights
+    if(uP>.1&&uP<.9){vec2 c=P-vec2(-1.75,uScn);float t=max(c.y-2.25,0.),h=c.x/(1.+t*.2),k=smoothstep(0.,1.5,t)*exp(-t*.08-h*h);base*=mix(.22,1.,smoothstep(0.,.8,length(max(abs(c)-vec2(.78,2.05),0.))));emi+=vec3(1.,.88,.7)*(base*2.4+.03)*k*(1.-uInk);}   // under the survey car, and its headlights
     float q1=scan(P.y),z1=cw*road*step(P.y,100.)*found(.535,.65);base=mix(base,uAc,max(z1*.8,min(1.,q1)*uInk));emi+=uAc*(q1+z1*.42)*(1.-uInk);
     diffuseColor.rgb=base;`)
   .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directDiffuse*=on;reflectedLight.directSpecular*=on;')   // no shadows of buildings that are not there yet
@@ -521,19 +525,19 @@ const sN=new Set(['13','02','15','72','11']),GA=[-83.4,32.75],hub=GD.states.filt
 // shortcut: the closing lines go to every second state as decoration; replace with the real list of states when the client gives it
 const fly2=(c,t,dt,up=9)=>{const a=vec(...GA),b=vec(...c),L=a.angleTo(b);garc.push({pts:Array.from({length:49},(_,k)=>{const u=k/48,d=a.clone().lerp(b,u).normalize().multiplyScalar(1.012+Math.min(up,L*.32)*4*u*(1-u));return[d.x,d.y,d.z,t+u*dt]}),r:.0011,kind:1,out:9})},
  ring=(c,q,t,r=.0011)=>{const b=vec(...c),e=new T3.Vector3(Math.cos(c[0]*D),0,-Math.sin(c[0]*D)),n=new T3.Vector3().crossVectors(b,e);garc.push({pts:Array.from({length:25},(_,k)=>{const w=k/24*6.28318,d=b.clone().multiplyScalar(1.0135).addScaledVector(e,Math.cos(w)*q).addScaledVector(n,Math.sin(w)*q);return[d.x,d.y,d.z,t]}),r,kind:1,out:9})};
-hub.filter((_,i)=>i%2==0).forEach((c,i)=>{const t=.12+i%8*.05;fly2(c,t,.4);ring(c,.0085,t+.4)});
+hub.filter((_,i)=>i%2==0).forEach((c,i)=>{const t=.12+i%8*.05;fly2(c,t,.4);ring(c,.0085,t+.4)});garc.forEach(l=>l.out=1.7);   // the state lines fade while the USA is on the far side, so they do not cross the close view of Europe
 // the world: place, time its line starts, how long it flies
 const dot=(c,t)=>{ring(c,.007,t,.007);ring(c,.018,t,.006);ring(c,.042,t,.0025)};
-dot(GA,1.04);[[EU,1.1,.28],[IND,1.38,.32],[AUS,1.42,.36]].forEach(([c,t,dt])=>{fly2(c,t,dt,.25);dot(c,t+dt)});
+dot(GA,1.04);[[EU,1.07,.21],[IND,1.28,.26],[AUS,1.31,.3]].forEach(([c,t,dt])=>{fly2(c,t,dt,.25);dot(c,t+dt)});
 const arcs=lineMesh(garc,{uP:{value:-1},uFog:{value:0}});scene.add(arcs);
-const SUN0=SUN.clone(),YA=new T3.Vector3(0,1,0);   // g: the closing turn from the USA to Europe, India and Australia, 0..1. The light turns with it
-function pose(q,intro,e,g=0){const far=wide()?5.35:8.2,g1=sm(0,.38,g),turn=e<0?0:(seg([[0,-97],[.38,-38],[1,85]],g)+97)*D;SUN.copy(SUN0);SUN.y-=.62*sm(.4,1,g);SUN.normalize().applyAxisAngle(YA,turn);scene.environmentRotation.y=turn;const a=sm(0,.52,q),b=sm(.5,1,q)*(e<0?1:0),lo=(e<0?mix(mix(-66,-96.5,a),-83.3,b):mix(-90,-97,e)+turn/D)+pt.x*mix(5,.8,a),la=e<0?mix(mix(20,38.2,a),32.7,b):mix(35,38,e)+seg([[0,0],[.38,-4],[1,-32]],g),th=((e<0?mix(mix(0,34,a),50,b):mix(46,36,e)*(1-g1))-pt.y*mix(4,1.5,a))*D,ds=e<0?Math.exp(mix(mix(Math.log(far),Math.log(wide()?1.42:2.1),a),Math.log(wide()?.44:.62),b)):mix(mix(.9,1.62,e)*(wide()?1:1.6),far*1.12,g1);
+const SUN0=SUN.clone(),YA=new T3.Vector3(0,1,0);   // g: the closing turn, 0..1: from the USA east to India and Australia, then back to close in on Europe. The light turns with it
+function pose(q,intro,e,g=0){const far=wide()?5.35:8.2,g1=sm(0,.28,g)-sm(.7,1,g),turn=e<0?0:(seg([[0,-97],[.28,-38],[.66,85],[1,EU[0]]],g)+97)*D;SUN.copy(SUN0);SUN.y-=.62*sm(.3,.66,g)*g1;SUN.normalize().applyAxisAngle(YA,turn);scene.environmentRotation.y=turn;const a=sm(0,.52,q),b=sm(.5,1,q)*(e<0?1:0),lo=(e<0?mix(mix(-66,-96.5,a),-83.3,b):mix(-90,-97,e)+turn/D)+pt.x*mix(5,.8,a),la=e<0?mix(mix(20,38.2,a),32.7,b):mix(35,38,e)+seg([[0,0],[.28,-4],[.66,-32],[1,EU[1]-38]],g),th=((e<0?mix(mix(0,34,a),50,b):mix(46,36,e)*(1-g1))-pt.y*mix(4,1.5,a))*D,ds=e<0?Math.exp(mix(mix(Math.log(far),Math.log(wide()?1.42:2.1),a),Math.log(wide()?.44:.62),b)):mix(mix(.9,1.62,e)*(wide()?1:1.6),far*1.12,g1);
   const n=vec(lo,la),E=v1.set(Math.cos(lo*D),0,-Math.sin(lo*D)),north=new T3.Vector3().crossVectors(n,E),tg=n.clone().multiplyScalar(sm(0,.42,q)*(1-g1));
   cam.position.copy(tg).addScaledVector(n,Math.cos(th)*ds).addScaledVector(north,-Math.sin(th)*ds);cam.up.copy(north);cam.lookAt(tg);cam.near=Math.max(.01,ds*.05);
   if(wide())cam.setViewOffset(W,H,-W*mix(.15,e<0?.13:.17,a),mix(-H*.02,H*.02,a)-H*.05*g1,W,H);else cam.setViewOffset(W,H,0,H*.13,W,H);cam.updateMatrixWorld();
   arcs.visible=e>=0;arcs.material.uniforms.uP.value=e+g;if(e>=0){sun.position.copy(SUN).multiplyScalar(3);sun.target.position.set(0,0,0)}sat.visible=beam.visible=e<0;
   const k=sm(.1,.5,q),T=vec(mix(-97,GA[0],k),mix(39,GA[1],k)),rho=mix(9.5,2.75,k)*D,f=sm(.45,1.05,intro);
-  U.uT.value.copy(T);U.uRho.value=rho*mix(.2,1,f);U.uSpot.value=e<0?f*mix(1,.35,sm(.75,1,q)):0;U.uFocus.value=e<0?sm(.3,.62,q):0;U.uLift.value=e<0?sm(.08,.5,q):1;U.uScan.value=e<0?intro*1.25:9;U.uFar.value=e<0?0:g1;U.uReg.value.set(sm(1.37,1.65,e+g),sm(1.69,1.9,e+g),sm(1.77,1.98,e+g));if(e>=0)return;
+  U.uT.value.copy(T);U.uRho.value=rho*mix(.2,1,f);U.uSpot.value=e<0?f*mix(1,.35,sm(.75,1,q)):0;U.uFocus.value=e<0?sm(.3,.62,q):0;U.uLift.value=e<0?sm(.08,.5,q):1;U.uScan.value=e<0?intro*1.25:9;U.uFar.value=e<0?0:g1;U.uReg.value.set(sm(1.27,1.5,e+g),sm(1.53,1.7,e+g),sm(1.6,1.77,e+g));if(e>=0)return;
   // the satellite moves along its orbit; its dish always faces the spot it scans
   const P=vec(mix(wide()?-33:-44,-58,q),mix(33,44,q),mix(1.66,1.5,q)),scl=mix(.066,.04,a);
   sat.position.copy(P);sat.scale.setScalar(scl);v1.copy(T).sub(P).normalize();v2.copy(SUN).cross(v1).normalize();sat.quaternion.setFromRotationMatrix(new T3.Matrix4().makeBasis(v2,v1.clone().cross(v2),v1));sat.rotateZ(.5+pt.x*.1);
@@ -549,7 +553,7 @@ function fly(p){let i=0;while(i<CAM.length-2&&p>CAM[i+1][0])i++;const[a,e,g,f]=C
   const cab=sm(3.76,3.94,p),asp=W/H,CT=wide()?Math.min(.42,.8/asp):.54/asp;camC.fov=mix(wide()?36:47,2*Math.atan(CT)/D,cab);const mid=sm(.18,.3,p)*(1-sm(.66,.9,p));if(!wide()){const z=seg([[.3,0],[.36,18],[.47,18],[.54,12],[.64,12],[.75,0]],p);E[2]-=z;d[2]-=z;d[0]+=seg([[3,0],[3.13,2.2],[3.23,2.2],[3.28,0]],p);d[1]+=seg([[.47,0],[.54,-1.7],[.64,-1.7],[.75,0],[3,0],[3.13,1.3],[3.23,1.3],[3.28,0]],p)}   // a phone is narrow: it stands further back
   const r=Math.hypot(E[0]-d[0],E[1]-d[1],E[2]-d[2])*(1-mid*.85);camC.position.set(E[0]-pt.x*r*.05*(1-cab),Math.max(p>1.1&&p<1.6?-2:1.6,E[1]-pt.y*r*mix(.035,.008,cab)),E[2]-pt.x*r*.014*cab);camC.lookAt(...d);
   if(wide())camC.setViewOffset(W,H,W*mix(-.085*(1-mid),(-.095-.26*CT*asp)/(CT*asp)/2,cab),0,W,H);else camC.setViewOffset(W,H,W*cab*-.095/.54/2,H*mix(.10,(.015+.372*CT)/CT/2,cab),W,H);camC.near=Math.min(4,.08+r*(1-mid*.5)*.03);camC.updateProjectionMatrix();camC.updateMatrixWorld();
-  city.fog.density=UL.uFog.value=mix(f,m,s)*(U.uInk.value?.8:1);UC.uP.value=p;UC.uWave.value=mix(-70,660,sm(-.28,.2,p));waves.visible=p>1.6&&p<2.65;UC.uScn.value=VAN[2]=seg([[.27,-6],[.36,13],[.47,14.5],[.54,60.4],[.64,61.4],[.9,330]],p);vanMesh.forEach(m=>{m.position.z=VAN[2];m.visible=p>.1&&p<.9});const street=p>.15&&p<1.3;if(carMesh[0].visible!==street){carMesh.forEach(m=>m.visible=street);shadowDirty=true}
+  city.fog.density=UL.uFog.value=mix(f,m,s)*(U.uInk.value?.8:1);UC.uP.value=p;UC.uWave.value=mix(-70,660,sm(-.28,.2,p));waves.visible=p>1.6&&p<2.65;VAN[2]=-.45+(UC.uScn.value=seg([[.27,-6],[.36,13],[.47,14.5],[.54,60.4],[.64,61.4],[.9,330]],p));vanMesh.forEach(m=>{m.position.z=UC.uScn.value;m.visible=p>.1&&p<.9});const street=p>.15&&p<1.3;if(carMesh[0].visible!==street){carMesh.forEach(m=>m.visible=street);shadowDirty=true}
   room.m.visible=p>3.7;room.s.visible=p>3.86;
   const built=p>2.75;if(bimMesh[0].castShadow!==built){bimMesh.forEach(m=>m.castShadow=built);shadowDirty=true}}
 
@@ -558,7 +562,7 @@ function fly(p){let i=0;while(i<CAM.length-2&&p>CAM[i+1][0])i++;const[a,e,g,f]=C
 const PIN=[[PX-.2,8.6,40],[-7.88,2.75,26],[-1.6,6.35,68.4],[3,.05,65.2],
   [-29,30.4,372],[-25.2,31,372.5],[-21.5,29.75,379.2],[-35.5,28.7,379.5],[-31,33,371.9]];
 const LAB=[[vec(-97,39,1.02),-9,-.88,'United States',1],[vec(...GA,1.03),-.64,-.3,'Georgia',1],[[-13,.3,52],-.12,.2,'Parcel'],[[PX,12.5,80],-.1,.2,'Pole located'],[[FXX,.4,18],-.08,.2,'Route'],[VAN,.17,.35,'Survey car with laser scanner'],
-  [[PX+1.2,12.1,PZ-.2],.86,1.1,'Wire tension|450 lb each',0,'t',1],[[PX+1.75,8,PZ],.86,1.1,'Pole height|40 ft',0,'h',1],[[PX+.55,9.7,PZ],.86,1.1,'Transformer|220 lb',0,'x',1],[[PX-2.9,11.2,PZ],.86,1.1,'Wind 90 mph|420 lb',0,'w'],[[FXX-.1,FY-.4,PZ],.86,1.1,'Fiber cable|85 lb at 20 ft',0,'f'],[[PX+.85,3.9,PZ+4.5],.88,1.1,'Guy wire|950 lb',0,'g'],[[PX-1,1.2,PZ-.4],.9,1.1,'Ground moment|29,600 lb-ft',0,'m'],[[9.4,-.9,57.3+UZ],1.18,1.34,'Fiber ducts'],[[6.2,-1.7,52.6+UZ],1.2,1.34,'Water'],[[4.9,-1.18,58+UZ],1.2,1.34,'Gas'],[[11.7,-.8,51.5+UZ],1.2,1.34,'Power'],[[9.4,.04,60+UZ],1.2,1.34,'Handhole'],[[9.2,-.97,54.1+UZ],1.37,1.49,'Jacket'],[[9.2,-.98,54.72+UZ],1.37,1.49,'Steel armor'],[[9.24,-.92,55.95+UZ],1.38,1.49,'12 tubes'],[[TX,TH+3,TZ],1.75,2.5,'Cell tower, 3 sectors'],[[TX-6,TOPY-2.5,TZ-4],1.85,2.35,'4G: wide waves'],[[15,30,273],1.85,2.35,'5G: beam to user',0,'',1],[[8.3,9.9,266],1.8,2.3,'5G small cell'],...(phone?[]:AGENTS.map((a,i)=>[rc(CABIN.head[i].map((v,k)=>v+(k===2?.10:0))),3.965,4.37,a])),[vec(...GA,1.03),4.76,9,'United States',1],[vec(...EU,1.03),4.82,9,'Europe',1],[vec(...IND,1.03),4.91,9,'India',1],[vec(...AUS,1.03),4.92,9,'Australia',1,'',phone]];
+  [[PX+1.2,12.1,PZ-.2],.86,1.1,'Wire tension|450 lb each',0,'t',1],[[PX+1.75,8,PZ],.86,1.1,'Pole height|40 ft',0,'h',1],[[PX+.55,9.7,PZ],.86,1.1,'Transformer|220 lb',0,'x',1],[[PX-2.9,11.2,PZ],.86,1.1,'Wind 90 mph|420 lb',0,'w'],[[FXX-.1,FY-.4,PZ],.86,1.1,'Fiber cable|85 lb at 20 ft',0,'f'],[[PX+.85,3.9,PZ+4.5],.88,1.1,'Guy wire|950 lb',0,'g'],[[PX-1,1.2,PZ-.4],.9,1.1,'Ground moment|29,600 lb-ft',0,'m'],[[9.4,-.9,57.3+UZ],1.18,1.34,'Fiber ducts'],[[6.2,-1.7,52.6+UZ],1.2,1.34,'Water'],[[4.9,-1.18,58+UZ],1.2,1.34,'Gas'],[[11.7,-.8,51.5+UZ],1.2,1.34,'Power'],[[9.4,.04,60+UZ],1.2,1.34,'Handhole'],[[9.2,-.97,54.1+UZ],1.37,1.49,'Jacket'],[[9.2,-.98,54.72+UZ],1.37,1.49,'Steel armor'],[[9.24,-.92,55.95+UZ],1.38,1.49,'12 tubes'],[[TX,TH+3,TZ],1.75,2.5,'Cell tower, 3 sectors'],[[TX-6,TOPY-2.5,TZ-4],1.85,2.35,'4G: wide waves'],[[15,30,273],1.85,2.35,'5G: beam to user',0,'',1],[[8.3,9.9,266],1.8,2.3,'5G small cell'],...(phone?[]:AGENTS.map((a,i)=>[rc(CABIN.head[i].map((v,k)=>v+(k===2?.10:0))),3.965,4.37,a])),[vec(...GA,1.03),4.76,9,'United States',1],[vec(...EU,1.03),4.8,9,'Europe',1],[vec(...IND,1.03),4.872,9,'India',1],[vec(...AUS,1.03),4.882,9,'Australia',1,'',phone]];
 function pins(p,intro){assets.forEach((e,i)=>{const on=p>+e.dataset.a&&p<+e.dataset.b;e.classList.toggle('on',on);if(p<e.dataset.a-.05||p>+e.dataset.b+.05)return;e.classList.toggle('fix',p>3.21);v1.set(...PIN[i]).project(camC);if(v1.z>1)return;const x=(v1.x*.5+.5)*W,y=(.5-v1.y*.5)*H;e.style.transform=`translate(${x}px,${y}px)`;if(wide())e.classList.toggle('l','l'in e.dataset||x+e.querySelector('article').offsetWidth+76>W);else{e.style.setProperty('--x',-x+'px');e.style.setProperty('--y',-y+'px')}});
   LAB.forEach(([q,a,b,w,gl,,left],i)=>{const e=tags[i],o=Math.min(1,(p-a)*14,(b-p)*14)*(i?1:sm(.6,1.05,intro)),wd=Math.max(...w.split('|').map(t=>t.length))*8.4+20;if(o<=0){if(e.style.visibility!=='hidden')e.style.visibility='hidden';return}
   gl?v1.copy(q):v1.set(...q);const front=!gl||q.dot(cam.position)>1.12;v1.project(gl?cam:camC);const x=(v1.x*.5+.5)*W,y=(.5-v1.y*.5)*H,ok=front&&v1.z<1&&x-(left?wd:0)>W*(wide()?left?.37:.42:.02)&&x+(left?0:wd)<W-(wide()&&!gl&&y<505?360:8)&&y>(wide()?w.includes('|')?168:gl?110:142:gl?130:230)&&y<H*(wide()?.92:.5);e.style.opacity=ok?o:0;e.style.visibility=ok?'visible':'hidden';e.style.transform=`translate(${x}px,${y}px)`})}
@@ -569,7 +573,7 @@ const look=()=>LOOK[name]||LOOK.graphite,root=document.documentElement;let acc='
 function theme(){const t=root.dataset.theme,cs=getComputedStyle(root),ac=cs.getPropertyValue('--accent').trim();if(t===name&&ac===acc)return;name=t;acc=ac;const l=look();
   U.uAc.value.set(ac);UC.uHi.value.set(cs.getPropertyValue('--hi').trim());U.uSea.value.set(l.sea);U.uLand.value.set(l.land);U.uM.value=l.m;U.uInk.value=l.ink;R.toneMappingExposure=l.ex;stars.visible=!l.ink;fin.uniforms.v.value=l.ink?.05:.3;
   [['g0',cs.getPropertyValue('--bg').trim()],['g1',l.mid]].forEach(([k,h])=>fin.uniforms[k].value.set(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)));light(ac,l);lightCity(ac,l);room.un.map.value=roomTex(l.ink?'day':'night');room.un.uTint.value.set(...ROOMTINT[name]||ROOMTINT.midnight)}
-const still=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=[[0,-1],[1,-.03],[1.3,.05],[2,.2],[2.4,.27],[3,.385],[3.6,.46],[4.2,.545],[4.9,.64],[5.8,.96],[6.4,1.04],[6.85,1.23],[7.3,1.3],[7.7,1.41],[8.2,1.47],[9.1,1.95],[9.7,2.07],[10.4,2.56],[11.3,2.73],[11.7,2.79],[12.3,2.87],[12.9,3.135],[13.4,3.185],[14.0,3.23],[14.4,3.285],[15.0,3.33],[15.7,3.6],[16.3,3.68],[17.9,3.95],[19.7,4.38],[20.4,4.75],[20.6,4.76],[21.2,4.845],[21.4,4.85],[22.4,5],[22.6,5]],
+const still=matchMedia('(prefers-reduced-motion:reduce)'),HOLD=[[0,-1],[1,-.03],[1.3,.05],[2,.2],[2.4,.27],[3,.385],[3.6,.46],[4.2,.545],[4.9,.64],[5.8,.96],[6.4,1.04],[6.85,1.23],[7.3,1.3],[7.7,1.41],[8.2,1.47],[9.1,1.95],[9.7,2.07],[10.4,2.56],[11.3,2.73],[11.7,2.79],[12.3,2.87],[12.9,3.135],[13.4,3.185],[14.0,3.23],[14.4,3.285],[15.0,3.33],[15.7,3.6],[16.3,3.68],[17.9,3.95],[19.7,4.38],[20.4,4.75],[20.6,4.76],[21.1,4.818],[21.2,4.823],[21.95,4.905],[22.05,4.915],[22.5,5],[22.6,5]],
  hseg=(v,i,o)=>{let k=1;while(k<HOLD.length-1&&v>HOLD[k][i])k++;const a=HOLD[k-1],b=HOLD[k];return mix(a[o],b[o],Math.min(1,Math.max(0,(v-a[i])/(b[i]-a[i]||1))))},goal=()=>{const b=st.getBoundingClientRect();return hseg(22.6*Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),0,1)},
  to=p=>st.offsetTop+hseg(p,1,0)/22.6*(st.offsetHeight-innerHeight);
 console.assert(HOLD.every((h,i)=>!i||h[0]>=HOLD[i-1][0]&&h[1]>=HOLD[i-1][1]),'scroll: HOLD goes backwards');

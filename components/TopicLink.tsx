@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// On the same page only the hash changes; BizList listens for "hashchange".
+// A link to a #topic of the page it is on only changes the hash; BizList listens for "hashchange".
+// Every other link works as a plain Link.
 export default function TopicLink({
   href,
   className,
@@ -22,7 +23,7 @@ export default function TopicLink({
       className={className}
       ref={ref}
       onNavigate={(e) => {
-        if (href.split("#")[0] !== pathname) return;
+        if (!href.includes("#") || href.split("#")[0] !== pathname) return;
         e.preventDefault();
         history.pushState(null, "", href);
         window.dispatchEvent(new HashChangeEvent("hashchange"));

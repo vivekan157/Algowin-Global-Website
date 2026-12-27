@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import { menu } from "@/content/nav";
 import { siteUrl } from "@/content/site";
 import "./globals.css";
 
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="midnight" className={font.variable}>
       <body>
-        <Nav />
+        <Nav menu={menu} />
         <main id="app" tabIndex={-1}>
           {children}
         </main>

@@ -1,11 +1,4 @@
 import type { Page } from "@playwright/test";
-import { pagePaths } from "../lib/pages";
-
-// mock: the same page in the design file (compare.spec.ts)
-export const pages = pagePaths.map((path) => ({
-  path,
-  mock: path === "/privacy" ? null : `#${path}`,
-}));
 
 // Scroll the whole page so lazy pictures load. Repeated up to three times: a busy machine can miss an element.
 export async function scrollThrough(page: Page) {

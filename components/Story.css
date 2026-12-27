@@ -20,6 +20,14 @@
   width: 100%;
   height: 100%;
 }
+/* the globe of points shown until the 3D scene is ready (StoryEngine.tsx) */
+.wait {
+  pointer-events: none;
+  transition: opacity 0.8s 0.2s;
+}
+.story[data-ready] .wait {
+  opacity: 0;
+}
 .tag {
   position: absolute;
   z-index: 1;

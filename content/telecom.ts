@@ -1,7 +1,7 @@
 // A new service also needs a page file: copy app/telecom/das/page.tsx to app/telecom/<key>/.
+// Not one [service] route: that loses the real 404 and the instant navigation of static pages.
 export type TelecomService = {
   key: string;
-  number: string;
   name: string;
   group: "Wireless" | "Wireline" | null;
   short: string;
@@ -35,7 +35,6 @@ export const telecomGroups = [
 export const telecomServices: TelecomService[] = [
   {
     key: "wireless",
-    number: "01",
     name: "4G / 5G Network Design",
     group: "Wireless",
     short:
@@ -103,7 +102,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "das",
-    number: "02",
     name: "DAS",
     group: "Wireless",
     short:
@@ -160,7 +158,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "rf",
-    number: "03",
     name: "RF & Design",
     group: "Wireless",
     short:
@@ -234,7 +231,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "ae",
-    number: "04",
     name: "As-Builts",
     group: "Wireless",
     short:
@@ -291,7 +287,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "isp",
-    number: "01",
     name: "ISP",
     group: "Wireline",
     short:
@@ -374,7 +369,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "fiber",
-    number: "02",
     name: "OSP",
     group: "Wireline",
     short:
@@ -471,7 +465,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "row",
-    number: "03",
     name: "Permitting",
     group: "Wireline",
     short:
@@ -539,7 +532,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "pla",
-    number: "04",
     name: "PLA",
     group: "Wireline",
     short:
@@ -596,7 +588,6 @@ export const telecomServices: TelecomService[] = [
   },
   {
     key: "drafting",
-    number: "04",
     name: "Drafting",
     group: null,
     short: "Ten CAD deliverable types, from fiber routes to as-builts.",

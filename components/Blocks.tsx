@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { manifesto, numbers } from "@/content/site";
+import DemoLink from "./DemoLink";
 import Manifesto from "./Manifesto";
 import Photo from "./Photo";
 
@@ -67,9 +67,7 @@ export function DemoBand() {
         <div className="cta2" data-in>
           <div>
             <h2 className="rise">See your own project in a demo.</h2>
-            <Link className="btn rise" href="/demo">
-              Book a demo
-            </Link>
+            <DemoLink className="btn rise" />
           </div>
           <div className="wipe">
             <Photo

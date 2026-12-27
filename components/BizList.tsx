@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Photo from "./Photo";
 import TopicLink from "./TopicLink";
@@ -8,7 +7,7 @@ import TopicLink from "./TopicLink";
 export type BizRow = {
   key: string; // also the #hash of a link to this row
   href: string;
-  number: string;
+  number?: string; // default: the place in the list
   name: string;
   line: string;
   photo: { file: string; alt: string };
@@ -65,14 +64,13 @@ export default function BizList({
         {children}
         <ul className="biz-list">
           {rows.map((r, i) => {
-            const RowLink = r.href.includes("#") ? TopicLink : Link;
             const show = () => setShowing({ row: i, hash });
             return (
               <li key={r.key} data-in onPointerEnter={show} onFocus={show}>
-                <RowLink
+                <TopicLink
                   href={r.href}
                   className={i === showing.row ? "biz-row on" : "biz-row"}
-                  ref={(el: HTMLAnchorElement | null) => {
+                  ref={(el) => {
                     links.current[i] = el;
                   }}
                 >
@@ -80,17 +78,22 @@ export default function BizList({
                     <Photo
                       file={r.photo.file}
                       alt={r.photo.alt}
-                      sizes="(max-width: 900px) 100vw, 1px"
+                      // phones only: 104px wide in the "sm" lists
+                      sizes={
+                        variant.includes("sm")
+                          ? "104px"
+                          : "(max-width: 900px) 100vw, 1px"
+                      }
                     />
                   </div>
-                  <span className="n rise">{r.number}</span>
+                  <span className="n rise">{r.number ?? `0${i + 1}`}</span>
                   <b className="rise">{r.name}</b>
                   <span className="go" aria-hidden="true">
                     →
                   </span>
                   <p className="rise">{r.line}</p>
                   {r.more}
-                </RowLink>
+                </TopicLink>
               </li>
             );
           })}

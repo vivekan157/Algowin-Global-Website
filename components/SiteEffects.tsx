@@ -6,6 +6,7 @@ import { useEffect } from "react";
 let hasLoaded = false;
 
 // Every page must end with <SiteEffects />, or its content stays hidden.
+// Not in the layout: there it runs before the page has hydrated, and React reports a hydration error.
 // Reveals .rv and data-in elements on scroll, and moves focus to the page after a page change.
 export default function SiteEffects() {
   useEffect(() => {

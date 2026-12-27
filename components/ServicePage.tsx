@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { services, type Service } from "@/content/services";
 import BeforeAfter from "./BeforeAfter";
 import BizList, { type BizRow } from "./BizList";
 import { DemoBand } from "./Blocks";
+import DemoLink from "./DemoLink";
 import PageTop from "./PageTop";
 import Photo from "./Photo";
 import SiteEffects from "./SiteEffects";
@@ -50,9 +50,7 @@ export default function ServicePage({ k }: { k: Service["key"] }) {
         heading={s.heading}
         lead={s.lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <TopicLink className="btn btn-g" href={`/${k}#${s.topics[0].key}`}>
           See the {s.flow ? "seven steps" : "five services"}
         </TopicLink>

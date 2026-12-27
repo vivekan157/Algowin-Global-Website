@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { menu } from "@/content/nav";
+import type { MenuItem } from "@/content/nav";
+import DemoLink from "./DemoLink";
 import Logo from "./Logo";
 import TopicLink from "./TopicLink";
 
-export default function Nav() {
+// menu is a prop, so the content files are not sent to the browser
+export default function Nav({ menu }: { menu: MenuItem[] }) {
   const pathname = usePathname();
   const section = pathname.split("/")[1];
   const [capsule, setCapsule] = useState(false);
@@ -55,17 +57,11 @@ export default function Nav() {
                 {item.columns.map((column) => (
                   <div key={column.heading}>
                     <h6>{column.heading}</h6>
-                    {column.links.map((link) =>
-                      link.href.includes("#") ? (
-                        <TopicLink key={link.href} href={link.href}>
-                          {link.label}
-                        </TopicLink>
-                      ) : (
-                        <Link key={link.href} href={link.href}>
-                          {link.label}
-                        </Link>
-                      ),
-                    )}
+                    {column.links.map((link) => (
+                      <TopicLink key={link.href} href={link.href}>
+                        {link.label}
+                      </TopicLink>
+                    ))}
                   </div>
                 ))}
               </div>
@@ -73,9 +69,7 @@ export default function Nav() {
           </li>
         ))}
       </ul>
-      <Link className="btn btn-p" href="/demo">
-        Book a demo
-      </Link>
+      <DemoLink />
     </nav>
   );
 }

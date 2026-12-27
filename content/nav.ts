@@ -1,7 +1,7 @@
 import { menuServices } from "./telecom";
 import { services, type Service } from "./services";
 
-export type NavLink = { label: string; href: string };
+type NavLink = { label: string; href: string };
 export type MenuItem = {
   key: string;
   label: string;

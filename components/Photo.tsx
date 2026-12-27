@@ -15,13 +15,14 @@ export default function Photo({
   sizes?: string;
 }) {
   return (
-    <figure className={on ? "slot has on" : "slot has"}>
+    <figure className={on ? "slot on" : "slot"}>
       <Image
         src={`/images/${file}.jpg`}
         alt={alt}
         fill
         sizes={top ? "100vw" : sizes}
         preload={top}
+        fetchPriority={top ? "high" : undefined}
       />
     </figure>
   );

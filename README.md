@@ -84,9 +84,9 @@ without WebGL 2.
 Both forms post to `app/api/`, which checks the fields (`lib/validate.ts`) and sends one email through
 [Resend](https://resend.com) (`lib/mail.ts`).
 
-- Book a demo goes to `salesEmail`, a job application with its resume goes to `careersEmail`. Both are in `content/site.ts`.
+- A demo request and a job application with its resume both go to the inbox in `MAIL_TO`.
 - Settings (copy `.env.example` to `.env.local`; on the host, enter them in its settings, never in the code):
-  `RESEND_API_KEY`, `MAIL_FROM`, `NEXT_PUBLIC_SITE_URL`.
+  `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`, `NEXT_PUBLIC_SITE_URL`.
 - If sending fails, the visitor is told to write to the inbox directly, so no request is lost silently.
 - A resume must be PDF or Word and at most 4 MB.
 - Spam: a hidden field that people leave empty and robots fill. If spam reaches the inbox, add Cloudflare Turnstile.

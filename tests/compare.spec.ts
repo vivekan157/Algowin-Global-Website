@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { pages, scrollThrough } from "./pages";
+import { pagePaths } from "../lib/pages";
+import { scrollThrough } from "./pages";
 
 // Compares every page with the approved design at three widths. Runs only with MOCK_URL set:
 //   in the folder above web:  python -m http.server 8765
@@ -38,8 +39,8 @@ test.skip(
 );
 
 for (const size of WIDTHS) {
-  for (const { path: address, mock } of pages) {
-    if (!mock) continue;
+  for (const address of pagePaths) {
+    if (address === "/privacy") continue; // not in the design file
     test(`${address} at ${size.name} width looks like the design`, async ({
       browser,
     }, testInfo) => {
@@ -59,7 +60,7 @@ for (const size of WIDTHS) {
         },
         String(COLOUR - 1),
       );
-      await design.goto(`${MOCK}${mock}`);
+      await design.goto(`${MOCK}#${address}`);
       await settle(design);
       const expected = testInfo.snapshotPath(name);
       fs.mkdirSync(path.dirname(expected), { recursive: true });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DemoBand, ProofBand } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import Photo from "@/components/Photo";
 import ScrollButton from "@/components/ScrollButton";
@@ -32,9 +32,7 @@ export default function AboutPage() {
         heading="We engineer the networks that *connect communities.*"
         lead={lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <ScrollButton>Our approach</ScrollButton>
       </PageTop>
       <div className="hb">

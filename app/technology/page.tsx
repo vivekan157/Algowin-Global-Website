@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
 import BizList from "@/components/BizList";
 import { DemoBand } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import ScrollButton from "@/components/ScrollButton";
 import SiteEffects from "@/components/SiteEffects";
@@ -25,9 +25,7 @@ export default function TechnologyPage() {
         heading="Our own products, *and the tools behind them.*"
         lead={lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <ScrollButton>See the two products</ScrollButton>
       </PageTop>
       <div className="hb">
@@ -40,7 +38,6 @@ export default function TechnologyPage() {
               rows={products.map((p, i) => ({
                 key: p.key,
                 href: `/technology/${p.key}`,
-                number: `0${i + 1}`,
                 name: p.name,
                 line: p.line,
                 photo: { file: `tech-${i + 1}`, alt: p.photo },

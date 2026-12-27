@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { pages, scrollThrough } from "./pages";
+import { pagePaths } from "../lib/pages";
+import { scrollThrough } from "./pages";
 
-for (const { path } of pages) {
+for (const path of pagePaths) {
   test(`${path} works`, async ({ page }) => {
     if (path === "/") test.slow(); // the home story is 35 screens tall
     const errors: string[] = [];

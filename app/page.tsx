@@ -20,7 +20,7 @@ const organization = {
   name: company.name,
   description: company.line,
   url: siteUrl,
-  logo: new URL("/logo/algowin-symbol.svg", siteUrl).href,
+  logo: new URL("/icon.svg", siteUrl).href, // app/icon.svg
   sameAs: socials
     .map((s) => s.href)
     .filter((href) => new URL(href).pathname.length > 1),
@@ -41,7 +41,6 @@ export default function HomePage() {
               rows={businesses.map((b, i) => ({
                 key: b.key,
                 href: `/${b.key}`,
-                number: `0${i + 1}`,
                 name: b.name,
                 line: b.line,
                 photo: { file: `home-${i + 1}`, alt: b.photo },

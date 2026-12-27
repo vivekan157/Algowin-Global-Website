@@ -19,12 +19,6 @@
     transform: scale(1.12);
   }
 }
-.sv-top .slot figcaption {
-  position: absolute;
-  right: 14%;
-  top: 50%;
-  transform: translateY(-50%);
-}
 .sv-top:after {
   content: "";
   position: absolute;
@@ -66,10 +60,6 @@
   }
   .sv-top .slot img {
     object-position: 72% 50%;
-  }
-  .sv-top .slot figcaption {
-    position: static;
-    transform: none;
   }
   .sv-top:after {
     display: none;

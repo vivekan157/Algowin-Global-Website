@@ -1,5 +1,5 @@
 // example: true marks a made-up role. Leave it out on real ones.
-export type Job = {
+type Job = {
   title: string;
   team: string;
   place: string;

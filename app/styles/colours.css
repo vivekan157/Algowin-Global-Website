@@ -101,13 +101,6 @@
 
 :root {
   /* scene colours follow the theme */
-  --s-sky: color-mix(in srgb, var(--bg) 85%, #000);
-  --s-hz: color-mix(in srgb, var(--bg) 78%, var(--accent));
-  --s-wall: color-mix(in srgb, var(--bg) 91%, var(--accent));
-  --s-wall2: color-mix(in srgb, var(--bg) 85%, var(--accent));
-  --s-roof: color-mix(in srgb, var(--bg) 77%, var(--accent));
-  --s-edge: color-mix(in srgb, var(--bg) 62%, var(--accent));
   --s-dot: color-mix(in srgb, var(--txt) 45%, var(--accent));
-  --s-road: color-mix(in srgb, var(--bg) 93%, #000);
   --glow: color-mix(in srgb, var(--accent) 65%, transparent);
 }

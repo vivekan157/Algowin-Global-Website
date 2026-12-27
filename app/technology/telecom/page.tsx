@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BizList from "@/components/BizList";
 import { DemoBand, Glance } from "@/components/Blocks";
+import DemoLink from "@/components/DemoLink";
 import PageTop from "@/components/PageTop";
 import ScrollButton from "@/components/ScrollButton";
 import SiteEffects from "@/components/SiteEffects";
@@ -29,21 +30,13 @@ export default function AlgoTelecomPage() {
         heading="ALGO Telecom. *One place* for every telecom design."
         lead={lead}
       >
-        <Link className="btn btn-p" href="/demo">
-          Book a demo
-        </Link>
+        <DemoLink />
         <ScrollButton>See what it covers</ScrollButton>
       </PageTop>
       <div className="hb">
         <section>
           <div className="wrap">
-            <BizList
-              rows={menuServices.map((s, i) => ({
-                ...telecomRow(s),
-                number: `0${i + 1}`,
-              }))}
-              variant="sm long"
-            >
+            <BizList rows={menuServices.map(telecomRow)} variant="sm long">
               <div className="biz-head" data-in>
                 <p className="tp-k rise">What it covers</p>
                 <h2 className="rise">
