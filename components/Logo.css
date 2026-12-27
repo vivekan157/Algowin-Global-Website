@@ -1,0 +1,12 @@
+/* Logo.tsx */
+
+.logo {
+  margin-right: auto;
+}
+.logo svg {
+  display: block;
+  height: 30px;
+  width: auto;
+  color: var(--txt);
+  transition: height 0.5s;
+}

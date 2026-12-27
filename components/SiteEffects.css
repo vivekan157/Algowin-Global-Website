@@ -1,0 +1,38 @@
+/* SiteEffects.tsx: things appear once when they scroll into view (.rv, .rise, .wipe). */
+
+.rise {
+  transition:
+    opacity 0.5s var(--ease) calc(var(--i, 0) * 70ms),
+    transform 0.5s var(--ease) calc(var(--i, 0) * 70ms);
+}
+[data-in]:not(.in) .rise,
+.rise[data-in]:not(.in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.wipe {
+  overflow: hidden;
+  border-radius: 8px;
+  clip-path: inset(0);
+  transition: clip-path 0.9s var(--cut);
+}
+.wipe img {
+  transition: transform 1.3s var(--ease);
+}
+[data-in]:not(.in) .wipe {
+  clip-path: inset(100% 0 0);
+}
+[data-in]:not(.in) .wipe img {
+  transform: scale(1.1);
+}
+.rv {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}

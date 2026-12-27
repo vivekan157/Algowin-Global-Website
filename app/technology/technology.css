@@ -1,0 +1,40 @@
+/* Our Technology (app/technology/page.tsx). */
+
+/* .pipe4: the pipeline in four steps. Also used on the two product pages. */
+.pipe4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.pipe4 li {
+  padding-right: clamp(20px, 3vw, 44px);
+}
+.pipe4 b {
+  min-height: 0;
+}
+.pipe4 small {
+  font: 500 var(--fs-small)/1.25 var(--body);
+}
+.pipe4 dl {
+  margin-top: 22px;
+}
+.pipe4 dt {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 500 var(--fs-body)/1.25 var(--head);
+}
+.pipe4 dd {
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+@media (max-width: 1100px) {
+  .pipe4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pipe4 {
+    grid-template-columns: 1fr;
+  }
+}

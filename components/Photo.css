@@ -1,0 +1,51 @@
+/* Photo.tsx: a picture with a fixed shape (.slot). */
+
+.slot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #1b2c5f;
+  --c1: var(--inkt);
+  --c2: #a9bfe6;
+}
+.slot.has figcaption {
+  display: none;
+}
+.slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.slot.has img {
+  opacity: 1;
+}
+.slot figcaption {
+  padding: 20px;
+  max-width: 380px;
+  color: var(--c2);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.slot b {
+  display: block;
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+  color: var(--c1);
+  margin-bottom: 6px;
+}
+.slot small {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--fs-small);
+}
+.slot:nth-of-type(even) {
+  background: var(--stage);
+  --c1: var(--ink);
+  --c2: var(--ink2);
+}

@@ -1,0 +1,120 @@
+/* BeforeAfter.tsx: the before and after slider. */
+
+@property --x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 50;
+}
+.cmp {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: max(320px, calc(100vh - 320px));
+  max-height: max(320px, calc(100svh - 320px));
+  border-radius: 8px;
+  overflow: hidden;
+  --x: 92;
+  --at: calc(24px + (100% - 48px) * var(--x)/100);
+}
+.cmp.in {
+  --x: 50;
+  transition: --x 1.6s cubic-bezier(0.3, 0, 0.1, 1) 0.2s;
+}
+.cmp.used {
+  transition: none;
+}
+.cmp .slot {
+  position: absolute;
+  inset: 0;
+}
+.cmp .slot:nth-of-type(2) {
+  clip-path: inset(0 0 0 var(--at));
+}
+.cmp .slot figcaption {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  translate: -50% -50%;
+  width: 44%;
+}
+.cmp .slot:nth-of-type(2) figcaption {
+  left: 75%;
+}
+.cmp > span {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 6px 12px 7px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--inkt);
+  font-size: var(--fs-small);
+  pointer-events: none;
+}
+.cmp > span + span {
+  left: auto;
+  right: 20px;
+}
+.cmp > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.cmp > i:after {
+  content: "\2039\2009\203A";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 24px/43px var(--head);
+  text-align: center;
+}
+.cmp input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cmp input::-webkit-slider-thumb {
+  width: 48px;
+  height: 100%;
+}
+.cmp input:focus-visible + i:after {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .cmp {
+    aspect-ratio: 4/3;
+  }
+  .cmp .slot b {
+    font-size: var(--fs-lead);
+  }
+  .cmp .slot figcaption {
+    padding: 0;
+    font-size: var(--fs-small);
+    width: 36%;
+  }
+  .cmp > span {
+    bottom: 10px;
+    left: 10px;
+    font-size: var(--fs-small);
+  }
+  .cmp > span + span {
+    right: 10px;
+  }
+}

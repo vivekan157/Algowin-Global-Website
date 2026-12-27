@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // story scripts from the design, not linted
+    "public/**",
   ]),
 ]);
 

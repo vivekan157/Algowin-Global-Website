@@ -1,0 +1,52 @@
+/* TelecomServicePage.tsx: the nine telecom service pages. */
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 70px;
+  flex-wrap: wrap;
+}
+
+/* the list on these pages (.biz.inl), and .part: a group heading */
+.inl .biz-row {
+  color: var(--txt);
+}
+.inl .biz-row .n {
+  color: var(--accent);
+}
+.inl .biz-row p {
+  color: var(--mut);
+}
+.biz.inl .biz-stage {
+  align-self: start;
+}
+.part {
+  margin-top: 36px;
+  padding-bottom: 14px;
+}
+.biz-head + .part {
+  margin-top: 0;
+}
+.part h3 {
+  font: 500 var(--fs-body)/1.25 var(--body);
+  color: var(--accent);
+}
+.part p {
+  color: var(--mut);
+  font-size: var(--fs-body);
+  margin-top: 4px;
+}
+.lite .next {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+@media (max-width: 900px), (hover: none) {
+  .biz.inl .biz-stage {
+    display: block;
+    position: static;
+    margin-top: 32px;
+  }
+  .biz.inl .biz-list li .biz-row {
+    display: block;
+  }
+}

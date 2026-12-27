@@ -1,0 +1,110 @@
+/* Text: the font, the nine sizes (--fs-), headings and the small text classes used on every page. */
+
+:root {
+  /* the font is set in app/layout.tsx */
+  --head: var(--font-site), "Segoe UI", sans-serif;
+  --body: var(--font-site), "Segoe UI", sans-serif;
+  --mono: var(--font-site), "Segoe UI", sans-serif;
+}
+/* Text styles: nine sizes (--fs-), weights 400 and 500 only. Take sizes from this list. */
+:root {
+  --fs-display: clamp(40px, 5vw, 72px);
+  --fs-xl: clamp(40px, 3.9vw, 56px);
+  --fs-h1: clamp(30px, 3.2vw, 46px);
+  --fs-h2: clamp(24px, 2.3vw, 32px);
+  --fs-h3: clamp(19px, 1.55vw, 22px);
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+  --k-display: -0.025em;
+  --k-head: -0.02em;
+  --k-h3: -0.01em;
+}
+.t-h3 {
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+}
+b,
+strong,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+dt,
+th {
+  font-weight: 500;
+}
+/* plain text pages (privacy, not found) */
+.ty {
+  padding-top: 150px;
+}
+.ty .lead {
+  max-width: 640px;
+  margin-top: 20px;
+  color: var(--mut);
+}
+@media (max-width: 900px) {
+  .ty {
+    padding-top: 110px;
+  }
+}
+.eyebrow {
+  font: 500 var(--fs-body)/1.25 var(--body);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.eyebrow:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hl);
+  flex: none;
+}
+h1 {
+  font: 500 var(--fs-display)/1.05 var(--head);
+  letter-spacing: var(--k-display);
+}
+h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.lead {
+  color: var(--mut);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  margin: 22px 0 32px;
+  max-width: 460px;
+}
+h2 {
+  font: 500 var(--fs-h1)/1.1 var(--head);
+  letter-spacing: var(--k-head);
+  max-width: 760px;
+}
+.sub {
+  color: var(--mut);
+  line-height: 1.6;
+  max-width: 580px;
+  margin-top: 16px;
+  font-size: var(--fs-body);
+}
+.tp-k {
+  color: var(--accent);
+  font: 500 var(--fs-body)/1.25 var(--body);
+  margin-bottom: 14px;
+}
+dt {
+  font: 500 var(--fs-lead)/1.25 var(--head);
+}
+dd {
+  color: var(--mut);
+  line-height: 1.6;
+  font-size: var(--fs-body);
+  margin-top: 3px;
+}

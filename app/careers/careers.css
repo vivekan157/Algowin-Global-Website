@@ -1,0 +1,129 @@
+/* Careers (app/careers/page.tsx): each role is a row that opens. */
+
+.jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+.job {
+  border-top: 1px solid var(--line);
+}
+.job summary {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.5fr 0.8fr 24px;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--mut);
+  font-size: var(--fs-body);
+}
+.job summary::-webkit-details-marker {
+  display: none;
+}
+.job summary:after {
+  content: "+";
+  font: 400 28px/1 var(--head);
+  color: var(--accent);
+  text-align: right;
+}
+.job[open] summary:after {
+  content: "\2212";
+}
+.job h3 {
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+  color: var(--txt);
+  margin: 0;
+  transition: color 0.2s;
+}
+.job summary:hover h3 {
+  color: var(--accent);
+}
+.job h3 small {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 8px 3px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 400 var(--fs-small)/1.25 var(--body);
+  color: var(--mut);
+  vertical-align: 3px;
+}
+.job-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 40px;
+  padding: 4px 0 40px;
+  color: var(--mut);
+  line-height: 1.6;
+}
+.job-in > p {
+  grid-column: 1/-1;
+  max-width: 620px;
+  color: var(--txt);
+  font-size: var(--fs-lead);
+}
+.job-in h4 {
+  font: 500 var(--fs-body)/1.25 var(--head);
+  color: var(--txt);
+  margin: 0 0 8px;
+}
+.job-in ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.job-in .btn {
+  justify-self: start;
+}
+.job-any {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+  color: var(--mut);
+}
+.job-any a {
+  color: var(--accent);
+}
+@media (max-width: 1180px) {
+  .job summary {
+    display: block;
+    position: relative;
+    padding-right: 40px;
+  }
+  .job h3 {
+    margin-bottom: 6px;
+  }
+  .job summary span {
+    display: inline-block;
+    margin-right: 16px;
+  }
+  .job summary:after {
+    position: absolute;
+    right: 0;
+    top: 26px;
+  }
+}
+@media (max-width: 900px) {
+  .jobs,
+  .job-in {
+    grid-template-columns: 1fr;
+  }
+}
+.job-in form {
+  grid-column: 1/-1;
+}
+.job-any summary {
+  cursor: pointer;
+  list-style: none;
+}
+.job-any summary::-webkit-details-marker {
+  display: none;
+}
+.job-any summary span {
+  color: var(--accent);
+}
+.job-any form,
+.job-any .done {
+  margin-top: 26px;
+}

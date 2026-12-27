@@ -1,0 +1,83 @@
+/* PageTop.tsx: one wide photo, text on the left. */
+
+.sv-top {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0 70px;
+  overflow: hidden;
+}
+.sv-top .slot {
+  position: absolute;
+  inset: 0;
+  animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+.sv-top .slot figcaption {
+  position: absolute;
+  right: 14%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.sv-top:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--bg) 22%,
+    color-mix(in srgb, var(--bg) 70%, transparent) 46%,
+    transparent 72%
+  );
+}
+.sv-top .wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.sv-top h1 {
+  font-size: var(--fs-display);
+  letter-spacing: var(--k-display);
+  max-width: 11em;
+  text-wrap: balance;
+}
+.sv-top h1 em {
+  display: block;
+}
+.sv-top .lead {
+  max-width: 500px;
+  text-wrap: pretty;
+}
+@media (max-width: 900px) {
+  .sv-top {
+    display: block;
+    min-height: 0;
+    padding: 60px 0 20px;
+  }
+  .sv-top .slot {
+    position: relative;
+    aspect-ratio: 4/3;
+  }
+  .sv-top .slot img {
+    object-position: 72% 50%;
+  }
+  .sv-top .slot figcaption {
+    position: static;
+    transform: none;
+  }
+  .sv-top:after {
+    display: none;
+  }
+  .sv-top .wrap {
+    margin-top: 30px;
+  }
+}
+.sv-top .tp-k a {
+  border-bottom: 1px solid;
+}

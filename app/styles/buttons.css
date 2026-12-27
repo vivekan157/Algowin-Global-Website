@@ -1,0 +1,29 @@
+/* Buttons: always .btn. .btn-p filled, .btn-g outline. */
+
+:root {
+  --rb: 40px;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--rb);
+  font: 500 var(--fs-small)/1.25 var(--body);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+.btn-p {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-p:hover {
+  box-shadow: 0 0 30px var(--glow);
+}
+.btn-g {
+  border-color: var(--line);
+  color: var(--txt);
+  background: none;
+}
+.btn-g:hover {
+  border-color: var(--accent);
+}

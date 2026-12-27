@@ -1,0 +1,312 @@
+/* ServicePage.tsx: GIS, BIM and AI Solutions. */
+
+.sv-cmp h2 {
+  max-width: none;
+  text-wrap: balance;
+}
+.sv-cmp .sub {
+  margin-bottom: 40px;
+}
+.sv-get {
+  background: var(--stage);
+  color: var(--ink);
+  --txt: var(--ink);
+  --mut: var(--ink2);
+  --line: var(--bline);
+  padding: 100px 0;
+}
+.sv-get .wrap {
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+  gap: clamp(28px, 4vw, 72px);
+}
+.sv-get dl div {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.sv-get dl div:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+.sv-get dt {
+  font-size: var(--fs-h3);
+}
+.sv-get dd {
+  font-size: var(--fs-body);
+  margin: 0;
+}
+/* AI Solutions: seven steps on one line */
+.sv-flow h2 {
+  max-width: none;
+}
+.sv-flow ol {
+  list-style: none;
+  margin: 70px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0 20px;
+  position: relative;
+  color: var(--mut);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.sv-flow ol:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--line);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  transition: transform 1.8s cubic-bezier(0.3, 0, 0.1, 1) 0.2s;
+}
+.sv-flow .in:before {
+  transform: none;
+}
+.sv-flow li {
+  position: relative;
+  padding-top: 38px;
+}
+.sv-flow li:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+.sv-flow .ok:before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.sv-flow b {
+  display: block;
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+  color: var(--txt);
+}
+.sv-flow small {
+  display: block;
+  margin: 12px 0 2px;
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+/* projects: three picture cards */
+.sv-pics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.sv-work {
+  padding-bottom: 0;
+}
+.sv-pics article > div {
+  aspect-ratio: 4/5;
+  border-radius: 8px;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 round 8px);
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sv-pics .in > div {
+  clip-path: inset(0 round 8px);
+}
+.sv-pics .rv {
+  opacity: 1;
+  transform: none;
+}
+.sv-pics article:nth-child(2) > div {
+  transition-delay: 0.15s;
+}
+.sv-pics article:nth-child(3) > div {
+  transition-delay: 0.3s;
+}
+.sv-cmp h2,
+.sv-cmp .sub,
+.sv-get .rv,
+.sv-work h2 {
+  transition:
+    opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms);
+}
+.sv-cmp h2:not(.in),
+.sv-cmp .sub:not(.in),
+.sv-get .rv:not(.in),
+.sv-work h2:not(.in) {
+  transform: translateY(16px);
+}
+.sv-cmp .sub,
+.sv-get .sub {
+  --i: 1;
+}
+.sv-get dl {
+  --i: 2;
+}
+.sv-pics .slot {
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sv-pics article:hover .slot {
+  transform: scale(1.04);
+}
+.sv-pics article:nth-child(2) .slot {
+  background: #2a4380;
+}
+.sv-pics h3 {
+  margin-top: 18px;
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+}
+.sv-pics p {
+  color: var(--mut);
+  font-size: var(--fs-body);
+  margin-top: 4px;
+}
+@media (max-width: 900px) {
+  .sv-flow ol {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 44px;
+  }
+  .sv-flow ol:before {
+    top: 0;
+    bottom: 0;
+    left: 8px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+  }
+  .sv-flow li {
+    padding: 0 0 0 38px;
+  }
+  .sv-flow li:before {
+    top: 5px;
+  }
+  .sv-flow small {
+    margin-top: 4px;
+  }
+  .sv-get .wrap {
+    grid-template-columns: 1fr;
+  }
+  .sv-pics {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--pad);
+    margin-left: calc(-1 * var(--pad));
+    margin-right: calc(-1 * var(--pad));
+    padding: 0 var(--pad) 12px;
+  }
+  .sv-pics article {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+  }
+  .sv-get dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+/* GIS, BIM, AI Solutions: the service list (.biz.sm.svl). On phones the details sit inside each row (.more). */
+.svl .biz-row {
+  cursor: default;
+}
+.svl .go {
+  display: none;
+}
+.biz.svl .biz-row {
+  padding: 14px 0;
+}
+.biz.svl .biz-row b {
+  grid-column: 2/4;
+  font-size: var(--fs-h2);
+}
+@media (min-width: 901px) and (hover: hover) {
+  .biz.svl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.svl .biz-stage {
+  justify-self: end;
+  width: 100%;
+  max-width: max(320px, calc((100vh - 370px) * 1.25));
+}
+.svl.flip .biz-stage {
+  justify-self: start;
+}
+.svl .biz-cap {
+  margin-top: 18px;
+}
+.svl-tl {
+  display: block;
+  font: 500 var(--fs-h3)/1.25 var(--head);
+  letter-spacing: var(--k-h3);
+  color: var(--txt);
+}
+.pts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0 20px;
+  margin-top: 12px;
+}
+.pts div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.pts dt {
+  font-size: var(--fs-body);
+}
+.pts dd {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.pts:has(> :nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+} /* four points: two rows of two */
+.more {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+} /* desktop: hidden, kept for screen readers */
+@media (max-width: 900px), (hover: none) {
+  .biz.sm .more {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    grid-area: 3/1/4/-1;
+    margin-top: 14px;
+  }
+  .more .svl-tl {
+    font-size: var(--fs-lead);
+  }
+  .more .pts {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .more .pts div {
+    padding: 0;
+    border: 0;
+  }
+  .more .pts dd {
+    font-size: var(--fs-small);
+  }
+}

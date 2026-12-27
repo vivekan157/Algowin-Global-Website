@@ -1,0 +1,237 @@
+/* Nav.tsx: a full bar at the top, a floating capsule (.cap) after the first scroll. */
+
+/* narrow laptop: no room for the button in the menu */
+@media (min-width: 901px) and (max-width: 1020px) {
+  nav > .btn {
+    display: none;
+  }
+}
+nav {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 18px var(--pad);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font-size: var(--fs-small);
+  --e: cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition:
+    top 0.5s var(--e),
+    left 0.5s var(--e),
+    right 0.5s var(--e),
+    padding 0.5s var(--e),
+    background-color 0.35s,
+    border-color 0.35s,
+    box-shadow 0.5s;
+}
+nav:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px -1px -56px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--bg) 90%, transparent),
+    color-mix(in srgb, var(--bg) 62%, transparent) 50%,
+    transparent
+  );
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+nav:not(.cap) .menu > li > a {
+  color: var(--txt);
+}
+nav.cap {
+  top: 12px;
+  left: max(16px, calc(50% - 600px));
+  right: max(16px, calc(50% - 600px));
+  padding: 9px 10px 9px 26px;
+  background-color: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: color-mix(in srgb, var(--line) 75%, transparent);
+  box-shadow: 0 14px 40px #0005;
+}
+nav.cap:before {
+  opacity: 0;
+}
+nav.cap .logo svg {
+  height: 26px;
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+.menu > li {
+  position: relative;
+}
+.menu a {
+  color: var(--mut);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: color 0.2s;
+}
+.menu a:hover,
+.menu .on {
+  color: var(--txt);
+}
+.menu .on {
+  box-shadow: 0 2px 0 var(--accent);
+}
+.dd:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 18px;
+}
+.dd {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -20px;
+  min-width: 270px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px #0006;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: 0.2s;
+}
+li:hover > .dd,
+li:focus-within > .dd,
+.dd.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.dd a {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--txt);
+}
+.dd a:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.dd a span {
+  font: var(--fs-micro)/1.25 var(--mono);
+  color: var(--accent);
+  padding-top: 2px;
+}
+.dd hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 6px 0;
+}
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--rb);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+/* menu dropdown columns */
+.dd {
+  display: flex;
+  gap: 6px;
+}
+.dd > div {
+  min-width: 210px;
+}
+.dd h6 {
+  font: 500 var(--fs-small)/1.25 var(--body);
+  color: var(--mut);
+  padding: 8px 12px 6px;
+}
+@media (max-width: 900px) {
+  .dd {
+    flex-direction: column;
+  }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  .menu {
+    --g: 9px;
+  }
+}
+@media (min-width: 901px) {
+  .menu a,
+  nav .btn {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  nav {
+    gap: 14px;
+    font-size: var(--fs-small);
+  }
+  .menu {
+    gap: var(--g, 14px);
+  }
+  nav .logo svg {
+    height: 24px;
+  }
+  nav > .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .burger {
+    display: block;
+  }
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100svh - 96px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 26px 24px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    display: none;
+  }
+  nav:not(.cap) .menu {
+    left: 16px;
+    right: 16px;
+  }
+  .menu.open {
+    display: flex;
+  }
+  .dd:before {
+    display: none;
+  }
+  .dd {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    background: none;
+    padding: 0 0 0 12px;
+  }
+  nav > .btn {
+    display: none;
+  }
+}

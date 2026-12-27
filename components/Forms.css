@@ -1,0 +1,86 @@
+/* Forms.tsx: the book a demo form and the job application form. */
+
+form,
+.done {
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 8px;
+  background: var(--card);
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 24px;
+}
+form .full {
+  grid-column: 1/-1;
+}
+label {
+  display: block;
+  font: 500 var(--fs-small)/1.25 var(--body);
+  color: var(--mut);
+  margin-bottom: 8px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--txt);
+  font: var(--fs-body)/1.25 var(--body);
+}
+textarea {
+  display: block;
+  resize: vertical;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+.note {
+  display: block;
+  margin-top: 14px;
+  font-size: var(--fs-small);
+  color: var(--mut);
+}
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Forms (not in the design mock) */
+.trap {
+  position: absolute;
+  left: -200vw;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.note a {
+  text-decoration: underline;
+}
+.done:focus {
+  outline: 0;
+}
+input[type="file"] {
+  padding: 9px 14px;
+}
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--rb);
+  background: transparent;
+  color: var(--txt);
+  font: 500 var(--fs-small)/1.25 var(--body);
+  cursor: pointer;
+}
