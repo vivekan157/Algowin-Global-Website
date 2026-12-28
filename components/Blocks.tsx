@@ -71,8 +71,8 @@ export function DemoBand() {
           </div>
           <div className="wipe">
             <Photo
-              file="home-demo"
-              alt="Book a demo: a meeting room, or the team with a client"
+              file="demo-top"
+              alt="A presenter shows Algowin on a wall screen to seven people at a meeting table"
             />
           </div>
         </div>

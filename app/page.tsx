@@ -10,7 +10,6 @@ import {
   pipeline,
   siteUrl,
   socials,
-  stages,
 } from "@/content/site";
 
 // data for search engines (schema.org); placeholder social links are left out
@@ -50,40 +49,6 @@ export default function HomePage() {
           </div>
         </section>
         <ProofBand />
-        <section>
-          <div className="wrap">
-            <div className="how-head" data-in>
-              <div>
-                <p className="tp-k rise">How it works</p>
-                <h2 className="rise">
-                  Six stages, from site search to live network.
-                </h2>
-              </div>
-              <Link className="btn btn-g rise" href="/how">
-                See the full workflow
-              </Link>
-            </div>
-            <ol className="stages" data-in>
-              {stages.map((stage, i) => (
-                <li
-                  key={stage.name}
-                  style={{ "--i": i } as React.CSSProperties}
-                >
-                  <small>0{i + 1}</small>
-                  <b>{stage.name}</b>
-                  <span>
-                    {stage.chips.map((chip, n) => (
-                      <Fragment key={chip}>
-                        {n > 0 && <br />}
-                        {chip}
-                      </Fragment>
-                    ))}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
         <div className="wrap">
           <div className="toolline" data-in>
             <h3 className="rise">Built on the tools your teams already use.</h3>

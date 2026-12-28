@@ -30,8 +30,8 @@ export default function CareersPage() {
   return (
     <>
       <PageTop
-        photo="careers-top"
-        alt="Wide photo: the office or the team at work"
+        photo="demo-top"
+        alt="A presenter shows Algowin on a wall screen to seven people at a meeting table"
         heading="Build the networks *people rely on.*"
         lead={lead}
       >

@@ -6,6 +6,7 @@
   grid-template-columns: var(--cols);
   gap: 16px var(--gap);
   align-items: baseline;
+  margin-top: var(--sec);
   padding: 34px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);

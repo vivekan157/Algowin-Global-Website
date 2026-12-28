@@ -2,7 +2,7 @@
 
 /* Home story: placement of the picture and the words */
 .story {
-  height: 3510vh;
+  height: 1200vh; /* HOLD in public/story/story3d.js shares it out */
   position: relative;
 }
 .stage {
@@ -580,17 +580,22 @@
   background: none;
   cursor: pointer;
   text-align: left;
-  font: 500 max(28px, min(var(--fs-xl), 6.3vh))/1.1 var(--head);
+  font: 500 20px/1.7 var(--head);
   letter-spacing: normal;
   color: var(--txt);
-  opacity: 0.2;
-  transition: opacity 0.4s;
+  opacity: 0.6;
+  transition:
+    font-size 0.4s,
+    line-height 0.4s,
+    opacity 0.4s;
 }
 .words button:hover {
-  opacity: 0.5;
+  opacity: 0.85;
 }
-.words .on {
-  opacity: 1 !important;
+.words button.on {
+  font-size: max(28px, min(var(--fs-xl), 6.3vh));
+  line-height: 1.25;
+  opacity: 1;
 }
 .say {
   display: grid;
@@ -691,7 +696,7 @@ nav.cap ~ #app .cue {
   border-color: var(--accent);
   color: var(--on-accent);
 }
-.st-del a:hover {
+.st-del a:not(.cur):hover {
   border-color: var(--accent);
   color: var(--accent);
 }

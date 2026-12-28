@@ -9,9 +9,9 @@ import {
 } from "react";
 import {
   agents,
-  assets,
   cards,
   fiberStrip,
+  steps,
   stops,
   topics,
   turns,
@@ -137,21 +137,27 @@ function waitGlobe(canvas: HTMLCanvasElement) {
   return () => cancelAnimationFrame(frame);
 }
 
+const chips = steps.flatMap((step) => step.chips); // same order as in Story.tsx
+
 // called by the story scripts when the position changes
 function showStep(story: HTMLElement, position: number) {
   const turn = turns.findIndex((v) => position < v);
   const step = turn < 0 ? turns.length : turn;
-  const between = (range: { from: number; to: number }) =>
-    position > range.from && position < range.to;
+  const between = ({
+    from = Infinity,
+    to = 0,
+  }: {
+    from?: number;
+    to?: number;
+  }) => position >= from && position < to;
 
   story
     .querySelectorAll(".hud")
     .forEach((el, k) => el.classList.toggle("on", between(cards[k])));
   story.querySelector(".ftth")!.classList.toggle("on", between(fiberStrip));
-  // the five chips of the BIM step (6th) follow assets 4 to 8
   story
-    .querySelectorAll(".say div:nth-child(6) .st-del span")
-    .forEach((el, k) => el.classList.toggle("cur", between(assets[k + 4])));
+    .querySelectorAll(".st-del > *")
+    .forEach((el, k) => el.classList.toggle("cur", between(chips[k])));
 
   if (story.dataset.step === String(step)) return;
   story.dataset.step = String(step);

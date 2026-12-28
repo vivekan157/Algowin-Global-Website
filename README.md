@@ -25,7 +25,7 @@ terminal instead of being sent.
 
 | You want to change                                                                        | File                  |
 | ----------------------------------------------------------------------------------------- | --------------------- |
-| Text of the home page, the numbers, the six stages, social links, the two inbox addresses | `content/site.ts`     |
+| Text of the home page, the numbers, the pipeline, social links, the two inbox addresses   | `content/site.ts`     |
 | Menu and footer links                                                                     | `content/nav.ts`      |
 | A telecom service (text, facts, tools, pictures)                                          | `content/telecom.ts`  |
 | GIS, BIM, AI Solutions                                                                    | `content/services.ts` |

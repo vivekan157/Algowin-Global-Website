@@ -101,8 +101,8 @@ nav.cap .logo svg {
   min-width: 270px;
   padding: 10px;
   border-radius: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--inkt);
+  border: 1px solid var(--bline);
   box-shadow: 0 20px 50px #0006;
   opacity: 0;
   visibility: hidden;
@@ -120,10 +120,13 @@ li:focus-within > .dd {
   gap: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  color: var(--txt);
+  color: var(--ink);
 }
-.dd a:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+.dd a:hover,
+.dd a:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+  outline-color: var(--ink);
 }
 .burger {
   display: none;
@@ -140,11 +143,12 @@ li:focus-within > .dd {
   gap: 6px;
 }
 .dd > div {
+  flex-grow: 1;
   min-width: 210px;
 }
 .dd h6 {
   font: 500 var(--fs-small)/1.25 var(--body);
-  color: var(--mut);
+  color: var(--ink2);
   padding: 8px 12px 6px;
 }
 @media (max-width: 900px) {
@@ -219,6 +223,13 @@ li:focus-within > .dd {
     border: 0;
     background: none;
     padding: 0 0 0 12px;
+  }
+  /* the phone menu keeps its dark ground */
+  .dd a {
+    color: var(--txt);
+  }
+  .dd h6 {
+    color: var(--mut);
   }
   nav > .btn {
     display: none;

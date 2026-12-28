@@ -93,14 +93,6 @@ section {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-/* a heading with a link on its right */
-.how-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-}
 .lite {
   background: var(--stage);
   color: var(--ink);

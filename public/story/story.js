@@ -164,19 +164,19 @@ function model(top,e,pr,to,dep){const[x,z,w,d]=BIM,fl=BIM[4]/12,col=(m,ink=T.lut
 
 /* ===== the opening: globe -> USA -> one state, as SVG, so it stays sharp and takes the theme colours ===== */
 const D2R=Math.PI/180,vec=(lo,la)=>{const c=Math.cos(la*D2R);return[c*Math.sin(lo*D2R),Math.sin(la*D2R),c*Math.cos(lo*D2R)]},ring=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(vec(a[i],a[i+1]));return o};
-const mask=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),w=c.width=2880,h=c.height=1440,at=(o,l)=>(l-90)*-8;   // land test: red = land, green = USA, blue = Georgia
+const mask=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),w=c.width=2880,h=c.height=1440,at=(o,l)=>(l-90)*-8;   // land test: red = land, green = USA, blue = the Bay Area
   const fill=(rs,f)=>{x.fillStyle=f;x.beginPath();for(const a of rs){for(let i=0;i<a.length;i+=2)x[i?'lineTo':'moveTo']((a[i]+180)*8,at(0,a[i+1]));x.closePath()}x.fill('evenodd')};
-  fill(GEO.w,'#f00');fill(GEO.u,'#ff0');fill(GEO.s['13'],'#fff');const d=x.getImageData(0,0,w,h).data;return(lo,la)=>{const i=(Math.min(h-1,(90-la)*8|0)*w+Math.min(w-1,(lo+180)*8|0))*4;return d[i+2]>128?3:d[i+1]>128?2:d[i]>128?1:0}})();
-const DOT=[[],[],[]];   // world, USA, Georgia: finer and finer, so the scan stays dense while zooming in
+  fill(GEO.w,'#f00');fill(GEO.u,'#ff0');fill(GEO.b,'#fff');const d=x.getImageData(0,0,w,h).data;return(lo,la)=>{const i=(Math.min(h-1,(90-la)*8|0)*w+Math.min(w-1,(lo+180)*8|0))*4;return d[i+2]>128?3:d[i+1]>128?2:d[i]>128?1:0}})();
+const DOT=[[],[],[]];   // world, USA, Bay Area: finer and finer, so the scan stays dense while zooming in
 {const n=Q>9?110000:24000;for(let i=0;i<n;i++){const la=Math.asin(1-2*(i+.5)/n)/D2R,lo=(i*137.50776)%360-180,m=mask(lo,la);if(m)DOT[0].push(vec(lo,la))}
   const q=Q>9?1:2;for(let la=24;la<50;la+=.17*q)for(let lo=-125;lo<-66;lo+=.22*q)if(mask(lo,la)>1)DOT[1].push(vec(lo+R(.1),la+R(.08)));
-  for(let la=30;la<35.2;la+=.035*q)for(let lo=-86;lo<-80.5;lo+=.042*q)if(mask(lo,la)>2)DOT[2].push(vec(lo+R(.02),la+R(.02)))}
-const WR=GEO.w.map(ring),UR=GEO.u.map(ring),SR=Object.values(GEO.s).flat().map(ring),GR=GEO.s['13'].map(ring),GRAT=[];
+  for(let la=36.8;la<39;la+=.018*q)for(let lo=-123.7;lo<-121.1;lo+=.022*q)if(mask(lo,la)>2)DOT[2].push(vec(lo+R(.01),la+R(.01)))}
+const WR=GEO.w.map(ring),UR=GEO.u.map(ring),SR=Object.values(GEO.s).flat().map(ring),GR=GEO.b.map(ring),GRAT=[];
 for(let lo=-180;lo<180;lo+=15)GRAT.push(Array.from({length:57},(_,i)=>vec(lo,-84+i*3)));for(let la=-75;la<90;la+=15)GRAT.push(Array.from({length:121},(_,i)=>vec(-180+i*3,la)));
 const SAT=vec(-24,47),ORB=(()=>{const c=[SAT[1]*.9-SAT[2]*.35,-SAT[0]*.9,SAT[0]*.35],l=Math.hypot(...c);return Array.from({length:181},(_,i)=>{const a=i*2*D2R;return SAT.map((v,k)=>1.72*(v*Math.cos(a)+c[k]/l*Math.sin(a)))})})();   // a circle through the satellite
 function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.25));sv.style.display=p<0?'':'none';if(p>=0)return;
   const w=sv.clientWidth,h=sv.clientHeight,wide=w>800,M=wide?h:w*1.05,ox=w*(wide?.65:.5),oy=h*(wide?.55:.36),sm=(a,b)=>{const t=Math.min(1,Math.max(0,(q-a)/(b-a)));return t*t*(3-2*t)};
-  const a=sm(.05,.5),b=sm(.55,1),lo=mix(mix(-70,-95.5,a),-83.4,b),la=mix(mix(20,38,a),32.7,b),r=M*Math.exp(mix(mix(Math.log(.37),Math.log(1.22),a),Math.log(12),b));
+  const a=sm(.05,.5),b=sm(.4,.78),lo=mix(mix(-70,-105,a),-122.2,b),la=mix(mix(20,38,a),37.8,b),r=M*Math.exp(mix(mix(Math.log(.37),Math.log(1.22),a),Math.log(20),b));
   const f=vec(lo,la),e=[Math.cos(lo*D2R),0,-Math.sin(lo*D2R)],n=[f[1]*e[2],f[2]*e[0]-f[0]*e[2],-f[1]*e[0]],dot=(v,k)=>v[0]*k[0]+v[1]*k[1]+v[2]*k[2],X=v=>(ox+dot(v,e)*r).toFixed(1),Y=v=>(oy-dot(v,n)*r).toFixed(1);
   const path=rs=>{let d='';for(const g of rs){let on=false;for(const v of g){if(dot(v,f)>.01){d+=(on?'L':'M')+X(v)+' '+Y(v);on=true}else on=false}}return d};
   // on the canvas: sky, sphere and scan dots (thousands of them, too slow as SVG). It fades into the street with the SVG on top
@@ -191,7 +191,7 @@ function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.2
   ds(DOT[0],mix(1.5,2.1,a)*M/760,1-sm(.5,.72)*.8,T.h0);ds(DOT[1],mix(.9,1.7,a)*M/760,sm(.02,.4),T.h0);ds(DOT[2],mix(1.2,1.8,b)*M/760,sm(.36,.5),T.ac);
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;
   // satellite, and its beam down to a circle on the ground: the whole country first, then the one state
-  const k=sm(.1,.48),tl=mix(-97,-83.4,k),ta=mix(39,32.7,k),rho=mix(11,2.9,k),S0=SAT.map(c=>c*1.72),sx=ox+dot(S0,e)*r,sy=oy-dot(S0,n)*r,tc=vec(tl,ta);
+  const k=sm(.1,.48),tl=mix(-97,-122.2,k),ta=mix(39,37.8,k),rho=mix(11,1.8,k),S0=vec(mix(-24,-72,k),47).map(c=>c*1.72),sx=ox+dot(S0,e)*r,sy=oy-dot(S0,n)*r,tc=vec(tl,ta);
   const te=[Math.cos(tl*D2R),0,-Math.sin(tl*D2R)],tn=[tc[1]*te[2],tc[2]*te[0]-tc[0]*te[2],-tc[1]*te[0]],circ=m=>Array.from({length:73},(_,i)=>{const g=i*5*D2R,c=Math.cos(rho*m*D2R),s=Math.sin(rho*m*D2R);return[0,1,2].map(j=>tc[j]*c+(te[j]*Math.cos(g)+tn[j]*Math.sin(g))*s)});
   const tx=+X(tc),ty=+Y(tc),ang=Math.atan2(ty-sy,tx-sx),side=v=>{let d=Math.atan2(+Y(v)-sy,+X(v)-sx)-ang;return d>Math.PI?d-6.283:d<-Math.PI?d+6.283:d},C=circ(1),hi=C.reduce((m,v)=>side(v)>side(m)?v:m),lw=C.reduce((m,v)=>side(v)<side(m)?v:m);
   const scl=M/760*mix(1,1.7,a),fade=1-sm(.72,.95),panel=x=>`<rect x="${x}" y="-17" width="74" height="34"/><path d="M${x} -5.7h74M${x} 5.7h74${[1,2,3,4].map(i=>`M${x+i*14.8} -17v34`).join('')}" stroke-width=".7"/>`;
@@ -210,7 +210,7 @@ function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.2
   <g opacity="${fade}"><path d="M${sx} ${sy}L${X(hi)} ${Y(hi)}${path([C]).replace(/M/g,'L')}L${X(lw)} ${Y(lw)}Z" fill="url(#g3)" opacity=".75"/>
   <g fill="none" stroke="var(--accent)">${T.glow?`<path d="${path([C])}" stroke-width="6" opacity=".6" filter="url(#g4)"/>`:''}<path d="${path([C])}" stroke-width="1.8"/><path d="${path([circ(1.35)])}" opacity=".45"/><path d="${path([circ(1.75)])}" opacity=".2"/><path d="M${sx} ${sy}L${tx} ${ty}" stroke-width="2.4"/></g><circle cx="${tx}" cy="${ty}" r="4.5" fill="var(--accent)"/></g>
   <g transform="translate(${sx} ${sy}) rotate(${ang/D2R-90}) scale(${scl})" fill="var(--bg2)" stroke="var(--hi)" stroke-width="1.3">${panel(-98)}${panel(24)}<path d="M-24 0h48" stroke-width="3"/><rect x="-14" y="-22" width="28" height="38" rx="2" fill="var(--bg)"/><path d="M-14 -10h28M-14 4h28" stroke-width=".8"/><path d="M-13 28Q0 10 13 28Z" fill="var(--hi)"/><path d="M0 22v12" stroke="var(--accent)" stroke-width="2"/></g>
-  ${tag(tx,ty,'United States',1-sm(.08,.2))}${tag(tx,ty,'Georgia',Math.min(sm(.42,.5),fade))}`}
+  ${tag(tx,ty,'United States',1-sm(.08,.2))}${tag(tx,ty,'Bay Area, California',Math.min(sm(.42,.5),fade))}`}
 
 /* ===== scroll ===== */
 const still=matchMedia('(prefers-reduced-motion:reduce)');let cur=-1,raf=0,dirty=true,last=0,slow=0;

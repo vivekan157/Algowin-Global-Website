@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Algowin",
-    images: "/images/home-demo.jpg",
+    images: "/images/demo-top.jpg",
   },
   twitter: { card: "summary_large_image" },
 };

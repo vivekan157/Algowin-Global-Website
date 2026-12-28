@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BizList from "@/components/BizList";
 import { DemoBand, Numbers } from "@/components/Blocks";
 import DemoLink from "@/components/DemoLink";
@@ -49,14 +48,9 @@ export default function TelecomPage() {
         ))}
         <section>
           <div className="wrap">
-            <div className="how-head" data-in>
-              <div>
-                <p className="tp-k rise">Proven at scale</p>
-                <h2 className="rise">Numbers from the field.</h2>
-              </div>
-              <Link className="btn btn-g rise" href="/how">
-                See how a project runs
-              </Link>
+            <div data-in>
+              <p className="tp-k rise">Proven at scale</p>
+              <h2 className="rise">Numbers from the field.</h2>
             </div>
             <Numbers />
           </div>

@@ -4,7 +4,7 @@ import { scrollThrough } from "./pages";
 
 for (const path of pagePaths) {
   test(`${path} works`, async ({ page }) => {
-    if (path === "/") test.slow(); // the home story is 35 screens tall
+    if (path === "/") test.slow(); // the home story is 12 screens tall
     const errors: string[] = [];
     page.on(
       "console",

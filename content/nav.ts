@@ -5,7 +5,7 @@ type NavLink = { label: string; href: string };
 export type MenuItem = {
   key: string;
   label: string;
-  columns?: { heading: string; links: NavLink[] }[];
+  columns?: { heading?: string; links: NavLink[] }[];
 };
 
 const telecomLinks = (group: "Wireless" | "Wireline"): NavLink[] =>
@@ -32,12 +32,12 @@ export const menu: MenuItem[] = [
   {
     key: "gis",
     label: "GIS",
-    columns: [{ heading: "Services", links: topicLinks("gis") }],
+    columns: [{ links: topicLinks("gis") }],
   },
   {
     key: "bim",
     label: "BIM",
-    columns: [{ heading: "Services", links: topicLinks("bim") }],
+    columns: [{ links: topicLinks("bim") }],
   },
   {
     key: "ai",
@@ -78,7 +78,6 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Our Technology", href: "/technology" },
-      { label: "How it works", href: "/how" },
       { label: "Careers", href: "/careers" },
       { label: "Book a demo", href: "/demo" },
     ],

@@ -9,8 +9,6 @@
 @import "../components/Nav.css";
 @import "../components/Photo.css";
 @import "../components/PageTop.css";
-@import "../components/HowScene.css";
-@import "../components/Timeline.css";
 @import "../components/Manifesto.css";
 @import "../components/BeforeAfter.css";
 @import "../components/Story.css";
@@ -22,7 +20,6 @@
 @import "../components/Forms.css";
 @import "../components/Footer.css";
 @import "./home.css";
-@import "./how/how.css";
 @import "./technology/technology.css";
 @import "./demo/demo.css";
 @import "./careers/careers.css";

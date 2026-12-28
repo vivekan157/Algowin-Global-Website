@@ -1,7 +1,8 @@
 // Positions (stops, turns, from, to) match the camera path in public/story/story3d.js: change them together.
 // All figures on the panels are examples, not client results.
 
-type Chip = { label: string; href?: string };
+// from, to: while the picture shows it, the chip is lit. Without them it never lights up
+type Chip = { label: string; href?: string; from?: number; to?: number };
 
 type Step = {
   topic: string; // steps with the same topic share one word in the side list
@@ -47,9 +48,9 @@ export const steps: Step[] = [
     label: "GIS: base mapping",
     text: "Every project starts from above. Poles, parcels and routes are mapped first, so design starts from what is really there.",
     chips: [
-      { label: "Mapped routes" },
-      { label: "Located assets" },
-      { label: "Layered data" },
+      { label: "Mapped routes", from: -1, to: -0.36 },
+      { label: "Located assets", from: -0.36, to: 0.03 },
+      { label: "Layered data", from: 0.03, to: 0.16 },
     ],
     button: { label: "Explore GIS →", href: "/gis" },
   },
@@ -57,7 +58,10 @@ export const steps: Step[] = [
     topic: "GIS",
     label: "GIS: LiDAR survey",
     text: "A car with a laser scanner measures the whole street in one drive. Every pole, sign, signal and crosswalk is found, measured and recorded.",
-    chips: [{ label: "Point cloud" }, { label: "Asset detection" }],
+    chips: [
+      { label: "Point cloud", from: 0.16, to: 0.385 },
+      { label: "Asset detection", from: 0.385, to: 0.75 },
+    ],
     button: { label: "Explore GIS →", href: "/gis" },
   },
   {
@@ -67,7 +71,7 @@ export const steps: Step[] = [
     chips: [
       { label: "ISP", href: "/telecom/isp" },
       { label: "OSP", href: "/telecom/fiber" },
-      { label: "PLA", href: "/telecom/pla" },
+      { label: "PLA", from: 0.75, to: 1.12, href: "/telecom/pla" },
       { label: "Permitting", href: "/telecom/row" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
@@ -78,9 +82,9 @@ export const steps: Step[] = [
     text: "The fiber route is designed end to end, from the central office to the home, on poles and underground.",
     chips: [
       { label: "ISP", href: "/telecom/isp" },
-      { label: "OSP", href: "/telecom/fiber" },
+      { label: "OSP", from: 1.12, to: 1.6, href: "/telecom/fiber" },
       { label: "PLA", href: "/telecom/pla" },
-      { label: "Permitting", href: "/telecom/row" },
+      { label: "Permitting", from: 1.19, to: 1.335, href: "/telecom/row" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
   },
@@ -89,9 +93,14 @@ export const steps: Step[] = [
     label: "Telecom: wireless",
     text: "Antenna heights, directions and coverage are planned sector by sector, down to the small cell.",
     chips: [
-      { label: "4G / 5G Network Design", href: "/telecom/wireless" },
+      {
+        label: "4G / 5G Network Design",
+        from: 1.6,
+        to: 2,
+        href: "/telecom/wireless",
+      },
       { label: "DAS", href: "/telecom/das" },
-      { label: "RF & Design", href: "/telecom/rf" },
+      { label: "RF & Design", from: 2, to: 2.5, href: "/telecom/rf" },
       { label: "As-Builts", href: "/telecom/ae" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
@@ -101,11 +110,11 @@ export const steps: Step[] = [
     label: "BIM",
     text: "One 3D model of the building, checked before anything is built. Problems are fixed on screen, not on site.",
     chips: [
-      { label: "Schedule" },
-      { label: "Structure" },
-      { label: "Clashes" },
-      { label: "Indoor signal" },
-      { label: "Sunlight" },
+      { label: "Schedule", from: 2.58, to: 2.745 },
+      { label: "Structure", from: 2.785, to: 2.895 },
+      { label: "Clashes", from: 3.13, to: 3.232 },
+      { label: "Indoor signal", from: 3.272, to: 3.34 },
+      { label: "Sunlight", from: 3.6, to: 3.71 },
     ],
     button: { label: "Explore BIM →", href: "/bim" },
   },
@@ -114,13 +123,13 @@ export const steps: Step[] = [
     label: "AI Solutions",
     text: "Any software your business needs, built from start to finish. Our people and AI agents handle every step, from the first idea to running it.",
     chips: [
-      { label: "Discover" },
-      { label: "Plan" },
-      { label: "Design" },
-      { label: "Build" },
-      { label: "Test" },
-      { label: "Ship" },
-      { label: "Run" },
+      { label: "Discover", from: 3.74, to: 3.9 },
+      { label: "Plan", from: 3.9, to: 4 },
+      { label: "Design", from: 4, to: 4.1 },
+      { label: "Build", from: 4.1, to: 4.2 },
+      { label: "Test", from: 4.2, to: 4.3 },
+      { label: "Ship", from: 4.3, to: 4.4 },
+      { label: "Run", from: 4.4, to: 4.5 },
     ],
     button: { label: "Explore AI Solutions →", href: "/ai" },
   },
@@ -143,6 +152,16 @@ console.assert(
         (i < 1 || p >= turns[i - 1]) && (i >= turns.length || p < turns[i]),
     ),
   "story: a step lies outside its own range",
+);
+console.assert(
+  steps.every((step, i) =>
+    step.chips.every(
+      ({ from, to }) =>
+        from === undefined ||
+        (from >= (turns[i - 1] ?? -1) && to! > from && to! <= turns[i]),
+    ),
+  ),
+  "story: a chip is lit outside its own step",
 );
 
 export const topics = steps.reduce<{ name: string; steps: number[] }[]>(
@@ -252,7 +271,7 @@ export const assets: Asset[] = [
     line: "UP-2207",
     drawing: `<path d="M23 4v39" stroke="#b98a58" stroke-width="3.5"/><path d="M9 11h28" stroke="#b98a58" stroke-width="3"/><path d="M12 9V5M34 9V5M18 9V5M28 9V5" stroke="#dfe8f5" stroke-width="2.500"/><rect x="27" y="17" width="8" height="12" rx="2" fill="#8f9bab" stroke="none"/><path d="M2 21c8 3 14 3 21 1 8 3 15 2 21-1" stroke="var(--accent)"/>`,
     rows: [
-      { name: "Location", value: "32.7512° N, 83.4021° W" },
+      { name: "Location", value: "37.7512° N, 122.4021° W" },
       { name: "Height", value: "40 ft" },
       { name: "Equipment", value: "Transformer" },
     ],
@@ -266,7 +285,7 @@ export const assets: Asset[] = [
     line: "SG-0418",
     drawing: `<g stroke="none"><rect x="6" y="1" width="34" height="44" rx="3" fill="#fff"/><rect x="7.800" y="2.800" width="30.400" height="40.400" rx="1.800" fill="none" stroke="#111" stroke-width="1.300"/><g fill="#111" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700"><text x="23" y="11.500" font-size="7.400">SPEED</text><text x="23" y="18.800" font-size="7.400">LIMIT</text><text x="23" y="39.500" font-size="25" letter-spacing="-1">35</text></g></g>`,
     rows: [
-      { name: "Location", value: "32.7513° N, 83.4024° W" },
+      { name: "Location", value: "37.7513° N, 122.4024° W" },
       { name: "Type", value: "R2-1, 35 mph" },
       { name: "Size", value: "36 × 48 in" },
     ],
@@ -280,7 +299,7 @@ export const assets: Asset[] = [
     line: "TS-0093",
     drawing: `<g stroke="none"><rect x="12" y="1" width="22" height="44" rx="4" fill="#14171c" stroke="#5a6675" stroke-width="1.200"/><circle cx="23" cy="9.500" r="5.200" fill="#ff3b30"/><circle cx="23" cy="23" r="5.200" fill="#ffb300"/><circle cx="23" cy="36.500" r="7" fill="#1fd66b" opacity=".3"/><circle cx="23" cy="36.500" r="5.200" fill="#1fd66b"/></g>`,
     rows: [
-      { name: "Location", value: "32.7515° N, 83.4023° W" },
+      { name: "Location", value: "37.7515° N, 122.4023° W" },
       { name: "Signal heads", value: "3" },
       { name: "Clearance", value: "18 ft" },
     ],
@@ -294,7 +313,7 @@ export const assets: Asset[] = [
     line: "CW-0127",
     drawing: `<g stroke="none"><path d="M10 6h26l9 34H1z" fill="#39424f"/><path d="M12 10h3l-4 26H5zM19 10h3l-1 26h-6zM26 10h3l3 26h-6zM33 10h3l7 26h-6z" fill="#fff"/></g>`,
     rows: [
-      { name: "Location", value: "32.7515° N, 83.4022° W" },
+      { name: "Location", value: "37.7515° N, 122.4022° W" },
       { name: "Marking", value: "Ladder bars" },
       { name: "Length", value: "42 ft" },
     ],

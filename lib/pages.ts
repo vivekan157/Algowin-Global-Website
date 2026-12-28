@@ -13,7 +13,6 @@ export const pagePaths = [
   "/technology/gis",
   "/about",
   "/careers",
-  "/how",
   "/demo",
   "/privacy",
 ];

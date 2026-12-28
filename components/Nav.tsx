@@ -55,8 +55,8 @@ export default function Nav({ menu }: { menu: MenuItem[] }) {
             {item.columns && (
               <div className="dd">
                 {item.columns.map((column) => (
-                  <div key={column.heading}>
-                    <h6>{column.heading}</h6>
+                  <div key={column.links[0].href}>
+                    {column.heading && <h6>{column.heading}</h6>}
                     {column.links.map((link) => (
                       <TopicLink key={link.href} href={link.href}>
                         {link.label}

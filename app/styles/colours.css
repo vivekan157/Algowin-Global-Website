@@ -34,7 +34,6 @@
   --on-cta: var(--ink);
   --cta-inkt: var(--inkt);
 }
-.cta,
 .cta2 {
   --ink: var(--on-cta);
   --inkt: var(--cta-inkt);
@@ -100,7 +99,5 @@
 */
 
 :root {
-  /* scene colours follow the theme */
-  --s-dot: color-mix(in srgb, var(--txt) 45%, var(--accent));
   --glow: color-mix(in srgb, var(--accent) 65%, transparent);
 }

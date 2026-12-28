@@ -30,8 +30,8 @@ export default function DemoPage() {
   return (
     <>
       <PageTop
-        photo="home-demo"
-        alt="Wide photo: a meeting room, or the team with a client"
+        photo="demo-top"
+        alt="A presenter shows Algowin on a wall screen to seven people at a meeting table"
         heading="See your own project *in a demo.*"
         lead={lead}
       >
