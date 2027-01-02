@@ -1,4 +1,4 @@
-/* Shared layout: page ground, side padding, sections, the light band (.lite) and small helpers. */
+/* Shared layout: page ground, side padding, sections, the coloured band (.lite) and small helpers. */
 
 * {
   box-sizing: border-box;
@@ -26,17 +26,16 @@ button {
   color: inherit;
 }
 :root {
-  --pad: clamp(24px, 5vw, 96px);
-}
-#app > :not(.story),
-footer {
+  /* the left and right edge of everything, the menu included; very wide windows get wider sides */
   --pad: max(clamp(24px, 5vw, 96px), calc(50vw - 864px));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cut: cubic-bezier(0.7, 0, 0.2, 1);
 }
 .wrap {
   padding: 0 var(--pad);
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-txt);
   outline-offset: 3px;
 }
 #app:focus {
@@ -57,7 +56,7 @@ footer {
 .fade {
   opacity: 0;
   transform: translateY(24px);
-  animation: up 0.9s forwards;
+  animation: up 0.9s var(--ease) forwards;
 }
 @keyframes up {
   to {
@@ -65,33 +64,20 @@ footer {
     transform: none;
   }
 }
-section {
-  padding: 110px 0;
-}
-.ph {
-  border: 1px dashed var(--line);
-  border-radius: 16px;
-  padding: 40px;
-  color: var(--mut);
-  line-height: 1.6;
-  max-width: 820px;
-}
 
-/* the page below its top (.hb): spacing and timing values the sections share */
+/* the page below its top (.hb): spacing values the sections share */
 .hb {
   --gap: clamp(28px, 4vw, 72px);
   --sec: clamp(64px, 8vw, 112px);
-  --cols: minmax(0, 43fr) minmax(0, 57fr);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --cut: cubic-bezier(0.7, 0, 0.2, 1);
-  --dim: var(--dimc);
+  --cols: minmax(0, 1fr) minmax(0, 1fr); /* every second column starts on the same line */
+}
+@media (max-width: 900px) {
+  .hb {
+    --cols: 1fr;
+  }
 }
 .hb section {
   padding: var(--sec) 0;
-}
-.hb h2 {
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .lite {
   background: var(--stage);
@@ -101,10 +87,15 @@ section {
   --line: var(--bline);
   --dim: var(--bdim);
   --accent: var(--ink);
+  --accent-txt: var(--ink);
+  --card: color-mix(in srgb, var(--ink) 9%, var(--stage));
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
     transition: none !important;
   }
 }

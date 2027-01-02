@@ -10,3 +10,109 @@
   color: var(--txt);
   transition: height 0.5s;
 }
+
+/* When the site opens, gold light draws the logo in the menu once: the squares, the letters, then the signal of the i.
+   No part keeps its animation style: each one ends as Logo.tsx draws it. The menu stays on a page change, so it does not play again. */
+@media (prefers-reduced-motion: no-preference) {
+  nav .logo rect {
+    animation: logo-square 0.62s ease-in-out calc(var(--i) * 45ms) backwards;
+  }
+  nav .logo .lg-letter {
+    --at: calc(0.3s + var(--i) * 90ms);
+    animation: logo-cool 0.9s linear var(--at) backwards;
+  }
+  nav .logo .lg-line {
+    animation: logo-line 0.5s ease-in-out var(--at) backwards;
+  }
+  nav .logo .lg-fill {
+    animation: logo-fill 0.4s ease-in-out var(--at) backwards;
+  }
+  nav .logo .lg-gold {
+    animation: logo-gold 0.22s ease-out calc(var(--at) + 0.375s) backwards;
+  }
+  nav .logo :is(.lg-dot, .lg-signal) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  nav .logo .lg-dot {
+    animation: logo-dot 0.32s ease-out 1.25s backwards;
+  }
+  nav .logo .lg-signal {
+    animation: logo-signal 0.62s ease-out 1.35s backwards;
+  }
+}
+@keyframes logo-square {
+  0% {
+    fill-opacity: 0;
+    stroke: var(--logo-gold, #fdb515);
+    stroke-width: 16px;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  60% {
+    fill-opacity: 0;
+    stroke-width: 16px;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    fill-opacity: 1;
+    stroke: var(--logo-gold, #fdb515);
+    stroke-width: 0;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-line {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-fill {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes logo-gold {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes logo-cool {
+  0%,
+  50% {
+    color: var(--logo-gold, #fdb515);
+  }
+  75% {
+    color: color-mix(in srgb, var(--txt), white 60%);
+  }
+}
+@keyframes logo-dot {
+  from {
+    scale: 0;
+  }
+  60% {
+    scale: 1.3;
+  }
+}
+@keyframes logo-signal {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  35% {
+    opacity: 1;
+    scale: 1;
+  }
+  55% {
+    opacity: 0.15;
+    scale: 1.25;
+  }
+}

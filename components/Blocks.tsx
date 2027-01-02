@@ -1,60 +1,60 @@
-import { manifesto, numbers } from "@/content/site";
+import { demoPhoto } from "@/content/site";
 import DemoLink from "./DemoLink";
-import Manifesto from "./Manifesto";
+import Em from "./Em";
 import Photo from "./Photo";
 
-type Fact = { value: string; label: string };
+// The parts every page is built from. Their order: README, house rule 5.
 
-export function Numbers({
-  items = numbers,
-  facts,
+export function SectionHead({
+  label,
+  heading,
+  text = [],
 }: {
-  items?: Fact[];
-  facts?: boolean;
+  label: string;
+  heading: string;
+  text?: string | string[]; // several: one paragraph each
 }) {
   return (
-    <ul className={facts ? "nums3 facts" : "nums3"} data-in>
-      {items.map((n) => (
-        <li key={n.label} className="rise">
-          <b>{n.value}</b>
-          <span>{n.label}</span>
-        </li>
+    <div className="biz-head" data-in>
+      <p className="tp-k rise">{label}</p>
+      <h2 className="rise">
+        <Em text={heading} />
+      </h2>
+      {[text].flat().map((paragraph) => (
+        <p key={paragraph} className="sub rise">
+          {paragraph}
+        </p>
       ))}
-    </ul>
+    </div>
   );
 }
 
-export function Glance({
-  name,
+// the head on the left, a list of names and details on the right
+export function FactBand({
   items,
+  light,
   children,
+  ...head
 }: {
-  name: string;
-  items: Fact[];
-  children?: React.ReactNode;
-}) {
+  items: { name: string; detail: string }[];
+  light?: boolean; // right after another blue band
+  children?: React.ReactNode; // under the head
+} & React.ComponentProps<typeof SectionHead>) {
   return (
-    <section className="lite">
+    <section className={light ? "facts" : "facts lite"}>
       <div className="wrap">
-        <p className="tp-k rise" data-in>
-          {name} at a glance
-        </p>
-        <Numbers items={items} facts />
-        {children}
-      </div>
-    </section>
-  );
-}
-
-export function ProofBand() {
-  return (
-    <section className="proof">
-      <div className="wrap">
-        <p className="tp-k rise" data-in>
-          Why we exist
-        </p>
-        <Manifesto text={manifesto} />
-        <Numbers />
+        <div>
+          <SectionHead {...head} />
+          {children}
+        </div>
+        <dl className="rv">
+          {items.map((item) => (
+            <div key={item.name}>
+              <dt>{item.name}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -62,18 +62,17 @@ export function ProofBand() {
 
 export function DemoBand() {
   return (
-    <section>
+    <section className="demo">
       <div className="wrap">
         <div className="cta2" data-in>
           <div>
-            <h2 className="rise">See your own project in a demo.</h2>
+            <h2 className="rise">
+              <Em text="See your own project in a demo." />
+            </h2>
             <DemoLink className="btn rise" />
           </div>
           <div className="wipe">
-            <Photo
-              file="demo-top"
-              alt="A presenter shows Algowin on a wall screen to seven people at a meeting table"
-            />
+            <Photo {...demoPhoto} />
           </div>
         </div>
       </div>

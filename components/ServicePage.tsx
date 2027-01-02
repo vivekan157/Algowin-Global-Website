@@ -1,20 +1,22 @@
-import { services, type Service } from "@/content/services";
-import BeforeAfter from "./BeforeAfter";
+import { services, type Service, type ServiceKey } from "@/content/services";
 import BizList, { type BizRow } from "./BizList";
-import { DemoBand } from "./Blocks";
+import { DemoBand, FactBand, SectionHead } from "./Blocks";
 import DemoLink from "./DemoLink";
 import PageTop from "./PageTop";
 import Photo from "./Photo";
 import SiteEffects from "./SiteEffects";
 import TopicLink from "./TopicLink";
 
-export default function ServicePage({ k }: { k: Service["key"] }) {
-  const s = services[k];
+type Topic = Service["blocks"][number]["topics"][number];
 
-  const rows: BizRow[] = s.topics.map((t, i) => {
+export default function ServicePage({ k }: { k: ServiceKey }) {
+  const s = services[k];
+  const topics = s.blocks.flatMap((block) => block.topics);
+
+  const toRow = (t: Topic): BizRow => {
     const details = (
       <>
-        <span className="svl-tl">{t.heading}</span>
+        <span className="svl-tl t-h3">{t.heading}</span>
         <dl className="pts">
           {t.points.map((p) => (
             <div key={p.name}>
@@ -28,31 +30,26 @@ export default function ServicePage({ k }: { k: Service["key"] }) {
     return {
       key: t.key,
       href: `/${k}#${t.key}`,
-      number: `0${i + 1}`,
+      number: `0${topics.indexOf(t) + 1}`, // goes on in the second block
       name: t.name,
       line: t.text,
-      photo: { file: `${k}-${i + 1}`, alt: t.photo },
+      photo: { file: `${k}/${t.key}`, alt: t.photo },
       caption: details,
-      more: <div className="more">{details}</div>,
+      more: <div className="more sr">{details}</div>,
     };
-  });
-
-  // where each block starts in the list
-  const starts = s.blocks.map((_, g) =>
-    s.blocks.slice(0, g).reduce((n, b) => n + b.count, 0),
-  );
+  };
 
   return (
     <>
       <PageTop
-        photo={`${k}-top`}
+        photo={`${k}/top`}
         alt={s.topPhoto}
         heading={s.heading}
         lead={s.lead}
       >
         <DemoLink />
-        <TopicLink className="btn btn-g" href={`/${k}#${s.topics[0].key}`}>
-          See the {s.flow ? "seven steps" : "five services"}
+        <TopicLink className="btn btn-g" href={`/${k}#${topics[0].key}`}>
+          {s.button}
         </TopicLink>
       </PageTop>
 
@@ -61,100 +58,45 @@ export default function ServicePage({ k }: { k: Service["key"] }) {
           <section key={block.label} className={g ? "lite" : undefined}>
             <div className="wrap">
               <BizList
-                rows={rows.slice(starts[g], starts[g] + block.count)}
+                rows={block.topics.map(toRow)}
                 variant={g ? "sm svl flip" : "sm svl"}
               >
-                <div className="biz-head" data-in>
-                  <p className="tp-k rise">{block.label}</p>
-                  <h2 className="rise">{block.heading}</h2>
-                  <p className="sub rise">{block.text}</p>
-                </div>
+                <SectionHead {...block} />
               </BizList>
             </div>
           </section>
         ))}
-      </div>
 
-      {s.flow && (
-        <section className="sv-flow">
-          <div className="wrap">
-            <h2 className="rv">Agents do the work. You make the decisions.</h2>
-            <p className="sub rv">
-              At each yellow point the work stops and waits until you approve
-              it.
-            </p>
-            <ol className="rv">
-              {s.flow.map((f) => (
-                <li key={f.step} className={f.approve ? "ok" : undefined}>
-                  <b>{f.step}</b>
-                  {f.approve && (
-                    <>
-                      <small>You approve</small>
-                      {f.approve}
-                    </>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+        <FactBand
+          label="What you receive"
+          {...s.receive}
+          light={s.blocks.length > 1}
+        />
 
-      {s.compare && (
-        <section className="sv-cmp">
-          <div className="wrap">
-            <h2 className="rv">{s.compare.heading}</h2>
-            <p className="sub rv">{s.compare.text}</p>
-            <BeforeAfter
-              before={{ file: `${k}-before`, alt: s.compare.before }}
-              after={{ file: `${k}-after`, alt: s.compare.after }}
-            />
-          </div>
-        </section>
-      )}
-
-      <section className="sv-get">
-        <div className="wrap">
-          <div>
-            <h2 className="rv">{s.receive.heading}</h2>
-            <p className="sub rv">{s.receive.text}</p>
-          </div>
-          <dl className="rv">
-            {s.receive.items.map((item) => (
-              <div key={item.name}>
-                <dt>{item.name}</dt>
-                <dd>{item.detail}</dd>
+        {s.projects && (
+          <section>
+            <div className="wrap">
+              <SectionHead label="Projects" heading={`Our ${s.name} work`} />
+              <div className="sv-pics">
+                {s.projects.map((shows, i) => (
+                  <article key={shows} data-in>
+                    <div>
+                      <Photo
+                        file={`${k}/project-${i + 1}`}
+                        alt={shows}
+                        sizes="(max-width: 900px) 342px, (max-width: 1939px) 33vw, 640px"
+                      />
+                    </div>
+                    {/* TODO: placeholders, the client must give the real projects (the best one, a second one, the team at work) */}
+                    <h3 className="t-h3">Project name</h3>
+                    <p>Place, and one line about the work</p>
+                  </article>
+                ))}
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {s.projects && (
-        <section className="sv-work">
-          <div className="wrap">
-            <h2 className="rv">Our {s.name} work</h2>
-            <div className="sv-pics">
-              {s.projects.map((shows, i) => (
-                <article key={shows} className="rv">
-                  <div>
-                    <Photo
-                      file={`${k}-project-${i + 1}`}
-                      alt={shows}
-                      sizes="(max-width: 900px) 80vw, 33vw"
-                    />
-                  </div>
-                  {/* TODO: placeholders, the client must give the real project names */}
-                  <h3>Project name</h3>
-                  <p>Place, and one line about the work</p>
-                </article>
-              ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      <div className="hb">
         <DemoBand />
       </div>
       <SiteEffects />

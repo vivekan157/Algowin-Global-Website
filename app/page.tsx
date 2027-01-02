@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import BizList from "@/components/BizList";
-import { DemoBand, ProofBand } from "@/components/Blocks";
+import { DemoBand, FactBand, SectionHead } from "@/components/Blocks";
 import SiteEffects from "@/components/SiteEffects";
 import Story from "@/components/Story";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import {
   businesses,
   company,
@@ -26,43 +26,44 @@ const organization = {
 };
 
 export default function HomePage() {
-  const tools = pipeline.flatMap((step) => step.tools);
   return (
     <>
       <Story />
+      <ThemeSwitch />
       <div className="hb">
         <section>
           <div className="wrap">
-            <p className="tp-k rise" data-in>
-              What we do
-            </p>
             <BizList
-              rows={businesses.map((b, i) => ({
+              rows={businesses.map((b) => ({
                 key: b.key,
                 href: `/${b.key}`,
                 name: b.name,
                 line: b.line,
-                photo: { file: `home-${i + 1}`, alt: b.photo },
+                photo: { file: `home/${b.key}`, alt: b.photo },
                 caption: b.caption,
               }))}
-            />
+            >
+              <SectionHead
+                label="What we do"
+                heading="Four services, one engineering team."
+                text="Telecom, GIS, BIM and AI, from the first survey to the as-built."
+              />
+            </BizList>
           </div>
         </section>
-        <ProofBand />
-        <div className="wrap">
-          <div className="toolline" data-in>
-            <h3 className="rise">Built on the tools your teams already use.</h3>
-            <p className="rise">
-              {tools.map((tool, i) => (
-                <Fragment key={tool.name}>
-                  <span>{tool.name}</span>
-                  {i < tools.length - 1 && ", "}
-                </Fragment>
-              ))}{" "}
-              <Link href="/technology">See our technology →</Link>
-            </p>
-          </div>
-        </div>
+        <FactBand
+          label="How we work"
+          heading="Built on the tools your teams already use."
+          text="Data moves one way: captured on site, mapped, checked, then drafted."
+          items={pipeline.map((step) => ({
+            name: step.name,
+            detail: step.tools.join(", "),
+          }))}
+        >
+          <Link className="btn btn-g" href="/technology">
+            See our technology
+          </Link>
+        </FactBand>
         <DemoBand />
       </div>
       <script

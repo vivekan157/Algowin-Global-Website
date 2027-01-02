@@ -1,6 +1,6 @@
-/* Colours. Every colour on the site comes from these variables. */
+/* The colours of each version. Home story: --bg2 sky, --lo/--hi scan points. --stage: ground of the bands (.lite).
+   --ink: text on a band. --inkt: text on an --ink button. */
 
-/* Colours. Home story: --bg2 sky, --lo/--hi scan points, --pa their strength, --glow2 their glow. --stage: the light band. */
 :root {
   --bg: #0e1734;
   --bg2: #16224a;
@@ -11,93 +11,88 @@
   --lo: #5b7cb8;
   --hi: #cfe0f7;
   --on-accent: #0e1734;
-  --pa: 1;
-  --glow2: 1;
   --r: 4px;
-  --logo: #4a7dff;
-}
-:root {
   --accent: #ffc20d;
-  --hl: var(--accent);
+  /* yellow words and thin lines: darker on a light page */
+  --accent-txt: var(--accent);
   --stage: #b7cef0;
-}
-/* --ink: text on light grounds. --inkt: text on an --ink button. --cta: ground of the demo block. */
-:root {
   --ink: #0e1734;
   --inkt: #cfe0f7;
   --ink2: #34476f;
   --bline: #8facdb;
   --bdim: #40537a;
   --boff: #5870a3;
-  --dimc: #7e8ca5;
-  --cta: var(--accent);
-  --on-cta: var(--ink);
-  --cta-inkt: var(--inkt);
-}
-.cta2 {
-  --ink: var(--on-cta);
-  --inkt: var(--cta-inkt);
+  --dim: #7e8ca5;
+  --cta-inkt: var(--inkt); /* text on the button of the demo block */
 }
 
-/* Colour versions 2 to 5, switched off. To try one, uncomment its block (one at a time). */
-
-/* 2: cream band instead of powder blue */
-
-/* :root {
-  --bg: #0e1734;
-  --txt: #f3efe6;
-  --accent: #ffc20d;
-  --stage: #efe5d9;
-  --ink: #0e1734;
-  --hi: var(--txt);
-  --on-accent: var(--bg);
-  --bg2: color-mix(in srgb, var(--bg) 88%, var(--txt));
-  --card: color-mix(in srgb, var(--bg) 92%, var(--txt));
-  --line: color-mix(in srgb, var(--bg) 76%, var(--txt));
-  --mut: color-mix(in srgb, var(--txt) 66%, var(--bg));
-  --lo: color-mix(in srgb, var(--txt) 40%, var(--bg));
-  --dimc: color-mix(in srgb, var(--txt) 46%, var(--bg));
-  --inkt: color-mix(in srgb, var(--stage) 60%, #fff);
-  --ink2: color-mix(in srgb, var(--ink) 76%, var(--stage));
-  --bline: color-mix(in srgb, var(--stage) 74%, var(--ink));
-  --bdim: color-mix(in srgb, var(--ink) 68%, var(--stage));
-  --boff: color-mix(in srgb, var(--ink) 52%, var(--stage));
-} */
-
-/* 3: darker navy, cream band */
-/*
-:root{--bg:#0a1022;--txt:#f3efe6;--accent:#ffc20d;--stage:#efe5d9;--ink:#0a1022;
-  --hi:var(--txt);--on-accent:var(--bg);
-  --bg2:color-mix(in srgb,var(--bg) 88%,var(--txt));--card:color-mix(in srgb,var(--bg) 92%,var(--txt));--line:color-mix(in srgb,var(--bg) 76%,var(--txt));
-  --mut:color-mix(in srgb,var(--txt) 66%,var(--bg));--lo:color-mix(in srgb,var(--txt) 40%,var(--bg));--dimc:color-mix(in srgb,var(--txt) 46%,var(--bg));
-  --inkt:color-mix(in srgb,var(--stage) 60%,#fff);--ink2:color-mix(in srgb,var(--ink) 76%,var(--stage));--bline:color-mix(in srgb,var(--stage) 74%,var(--ink));
-  --bdim:color-mix(in srgb,var(--ink) 68%,var(--stage));--boff:color-mix(in srgb,var(--ink) 52%,var(--stage))}
-*/
-
-/* 4: cream page body, navy bands */
-/*
-:root{--bg:#0e1734;--txt:#f3efe6;--accent:#ffc20d;--stage:#0e1734;--ink:#f4efe6;--lbg:#f4efe6;--ltx:#0e1734;
-  --hi:var(--txt);--on-accent:var(--bg);
-  --bg2:color-mix(in srgb,var(--bg) 88%,var(--txt));--card:color-mix(in srgb,var(--bg) 92%,var(--txt));--line:color-mix(in srgb,var(--bg) 76%,var(--txt));
-  --mut:color-mix(in srgb,var(--txt) 66%,var(--bg));--lo:color-mix(in srgb,var(--txt) 40%,var(--bg));--dimc:color-mix(in srgb,var(--txt) 46%,var(--bg));
-  --inkt:color-mix(in srgb,var(--stage) 60%,#fff);--ink2:color-mix(in srgb,var(--ink) 76%,var(--stage));--bline:color-mix(in srgb,var(--stage) 74%,var(--ink));
-  --bdim:color-mix(in srgb,var(--ink) 68%,var(--stage));--boff:color-mix(in srgb,var(--ink) 52%,var(--stage));
-  --inkt:#0e1734;--on-cta:#0e1734;--cta-inkt:#f4efe6}
-:root #app>:not(.story,.sv-top,.hero,.sv-get){background:var(--lbg);color:var(--ltx);--bg:var(--lbg);--txt:var(--ltx);--mut:color-mix(in srgb,var(--ltx) 72%,var(--lbg));--line:color-mix(in srgb,var(--lbg) 78%,var(--ltx));--dimc:color-mix(in srgb,var(--ltx) 48%,var(--lbg));--card:#fff;--accent:var(--ltx);--on-accent:var(--lbg)}
-:root .lite{--accent:var(--cta)}
-*/
-
-/* 5: light page body, light bands */
-/*
-:root{--bg:#0e1734;--txt:#f3efe6;--accent:#ffc20d;--stage:#efe5d9;--ink:#0e1734;--lbg:#fbf9f4;--ltx:#0e1734;
-  --hi:var(--txt);--on-accent:var(--bg);
-  --bg2:color-mix(in srgb,var(--bg) 88%,var(--txt));--card:color-mix(in srgb,var(--bg) 92%,var(--txt));--line:color-mix(in srgb,var(--bg) 76%,var(--txt));
-  --mut:color-mix(in srgb,var(--txt) 66%,var(--bg));--lo:color-mix(in srgb,var(--txt) 40%,var(--bg));--dimc:color-mix(in srgb,var(--txt) 46%,var(--bg));
-  --inkt:color-mix(in srgb,var(--stage) 60%,#fff);--ink2:color-mix(in srgb,var(--ink) 76%,var(--stage));--bline:color-mix(in srgb,var(--stage) 74%,var(--ink));
-  --bdim:color-mix(in srgb,var(--ink) 68%,var(--stage));--boff:color-mix(in srgb,var(--ink) 52%,var(--stage))}
-:root #app>:not(.story,.sv-top,.hero,.sv-get){background:var(--lbg);color:var(--ltx);--bg:var(--lbg);--txt:var(--ltx);--mut:color-mix(in srgb,var(--ltx) 72%,var(--lbg));--line:color-mix(in srgb,var(--lbg) 78%,var(--ltx));--dimc:color-mix(in srgb,var(--ltx) 48%,var(--lbg));--card:#fff;--accent:var(--ltx);--on-accent:var(--lbg)}
-*/
-
-:root {
-  --glow: color-mix(in srgb, var(--accent) 65%, transparent);
+/* The versions in the switch on the home page (ThemeSwitch.tsx). Their 3D colours: LOOK in public/story/story3d.js. */
+/* Version 1: rich blue. Mixed uses it for the home story, the top of every page and the menu.
+   Plain text pages (.ty) have no blue top, so there the menu is light. Next hides earlier pages with display: none: they do not count. */
+:root[data-theme="sapphire"],
+[data-theme="mixed"] :is(.story, .sv-top),
+[data-theme="mixed"]:not(:has(.hb:not([style*="none"]) > .ty)) nav {
+  color-scheme: dark;
+  color: var(--txt);
+  --fade: 86%; /* ground behind the words of the home story */
+  --bg: #08286b;
+  --bg2: #0d3488;
+  --card: #0d3488;
+  --line: #3f6cc0;
+  --txt: #f2f7ff;
+  --mut: #b9d0f7;
+  --lo: #6f9ae8;
+  --hi: #e3edff;
+  --accent: #ffca18;
+  --accent-txt: var(--accent);
+  --on-accent: #08205a;
+  --stage: #c7dbff;
+  --ink: #08205a;
+  --inkt: #e3edff;
+  --ink2: #2c4784;
+  --bline: #8fb0ea;
+  --bdim: #3b558f;
+  --boff: #5674b0;
+  --dim: #8aa3d6;
+}
+/* Version 2: pale blue page, navy bands. Mixed uses it for everything below the top. */
+:root:is([data-theme="daylight"], [data-theme="mixed"]) {
+  color-scheme: light;
+  --bg: #e8f0fb;
+  --bg2: #f8fbff;
+  --card: #ffffff;
+  --line: #aec3e0;
+  --txt: #0f2140;
+  --mut: #3f5577;
+  --lo: #8ba7cf;
+  --hi: #2b62a8;
+  --accent: #ffbd0a;
+  --accent-txt: #875000;
+  --on-accent: #0f2140;
+  --stage: #0f2a5c;
+  --ink: #eef4ff;
+  --inkt: #0f2140;
+  --ink2: #b4c8ea;
+  --bline: #3a5794;
+  --bdim: #9db5dd;
+  --boff: #8aa3d0;
+  --dim: #536a8c;
+  --cta-inkt: #ffffff;
+  --fade: 95%;
+}
+/* its navy parts: yellow can be bright again */
+:is([data-theme="daylight"], [data-theme="mixed"]) :is(.lite, footer) {
+  --accent: #ffbd0a;
+  --accent-txt: #ffc533;
+}
+:is([data-theme="daylight"], [data-theme="mixed"]) footer {
+  --card: var(--stage);
+  --txt: var(--ink);
+  --mut: var(--ink2);
+  --line: var(--bline);
+}
+/* Mixed: the bands and the footer take the blue of the story */
+:root[data-theme="mixed"] {
+  --stage: #08286b;
+  --bline: #3f6cc0;
 }

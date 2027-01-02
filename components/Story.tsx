@@ -73,12 +73,7 @@ export default function Story() {
           <div className="words">
             {topics.map((topic, k) => (
               <div className={k ? "wg" : "wg on"} key={topic.name}>
-                <button
-                  className={k ? undefined : "on"}
-                  data-go={topic.steps[0]}
-                >
-                  {topic.name}
-                </button>
+                <button data-go={topic.steps[0]}>{topic.name}</button>
               </div>
             ))}
           </div>
@@ -128,7 +123,7 @@ export default function Story() {
             <article>
               <header>
                 <div>
-                  <h3>{asset.name}</h3>
+                  <h3 className="t-h3">{asset.name}</h3>
                   <p>{asset.line}</p>
                 </div>
                 <svg

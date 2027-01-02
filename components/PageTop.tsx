@@ -4,31 +4,27 @@ import Photo from "./Photo";
 export default function PageTop({
   photo,
   alt,
-  crumb,
   heading,
   lead,
   children,
 }: {
-  photo: string; // name in public/images, without ".jpg"
+  photo: string; // folder and name in public/images, without ".webp"
   alt: string;
-  crumb?: React.ReactNode;
-  heading: string; // *words* show in yellow
+  heading: string; // *words* start on a new line
   lead: string;
   children: React.ReactNode;
 }) {
-  const [headingDelay, leadDelay] = crumb ? [".1s", ".2s"] : ["0s", ".15s"];
   return (
     <header className="sv-top">
       <Photo file={photo} alt={alt} top />
       <div className="wrap">
-        {crumb && <p className="tp-k fade">{crumb}</p>}
-        <h1 className="fade" style={{ animationDelay: headingDelay }}>
+        <h1>
           <Em text={heading} />
         </h1>
-        <p className="lead fade" style={{ animationDelay: leadDelay }}>
+        <p className="lead fade" style={{ animationDelay: ".45s" }}>
           {lead}
         </p>
-        <div className="actions fade" style={{ animationDelay: ".3s" }}>
+        <div className="actions fade" style={{ animationDelay: ".6s" }}>
           {children}
         </div>
       </div>

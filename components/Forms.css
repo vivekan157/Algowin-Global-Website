@@ -53,7 +53,7 @@ textarea:focus {
   }
 }
 
-/* Forms (not in the design mock) */
+/* hidden field that only robots fill */
 .trap {
   position: absolute;
   left: -200vw;

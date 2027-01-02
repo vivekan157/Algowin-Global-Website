@@ -1,49 +1,85 @@
-const HALF =
-  "M455 180C600 110 700 92 800 92C1040 92 1240 290 1240 540C1240 610 1220 670 1185 722L1070 600C1130 540 1160 470 1155 390C1150 345 1060 270 880 270C740 270 600 325 498 378L480 348L526 322L514 294L398 336L388 318L438 288L440 268L512 236L500 206L424 240L414 224L462 198Z";
-const LINES =
-  "M285 292L348 247M185 372L255 320M85 485L152 403M70 595L122 522M340 308L402 270M262 370L308 335M158 475L222 408M325 372L370 345M240 452L296 402M155 552L212 486M145 675L225 540M402 370L442 346M322 435L382 388M250 512L294 466M250 592L292 538M372 455L450 396M315 510L352 474";
-const LETTERS =
-  "M40 258L122 56H150L232 258H195L178 215H94L77 258ZM107 186H166L136 106ZM284 56H319V227H413V258H284ZM937 56H974L1017 196L1058 56H1086L1130 196L1170 56H1207L1144 258H1116L1072 118L1029 258H1001ZM1260 56H1295V258H1260ZM1362 258V56H1389L1494 195V56H1528V258H1502L1396 118V258Z";
-const ROUNDS =
-  "M612 98A87 87 0 1 0 631 165H549M884 157A86 86 0 1 1 712 157A86 86 0 1 1 884 157Z"; // the letters g and o
+import type { CSSProperties } from "react";
 
-function Half({ color, turned }: { color: string; turned?: boolean }) {
-  return (
-    <g
-      fill={color}
-      stroke={color}
-      strokeWidth="0"
-      strokeLinejoin="miter"
-      transform={turned ? "rotate(180 977.5 530.5)" : undefined}
-    >
-      <path d={HALF} />
-      <path d={LINES} fill="none" strokeWidth="31" />
-    </g>
-  );
-}
+// the word, letter by letter: a l g o w are lines, i and n are filled; gold: the bar of the a, the middle of the w
+const LETTERS: { line?: string; fill?: string; gold?: string }[] = [
+  {
+    line: "M20 200V90A70 70 0 0 1 160 90V200",
+    gold: "M40 112H140V152H40Z",
+  },
+  { line: "M224 0V180H334" },
+  { line: "M514.6 43.4A80 80 0 1 0 538 100H466" },
+  { line: "M762 100A80 80 0 1 1 602 100A80 80 0 1 1 762 100Z" },
+  {
+    line: "M826 0V90A90 90 0 0 0 1006 90V0",
+    gold: "M896 0H936V170H896Z",
+  },
+  { fill: "M1084 76H1124V200H1084Z" },
+  { fill: "M1182 0H1232L1312 133.3V0H1352V200H1302L1222 66.7V200H1182Z" },
+];
+// the signal of the i
+const SIGNAL =
+  "M1134.8 3.8A46 46 0 0 1 1134.8 72.2M1073.2 3.8A46 46 0 0 0 1073.2 72.2";
+const gold = "var(--logo-gold, #fdb515)";
 
-// wordId: lets the footer reuse the word (see Footer)
+// --i: the order in which the parts are drawn in the menu (Logo.css)
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
+// nine squares with a winning line of three, then the word. wordId: lets the footer reuse the word (see Footer)
 export default function Logo({ wordId }: { wordId?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 2270 336"
+      // the letters are 200 tall; the space above and below keeps them at two thirds of the logo's height
+      viewBox="0 -50 1692 300"
       role="img"
       aria-label="Algowin"
     >
-      <g transform="translate(-18 -30) scale(.377)">
-        <Half color="#fdb515" />
-        <Half color="var(--logo)" turned />
-      </g>
-      <g
-        id={wordId}
-        transform="translate(730 11)"
-        fill="currentColor"
-        stroke="currentColor"
-        strokeWidth="0"
-      >
-        <path fillRule="evenodd" d={LETTERS} />
-        <path d={ROUNDS} fill="none" strokeWidth="34" />
+      {[0, 1, 2].map((row) =>
+        [0, 1, 2].map((column) => (
+          <rect
+            key={`${row}${column}`}
+            style={order(row + column)}
+            pathLength="1"
+            x={column * 92}
+            y={row * 92 - 25}
+            width="66"
+            height="66"
+            rx="14"
+            fill={row + column === 2 ? gold : "currentColor"}
+          />
+        )),
+      )}
+      <g transform="translate(340 0)">
+        <g id={wordId}>
+          {LETTERS.map((letter, i) => (
+            <g key={i} className="lg-letter" style={order(i)}>
+              {letter.gold && (
+                <path className="lg-gold" d={letter.gold} fill={gold} />
+              )}
+              {letter.line && (
+                <path
+                  className="lg-line"
+                  pathLength="1"
+                  d={letter.line}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="40"
+                />
+              )}
+              {letter.fill && (
+                <path className="lg-fill" d={letter.fill} fill="currentColor" />
+              )}
+            </g>
+          ))}
+          <circle className="lg-dot" cx="1104" cy="38" r="20" fill={gold} />
+          <path
+            className="lg-signal"
+            d={SIGNAL}
+            fill="none"
+            stroke={gold}
+            strokeWidth="17"
+          />
+        </g>
       </g>
     </svg>
   );

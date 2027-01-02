@@ -1,18 +1,17 @@
-/* Text: the font, the nine sizes (--fs-), headings and the small text classes used on every page. */
+/* Text: the two fonts, the ten sizes (--fs-), headings and the small text classes used on every page.
+   Take sizes from this list. Weights: 400 and 500 only. */
 
 :root {
-  /* the font is set in app/layout.tsx */
-  --head: var(--font-site), "Segoe UI", sans-serif;
+  /* the fonts are set in app/layout.tsx */
+  --head: var(--font-head), "Segoe UI", sans-serif;
   --body: var(--font-site), "Segoe UI", sans-serif;
-  --mono: var(--font-site), "Segoe UI", sans-serif;
-}
-/* Text styles: nine sizes (--fs-), weights 400 and 500 only. Take sizes from this list. */
-:root {
-  --fs-display: clamp(40px, 5vw, 72px);
+
+  --fs-display: clamp(33px, 3.5vw, 53px);
   --fs-xl: clamp(40px, 3.9vw, 56px);
   --fs-h1: clamp(30px, 3.2vw, 46px);
   --fs-h2: clamp(24px, 2.3vw, 32px);
   --fs-h3: clamp(19px, 1.55vw, 22px);
+  --fs-top: clamp(18px, 1.35vw, 20px);
   --fs-lead: 18px;
   --fs-body: 16px;
   --fs-small: 14px;
@@ -26,34 +25,22 @@
   letter-spacing: var(--k-h3);
 }
 b,
-strong,
-h1,
-h2,
 h3,
 h4,
-h5,
-h6,
-dt,
-th {
+h6 {
   font-weight: 500;
 }
-/* plain text pages (privacy, not found) */
-.ty {
-  padding-top: 150px;
-}
+/* plain text pages (privacy, terms, not found) */
 .ty .lead {
   max-width: 640px;
   margin-top: 20px;
-  color: var(--mut);
 }
-@media (max-width: 900px) {
-  .ty {
-    padding-top: 110px;
-  }
+.ty .sub a {
+  text-decoration: underline;
 }
 .eyebrow {
   font: 500 var(--fs-body)/1.25 var(--body);
-  color: var(--accent);
+  color: var(--accent-txt);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -64,16 +51,15 @@ th {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--hl);
+  background: var(--accent);
   flex: none;
 }
 h1 {
-  font: 500 var(--fs-display)/1.05 var(--head);
+  font: 500 var(--fs-display)/1.14 var(--head);
   letter-spacing: var(--k-display);
 }
 h1 em {
   font-style: normal;
-  color: var(--accent);
 }
 .lead {
   color: var(--mut);
@@ -84,7 +70,8 @@ h1 em {
 }
 h2 {
   font: 500 var(--fs-h1)/1.1 var(--head);
-  letter-spacing: var(--k-head);
+  letter-spacing: var(--k-display);
+  text-wrap: balance;
   max-width: 760px;
 }
 .sub {
@@ -95,7 +82,7 @@ h2 {
   font-size: var(--fs-body);
 }
 .tp-k {
-  color: var(--accent);
+  color: var(--accent-txt);
   font: 500 var(--fs-body)/1.25 var(--body);
   margin-bottom: 14px;
 }

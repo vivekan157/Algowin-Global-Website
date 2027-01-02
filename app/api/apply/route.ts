@@ -10,7 +10,7 @@ export const POST = (request: Request) =>
     if (!looksLikeResume(resume))
       return { errors: { resume: "The resume must be a PDF or Word file." } };
     return {
-      to: company.careersEmail,
+      to: company.inbox,
       replyTo: data.email,
       subject: `Application: ${data.role || "no open role"}, ${data.name}`,
       text: [

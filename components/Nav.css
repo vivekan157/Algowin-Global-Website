@@ -1,12 +1,14 @@
-/* Nav.tsx: a full bar at the top, a floating capsule (.cap) after the first scroll. */
+/* Nav.tsx: a clear full bar at the top, a floating capsule (.cap) after the first scroll.
+   The capsule ends on the same lines as the sections below, and is solid, so no text shows through it. */
 
-/* narrow laptop: no room for the button in the menu */
-@media (min-width: 901px) and (max-width: 1020px) {
+/* no room for the button */
+@media (max-width: 1020px) {
   nav > .btn {
     display: none;
   }
 }
 nav {
+  view-transition-name: site-nav; /* stays still while the page changes */
   position: fixed;
   z-index: 20;
   top: 0;
@@ -17,7 +19,7 @@ nav {
   gap: 32px;
   padding: 18px var(--pad);
   border: 1px solid transparent;
-  border-radius: 40px;
+  border-radius: var(--rb);
   font-size: var(--fs-small);
   --e: cubic-bezier(0.3, 0.7, 0.2, 1);
   transition:
@@ -47,14 +49,12 @@ nav:not(.cap) .menu > li > a {
 }
 nav.cap {
   top: 12px;
-  left: max(16px, calc(50% - 600px));
-  right: max(16px, calc(50% - 600px));
-  padding: 9px 10px 9px 26px;
-  background-color: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: color-mix(in srgb, var(--line) 75%, transparent);
-  box-shadow: 0 14px 40px #0005;
+  left: var(--pad);
+  right: var(--pad);
+  padding: 8px 9px 8px 24px;
+  background-color: var(--bg);
+  border-color: var(--line);
+  box-shadow: 0 14px 40px #0004;
 }
 nav.cap:before {
   opacity: 0;
@@ -73,9 +73,6 @@ nav.cap .logo svg {
 }
 .menu a {
   color: var(--mut);
-  background: none;
-  border: 0;
-  cursor: pointer;
   padding: 8px 0;
   transition: color 0.2s;
 }
@@ -84,7 +81,8 @@ nav.cap .logo svg {
   color: var(--txt);
 }
 .menu .on {
-  box-shadow: 0 2px 0 var(--accent);
+  background: linear-gradient(var(--accent), var(--accent)) 0 100%/100% 2px
+    no-repeat;
 }
 .dd:before {
   content: "";
@@ -98,6 +96,8 @@ nav.cap .logo svg {
   position: absolute;
   top: calc(100% + 16px);
   left: -20px;
+  display: flex;
+  gap: 6px;
   min-width: 270px;
   padding: 10px;
   border-radius: 14px;
@@ -116,8 +116,7 @@ li:focus-within > .dd {
   transform: none;
 }
 .dd a {
-  display: flex;
-  gap: 12px;
+  display: block;
   padding: 10px 12px;
   border-radius: 8px;
   color: var(--ink);
@@ -136,12 +135,6 @@ li:focus-within > .dd {
   padding: 8px 10px;
   cursor: pointer;
 }
-
-/* menu dropdown columns */
-.dd {
-  display: flex;
-  gap: 6px;
-}
 .dd > div {
   flex-grow: 1;
   min-width: 210px;
@@ -150,16 +143,6 @@ li:focus-within > .dd {
   font: 500 var(--fs-small)/1.25 var(--body);
   color: var(--ink2);
   padding: 8px 12px 6px;
-}
-@media (max-width: 900px) {
-  .dd {
-    flex-direction: column;
-  }
-}
-@media (min-width: 901px) and (max-width: 980px) {
-  .menu {
-    --g: 9px;
-  }
 }
 @media (min-width: 901px) {
   .menu a,
@@ -170,10 +153,9 @@ li:focus-within > .dd {
 @media (min-width: 901px) and (max-width: 1180px) {
   nav {
     gap: 14px;
-    font-size: var(--fs-small);
   }
   .menu {
-    gap: var(--g, 14px);
+    gap: 14px;
   }
   nav .logo svg {
     height: 24px;
@@ -181,6 +163,11 @@ li:focus-within > .dd {
   nav > .btn {
     padding-left: 12px;
     padding-right: 12px;
+  }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  .menu {
+    gap: 9px;
   }
 }
 @media (max-width: 900px) {
@@ -197,7 +184,7 @@ li:focus-within > .dd {
     overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
+    gap: 14px;
     padding: 14px 26px 24px;
     background: var(--bg);
     border: 1px solid var(--line);
@@ -205,17 +192,22 @@ li:focus-within > .dd {
     display: none;
   }
   nav:not(.cap) .menu {
-    left: 16px;
-    right: 16px;
+    left: var(--pad);
+    right: var(--pad);
   }
   .menu.open {
     display: flex;
+  }
+  .menu > li > a {
+    display: block;
+    width: fit-content;
   }
   .dd:before {
     display: none;
   }
   .dd {
     position: static;
+    flex-direction: column;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -224,14 +216,11 @@ li:focus-within > .dd {
     background: none;
     padding: 0 0 0 12px;
   }
-  /* the phone menu keeps its dark ground */
+  /* on phones the links stand on the page colour, not on the ground of the dropdown */
   .dd a {
     color: var(--txt);
   }
   .dd h6 {
     color: var(--mut);
-  }
-  nav > .btn {
-    display: none;
   }
 }

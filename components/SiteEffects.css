@@ -1,38 +1,232 @@
-/* SiteEffects.tsx: things appear once when they scroll into view (.rv, .rise, .wipe). */
+/* Motion shared by every page. One idea: each layer slides over the last, like map sheets.
+   1 reveals (SiteEffects.tsx: .rv, .rise, .wipe, .w)   2 layers that follow the scroll   3 the page change */
 
+/* 1 reveals */
+.rv,
 .rise {
   transition:
-    opacity 0.5s var(--ease) calc(var(--i, 0) * 70ms),
-    transform 0.5s var(--ease) calc(var(--i, 0) * 70ms);
+    opacity 0.8s var(--ease) calc(var(--i, 0) * 80ms),
+    transform 0.8s var(--ease) calc(var(--i, 0) * 80ms);
 }
-[data-in]:not(.in) .rise,
-.rise[data-in]:not(.in) {
+[data-in]:not(.in) .rise {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(32px);
+}
+.rv {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
 }
 .wipe {
   overflow: hidden;
   border-radius: 8px;
   clip-path: inset(0);
-  transition: clip-path 0.9s var(--cut);
+  transition: clip-path 1.1s var(--cut);
 }
 .wipe img {
-  transition: transform 1.3s var(--ease);
+  transition: transform 1.5s var(--ease);
 }
 [data-in]:not(.in) .wipe {
   clip-path: inset(100% 0 0);
 }
 [data-in]:not(.in) .wipe img {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
-.rv {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 0.8s,
-    transform 0.8s;
+/* headlines (Em.tsx): each word rises out of its own line. The mask leaves room for g, y and p. */
+.w {
+  display: inline-block;
+  clip-path: inset(-0.12em -0.1em -0.2em);
 }
-.rv.in {
+.w > span {
+  display: inline-block;
+  transition: transform 0.9s var(--ease) calc(var(--w) * 50ms);
+}
+[data-in]:not(.in) .w > span {
+  transform: translateY(130%);
+}
+[data-in]:not(.in) .rise:has(> .w) {
   opacity: 1;
   transform: none;
+}
+
+/* 2 layers that follow the scroll. Browsers without scroll timelines show the same page, standing still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* the home story and the top of a page sink back, and the page slides over them as a sheet */
+    .story {
+      view-timeline: --story;
+    }
+    /* once covered they are not drawn, or a thin line of them can show between two parts of the page above.
+       The 1s has no meaning on a scroll timeline, but without it the build writes 0s for a list, and the effect jumps to its end. */
+    .stage {
+      animation:
+        under 1s linear forwards,
+        covered 1s linear forwards;
+      animation-timeline: --story;
+      animation-range: exit 0% exit 100%;
+    }
+    .sv-top {
+      animation:
+        under 1s linear forwards,
+        covered 1s linear forwards;
+      animation-timeline: scroll(root), view();
+      animation-range:
+        0 100vh,
+        exit 0% exit 100%;
+    }
+    /* their shade: a dark layer that appears, cheaper to draw than dimming the 3D scene itself */
+    .stage:before,
+    .sv-top:before {
+      content: "";
+      position: absolute;
+      z-index: 9;
+      inset: 0;
+      background: #050b1c;
+      opacity: 0;
+      pointer-events: none;
+      animation: shade linear forwards;
+    }
+    .stage:before {
+      animation-timeline: --story;
+      animation-range: exit 0% exit 100%;
+    }
+    .sv-top:before {
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .story ~ .hb,
+    .sv-top + .hb {
+      position: relative;
+      border-radius: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0 0;
+      background: var(--bg);
+      box-shadow: 0 -1px 0 var(--line);
+    }
+    /* a coloured band arrives with round corners, like the sheet, and squares them at the top. It always keeps the full width. */
+    .lite {
+      animation: square linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85vh;
+    }
+    /* the section before a band moves slower, so the band slides over it */
+    section:has(+ .lite) {
+      view-timeline: --section;
+    }
+    section:has(+ .lite) > .wrap {
+      animation:
+        sink 1s linear forwards,
+        covered 1s linear forwards;
+      animation-timeline: --section;
+      animation-range: exit 0% exit 100%;
+    }
+    /* pictures move slower than their frame. The timeline sits on the frame: its overflow would stop view() on the picture. */
+    .sv-pic,
+    .biz-thumb,
+    .sv-pics,
+    .cta2 {
+      view-timeline: --frame;
+    }
+    /* less in the lists: their pictures have labels near the edge */
+    .sv-pic,
+    .biz-thumb {
+      --zoom: 1.06;
+      --pan: 2.6%;
+    }
+    :is(.sv-pic, .biz-thumb, .sv-pics, .cta2) .slot img {
+      scale: var(--zoom, 1.14);
+      animation: pan linear both;
+      animation-timeline: --frame;
+    }
+  }
+}
+@keyframes under {
+  to {
+    translate: 0 45vh;
+  }
+}
+@keyframes shade {
+  to {
+    opacity: 0.65;
+  }
+}
+@keyframes sink {
+  to {
+    translate: 0 22vh;
+  }
+}
+@keyframes covered {
+  99.9% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes square {
+  from {
+    clip-path: inset(0 round 44px 44px 0 0);
+  }
+  to {
+    clip-path: inset(0 round 0px);
+  }
+}
+@keyframes pan {
+  from {
+    translate: 0 calc(-1 * var(--pan, 6%));
+  }
+  to {
+    translate: 0 var(--pan, 6%);
+  }
+}
+
+/* 3 the page change (app/template.tsx): the new page fades in over the old one, nothing moves */
+.page-change {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: page-fade 0.35s ease both;
+}
+::view-transition-group(.page) {
+  display: none;
+}
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
 }

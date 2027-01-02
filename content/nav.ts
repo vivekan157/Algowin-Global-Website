@@ -1,77 +1,52 @@
-import { menuServices } from "./telecom";
-import { services, type Service } from "./services";
+import { services, type ServiceKey } from "./services";
+import { businesses, products } from "./site";
 
-type NavLink = { label: string; href: string };
-export type MenuItem = {
-  key: string;
-  label: string;
-  columns?: { heading?: string; links: NavLink[] }[];
-};
+type Column = { heading?: string; links: { label: string; href: string }[] };
+export type MenuItem = { key: string; label: string; columns?: Column[] };
 
-const telecomLinks = (group: "Wireless" | "Wireline"): NavLink[] =>
-  menuServices
-    .filter((s) => s.group === group)
-    .map((s) => ({ label: s.name, href: `/telecom/${s.key}` }));
-
-const topicLinks = (key: Service["key"]): NavLink[] =>
-  services[key].topics.map((t) => ({
-    label: t.name,
-    href: `/${key}#${t.key}`,
+// one column for each block of a service page
+const columns = (key: ServiceKey): Column[] =>
+  services[key].blocks.map((block) => ({
+    heading: block.menu,
+    links: block.topics.map((t) => ({
+      label: t.name,
+      href: `/${key}#${t.key}`,
+    })),
   }));
+const service = (key: ServiceKey): MenuItem => ({
+  key,
+  label: services[key].name,
+  columns: columns(key),
+});
 
 // order set by the client
 export const menu: MenuItem[] = [
-  {
-    key: "telecom",
-    label: "Telecom",
-    columns: [
-      { heading: "Wireless", links: telecomLinks("Wireless") },
-      { heading: "Wireline", links: telecomLinks("Wireline") },
-    ],
-  },
-  {
-    key: "gis",
-    label: "GIS",
-    columns: [{ links: topicLinks("gis") }],
-  },
-  {
-    key: "bim",
-    label: "BIM",
-    columns: [{ links: topicLinks("bim") }],
-  },
-  {
-    key: "ai",
-    label: "AI Solutions",
-    columns: [{ heading: "From idea to live", links: topicLinks("ai") }],
-  },
+  service("telecom"),
+  service("gis"),
+  service("bim"),
+  service("ai"),
   { key: "careers", label: "Careers" },
   {
     key: "technology",
     label: "Our Technology",
     columns: [
       {
-        heading: "Products",
-        links: [
-          { label: "ALGO Telecom", href: "/technology/telecom" },
-          { label: "ALGO GIS", href: "/technology/gis" },
-        ],
+        heading: "Coming soon",
+        links: products.map((p) => ({
+          label: p.name,
+          href: `/technology#${p.key}`,
+        })),
       },
     ],
   },
   { key: "about", label: "About Us" },
 ];
 
-export const footerColumns: { heading: string; links: NavLink[] }[] = [
-  { heading: "Wireless", links: telecomLinks("Wireless") },
-  { heading: "Wireline", links: telecomLinks("Wireline") },
+export const footerColumns: Column[] = [
+  ...columns("telecom"),
   {
     heading: "Services",
-    links: [
-      { label: "Telecom", href: "/telecom" },
-      { label: "GIS", href: "/gis" },
-      { label: "BIM", href: "/bim" },
-      { label: "AI Solutions", href: "/ai" },
-    ],
+    links: businesses.map((b) => ({ label: b.name, href: `/${b.key}` })),
   },
   {
     heading: "Company",

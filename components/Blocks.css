@@ -1,63 +1,53 @@
-/* Blocks.tsx: the numbers, the light band with the sentence, and the book a demo block. */
+/* Blocks.tsx: the band with names and details (.facts), and the book a demo block. */
 
-/* light band: the sentence and three numbers */
-.proof {
-  background: var(--stage);
-  color: var(--ink);
-  --mut: var(--ink2);
-  --line: var(--bline);
-}
-.proof .tp-k {
-  color: inherit;
-}
-.proof .mani {
-  max-width: 22em;
-  margin: 0;
-}
-.nums3 {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 var(--gap);
-  margin-top: clamp(48px, 6vw, 88px);
-}
-.nums3 li {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-}
-.nums3 b {
-  display: block;
-  font: 500 var(--fs-xl)/1 var(--head);
-  letter-spacing: var(--k-head);
-}
-.nums3 span {
-  display: block;
-  margin-top: 10px;
-  color: var(--mut);
-}
-@media (max-width: 700px) {
-  .nums3 {
-    grid-template-columns: 1fr;
-  }
-  .nums3 li {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: baseline;
-    padding: 16px 0;
-  }
-  .nums3 span {
-    margin: 0;
-  }
-}
-/* book a demo block */
-.cta2 {
+.facts .wrap {
   display: grid;
   grid-template-columns: var(--cols);
+  gap: var(--gap);
+}
+.facts .biz-head {
+  margin-bottom: 0;
+}
+.facts .btn {
+  margin-top: 28px;
+}
+.facts dl div {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+/* the first name stands on the line of the label */
+.facts dl div:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: -6px;
+}
+.facts dt {
+  font-size: var(--fs-h3);
+}
+.facts dd {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .facts dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+/* after a light section: one space between them, not two */
+.hb section:not(.lite) + .demo {
+  padding-top: 0;
+}
+.cta2 {
+  display: grid;
+  grid-template-columns: calc(50% + var(--gap) / 2) minmax(0, 1fr); /* the photo starts on the line of the second column */
   border-radius: 8px;
   overflow: hidden;
-  background: var(--cta);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .cta2 > div:first-child {
   display: flex;
@@ -70,8 +60,8 @@
   margin-bottom: 28px;
 }
 .cta2 .btn {
-  background: var(--ink);
-  color: var(--inkt);
+  background: var(--on-accent);
+  color: var(--cta-inkt);
 }
 .cta2 .wipe {
   position: relative;
@@ -90,21 +80,5 @@
     order: -1;
     min-height: 0;
     aspect-ratio: 16/9;
-  }
-}
-.facts {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin-top: 24px;
-}
-.facts b {
-  font-size: var(--fs-h1);
-  line-height: 1.1;
-  letter-spacing: var(--k-head);
-}
-@media (max-width: 700px) {
-  .facts {
-    grid-auto-flow: row;
   }
 }

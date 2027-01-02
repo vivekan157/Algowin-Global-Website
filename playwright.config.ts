@@ -5,7 +5,6 @@ export default defineConfig({
   testDir: "tests",
   fullyParallel: true,
   reporter: [["list"]],
-  snapshotPathTemplate: "test-results/mock/{arg}{ext}",
   use: { baseURL: "http://localhost:3000", channel: "msedge" },
   webServer: {
     command: "npm run dev",

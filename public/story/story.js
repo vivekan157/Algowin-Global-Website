@@ -1,8 +1,8 @@
 /* Algowin home story. One 3D scene, drawn from scan points while the visitor scrolls.
-   Story position p: -1 globe, 0 Map, 1 Design, 2 Connect, 3 Model, 4 Operate, 5 Scale.
+   Story position p: -1 globe, 0 mapping, 1 pole loading, 2 wireless, 3 BIM, 4 AI Solutions, 5 the city from above.
    Points are drawn by the graphics chip (WebGL). Without it, a lighter 2D version of the same scene is used. */
 const storyEngine=()=>{
-const phone=innerWidth<800,Q=+new URLSearchParams(location.search).get('q')||(phone?1.6:4);   // point density
+const phone=innerWidth<800,Q=phone?1.6:4;   // point density
 const BOX=[];   // [x,z,w,d,y0,h] of every building, used to hide what is behind it
 let seed=7;const R=(a=1,b=0)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return b+(a-b)*seed/4294967296};
 const P=[],L=[],LAB=[],pt=(x,y,z,k)=>P.push(x,y,z,k),ln=(pts,w=1,kind=0,out=9)=>L.push({pts,w,kind,out}),ALW=-9;
@@ -19,7 +19,7 @@ function building(x,z,w,d,h,den,y0=0){BOX.push([x,z,w,d,y0,h]);   // the far sid
   if(!y0){building(x+w*R(.55,.15),z+d*R(.5,.1),w*.24,d*.26,R(3.4,1.8),den,h);if(h>19)building(x+w*.14,z+d*.3,w*.6,d*.55,R(8,4),den,h)}}
 function tree(x,z,s){for(let i=0;i<50;i++)pt(x+R(.2,-.2),R(3*s),z+R(.2,-.2),.6);
   for(let b=0;b<7;b++){const bx=x+R(1.9,-1.9)*s,by=(4.6+R(2.1,-1.4))*s,bz=z+R(1.9,-1.9)*s,r=R(1.9,1.1)*s;
-    for(let i=0;i<130*Math.min(Q,9);i++){const a=R(6.283),c=R(1,-1),q=Math.sqrt(1-c*c),e=r*R(1.05,.8);pt(bx+Math.cos(a)*q*e,by+c*e*.8,bz+Math.sin(a)*q*e,.45+.4*c)}}}
+    for(let i=0;i<130*Q;i++){const a=R(6.283),c=R(1,-1),q=Math.sqrt(1-c*c),e=r*R(1.05,.8);pt(bx+Math.cos(a)*q*e,by+c*e*.8,bz+Math.sin(a)*q*e,.45+.4*c)}}}
 for(let z=-30;z<620;z+=(.75+R(.25))/Math.sqrt(Q))for(let x=-10;x<10;x+=.6/Math.sqrt(Q))pt(x+R(.5),0,z,Math.abs(x)<7?.2:.34);
 for(let z=-30;z<620;z+=.16){pt(7,.12,z,.75);pt(-7,.12,z,.75);if(z%9<4)pt(R(.09,-.09),.02,z,1)}
 const BIM=[-42,372,26,30,50];
@@ -47,7 +47,6 @@ ln([[9,.3,-60,-1],[9,.3,290,.45]],2.4,1,.9);
 for(const s of[1,-1])for(let z=-20;z<300;z+=32){const a=s*12,b=s*44,t=-.7+z/420;ln([[a,.2,z,t],[b,.2,z,t+.08],[b,.2,z+30,t+.16],[a,.2,z+30,t+.24],[a,.2,z,t+.3]],.9,2)}
 // the building that is scanned first, then modelled
 building(BIM[0],BIM[1],BIM[2],BIM[3],BIM[4],1.6);
-const arc=(a,b,t0,t1,up)=>Array.from({length:21},(_,k)=>{const u=k/20;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+up*4*u*(1-u),a[2]+(b[2]-a[2])*u,t0+(t1-t0)*u]});
 // THE line: map route -> up the first pole -> pole to pole -> up the tower -> across to the building -> down its riser
 const main=[[9,.3,-30,-.6],[9,.3,0,.3],[9,10.4,0,.5]];
 POLES.slice(1).forEach((z,i)=>{for(let k=1;k<=10;k++)main.push([9,10.4-3.4*(k/10)*(1-k/10),z-40+k*4,.5+(i+k/10)*.17])});
@@ -97,8 +96,8 @@ function glInit(){
 /* ===== one frame ===== */
 let cv,cx,gb,st,T,W=0,H=0,S=1,GL,load=1,cpu;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),g1=document.createElement('canvas'),g2=document.createElement('canvas'),g3=document.createElement('canvas');
-function look(){const g=getComputedStyle(document.documentElement),v=n=>g.getPropertyValue('--'+n).trim(),ac=rgb(v('accent')),lo=rgb(v('lo')),hi=rgb(v('hi')).map((c,k)=>mix(c,ac[k],.22));
-  T={ac:v('accent'),txt:v('txt'),bg:rgb(v('bg')),bg2:rgb(v('bg2')),pa:+v('pa'),glow:+v('glow2'),h0:v('hi'),hi:`rgb(${hi})`,lut:Array.from({length:33},(_,i)=>lo.map((c,k)=>mix(c,hi[k],Math.sqrt(i/32))))}}
+function look(){const g=getComputedStyle(document.querySelector('.story')||document.documentElement),v=n=>g.getPropertyValue('--'+n).trim(),ac=rgb(v('accent')),lo=rgb(v('lo')),hi=rgb(v('hi')).map((c,k)=>mix(c,ac[k],.22));
+  T={ac:v('accent'),txt:v('txt'),bg:rgb(v('bg')),bg2:rgb(v('bg2')),h0:v('hi'),hi:`rgb(${hi})`,lut:Array.from({length:33},(_,i)=>lo.map((c,k)=>mix(c,hi[k],Math.sqrt(i/32))))}}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;S=Math.min(devicePixelRatio||1,load<.6?1:1.5,Math.sqrt(2.6e6/(w*h)));W=cv.width=Math.round(w*S);H=cv.height=Math.round(h*S);
   for(const[c,k]of[[g1,4],[g2,14],[g3,4]]){c.width=W/k|0;c.height=H/k|0}cpu=null}
 function cpuPoints(e,r,u,f,ox,oy,F,fog,pa,solid,pr,to){   // shortcut: at most 300k points and coarse hiding, only for devices without WebGL
@@ -121,11 +120,11 @@ function draw(p){
   for(const[o,m]of[[0,0],[.25,.2],[.5,1],[.75,.2],[1,0]])sky.addColorStop(o,`rgb(${T.bg.map((v,k)=>mix(v,T.bg2[k],m)|0)})`);
   // 1. sky, the solid model, then the points
   cx.globalAlpha=1;cx.fillStyle=sky;cx.fillRect(0,0,W,H);if(solid>0)model(solid,e,pr,to);
-  if(GL){GL.render(e,r,u,f,ox,oy,F,fog,T.pa*high,solid);if(GL)cx.drawImage(GL.c,0,0)}
-  else cpuPoints(e,r,u,f,ox,oy,F,fog,T.pa*high,solid,pr,to)
+  if(GL){GL.render(e,r,u,f,ox,oy,F,fog,high,solid);if(GL)cx.drawImage(GL.c,0,0)}
+  else cpuPoints(e,r,u,f,ox,oy,F,fog,high,solid,pr,to)
   // 2. soft glow: the picture made small, then added back on itself
-  if(T.glow){const a=g1.getContext('2d'),b=g2.getContext('2d'),c=g3.getContext('2d');a.drawImage(cv,0,0,g1.width,g1.height);b.drawImage(g1,0,0,g2.width,g2.height);c.drawImage(g2,0,0,g3.width,g3.height);
-    cx.globalCompositeOperation='screen';cx.globalAlpha=.42*T.glow;cx.drawImage(g1,0,0,W,H);cx.globalAlpha=.38*T.glow;cx.drawImage(g3,0,0,W,H);cx.globalCompositeOperation='source-over'}
+  {const a=g1.getContext('2d'),b=g2.getContext('2d'),c=g3.getContext('2d');a.drawImage(cv,0,0,g1.width,g1.height);b.drawImage(g1,0,0,g2.width,g2.height);c.drawImage(g2,0,0,g3.width,g3.height);
+    cx.globalCompositeOperation='screen';cx.globalAlpha=.42;cx.drawImage(g1,0,0,W,H);cx.globalAlpha=.38;cx.drawImage(g3,0,0,W,H);cx.globalCompositeOperation='source-over'}
   // 3. lines. kind: 0 structure, 1 signal, 2 measured, 3 the main line, 4 a filled area
   cx.lineCap=cx.lineJoin='round';let tip;
   for(const l of L){if(l.pts[0][3]>=p||p>l.out)continue;cx.beginPath();let a=null,dm=1e9;
@@ -138,7 +137,7 @@ function draw(p){
     if(dm>1e8)continue;
     if(l.kind==4){const al=Math.min(1,(p-l.pts[0][3])*5,(l.out-p)*5);cx.fillStyle=cx.strokeStyle=T.ac;cx.globalAlpha=al*.09;cx.fill();cx.globalAlpha=al*.5;cx.lineWidth=S;cx.stroke();continue}
     const al=Math.exp(-dm/(fog*1.7))*Math.min(1,(l.out-p)*5),w=l.w*S;cx.strokeStyle=l.kind%2?T.ac:T.hi;
-    if(l.kind==3){tip=a;if(T.glow){cx.globalAlpha=.13*T.glow;cx.lineWidth=w*6;cx.stroke();cx.lineWidth=w*3;cx.stroke()}cx.globalAlpha=1;cx.lineWidth=w}
+    if(l.kind==3){tip=a;cx.globalAlpha=.13;cx.lineWidth=w*6;cx.stroke();cx.lineWidth=w*3;cx.stroke();cx.globalAlpha=1;cx.lineWidth=w}
     else{cx.globalAlpha=al*[.75,1,.6][l.kind];cx.lineWidth=l.kind?w:Math.min(w*4,Math.max(w*.7,w*45/dm))}
     cx.stroke()}
   cx.globalAlpha=1;
@@ -162,15 +161,15 @@ function model(top,e,pr,to,dep){const[x,z,w,d]=BIM,fl=BIM[4]/12,col=(m,ink=T.lut
   if(e[1]>top){quad([[x,top,z],[x+w,top,z],[x+w,top,z+d],[x,top,z+d]],col(.42));if(dep)for(let i=0;i<=120;i++)for(let j=0;j<=120;j++)dep(x+w*i/120,top,z+d*j/120)}
   cx.strokeStyle=T.ac;cx.lineWidth=2*S;cx.beginPath();[[x,top,z],[x+w,top,z],[x+w,top,z+d]].forEach((v,i)=>{const b=to(pr(...v));i?cx.lineTo(...b):cx.moveTo(...b)});cx.stroke()}
 
-/* ===== the opening: globe -> USA -> one state, as SVG, so it stays sharp and takes the theme colours ===== */
+/* ===== the opening: globe -> USA -> Bay Area, as SVG, so it stays sharp and takes the theme colours ===== */
 const D2R=Math.PI/180,vec=(lo,la)=>{const c=Math.cos(la*D2R);return[c*Math.sin(lo*D2R),Math.sin(la*D2R),c*Math.cos(lo*D2R)]},ring=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(vec(a[i],a[i+1]));return o};
-const mask=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),w=c.width=2880,h=c.height=1440,at=(o,l)=>(l-90)*-8;   // land test: red = land, green = USA, blue = the Bay Area
-  const fill=(rs,f)=>{x.fillStyle=f;x.beginPath();for(const a of rs){for(let i=0;i<a.length;i+=2)x[i?'lineTo':'moveTo']((a[i]+180)*8,at(0,a[i+1]));x.closePath()}x.fill('evenodd')};
+const mask=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),w=c.width=2880,h=c.height=1440,at=l=>(l-90)*-8;   // land test: red = land, green = USA, blue = the Bay Area
+  const fill=(rs,f)=>{x.fillStyle=f;x.beginPath();for(const a of rs){for(let i=0;i<a.length;i+=2)x[i?'lineTo':'moveTo']((a[i]+180)*8,at(a[i+1]));x.closePath()}x.fill('evenodd')};
   fill(GEO.w,'#f00');fill(GEO.u,'#ff0');fill(GEO.b,'#fff');const d=x.getImageData(0,0,w,h).data;return(lo,la)=>{const i=(Math.min(h-1,(90-la)*8|0)*w+Math.min(w-1,(lo+180)*8|0))*4;return d[i+2]>128?3:d[i+1]>128?2:d[i]>128?1:0}})();
 const DOT=[[],[],[]];   // world, USA, Bay Area: finer and finer, so the scan stays dense while zooming in
-{const n=Q>9?110000:24000;for(let i=0;i<n;i++){const la=Math.asin(1-2*(i+.5)/n)/D2R,lo=(i*137.50776)%360-180,m=mask(lo,la);if(m)DOT[0].push(vec(lo,la))}
-  const q=Q>9?1:2;for(let la=24;la<50;la+=.17*q)for(let lo=-125;lo<-66;lo+=.22*q)if(mask(lo,la)>1)DOT[1].push(vec(lo+R(.1),la+R(.08)));
-  for(let la=36.8;la<39;la+=.018*q)for(let lo=-123.7;lo<-121.1;lo+=.022*q)if(mask(lo,la)>2)DOT[2].push(vec(lo+R(.01),la+R(.01)))}
+{const n=24000;for(let i=0;i<n;i++){const la=Math.asin(1-2*(i+.5)/n)/D2R,lo=(i*137.50776)%360-180,m=mask(lo,la);if(m)DOT[0].push(vec(lo,la))}
+  for(let la=24;la<50;la+=.34)for(let lo=-125;lo<-66;lo+=.44)if(mask(lo,la)>1)DOT[1].push(vec(lo+R(.1),la+R(.08)));
+  for(let la=36.8;la<39;la+=.036)for(let lo=-123.7;lo<-121.1;lo+=.044)if(mask(lo,la)>2)DOT[2].push(vec(lo+R(.01),la+R(.01)))}
 const WR=GEO.w.map(ring),UR=GEO.u.map(ring),SR=Object.values(GEO.s).flat().map(ring),GR=GEO.b.map(ring),GRAT=[];
 for(let lo=-180;lo<180;lo+=15)GRAT.push(Array.from({length:57},(_,i)=>vec(lo,-84+i*3)));for(let la=-75;la<90;la+=15)GRAT.push(Array.from({length:121},(_,i)=>vec(-180+i*3,la)));
 const SAT=vec(-24,47),ORB=(()=>{const c=[SAT[1]*.9-SAT[2]*.35,-SAT[0]*.9,SAT[0]*.35],l=Math.hypot(...c);return Array.from({length:181},(_,i)=>{const a=i*2*D2R;return SAT.map((v,k)=>1.72*(v*Math.cos(a)+c[k]/l*Math.sin(a)))})})();   // a circle through the satellite
@@ -182,7 +181,7 @@ function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.2
   // on the canvas: sky, sphere and scan dots (thousands of them, too slow as SVG). It fades into the street with the SVG on top
   const op=Math.min(1,-p/.25),glo=rgb(T.h0).map((c,j)=>mix(c,rgb(T.ac)[j],.45)|0);
   cx.setTransform(S,0,0,S,0,0);cx.globalAlpha=op;cx.fillStyle=`rgb(${T.bg})`;cx.fillRect(0,0,w,h);
-  if(r<w*2){const g=cx.createRadialGradient(ox,oy,0,ox,oy,r*1.3),m=T.glow?1:.35;g.addColorStop(.74,`rgba(${glo},${.34*m})`);g.addColorStop(.84,`rgba(${glo},${.09*m})`);g.addColorStop(1,`rgba(${glo},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,r*1.3,0,7);cx.fill()}
+  if(r<w*2){const g=cx.createRadialGradient(ox,oy,0,ox,oy,r*1.3);g.addColorStop(.74,`rgba(${glo},.34)`);g.addColorStop(.84,`rgba(${glo},.09)`);g.addColorStop(1,`rgba(${glo},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,r*1.3,0,7);cx.fill()}
   {const gx=ox-r*.32,gy=oy-r*.48,g=cx.createRadialGradient(gx,gy,0,gx,gy,r*1.7);g.addColorStop(0,`rgb(${T.bg2})`);g.addColorStop(1,`rgb(${T.bg})`);cx.fillStyle=g;cx.beginPath();cx.arc(ox,oy,r,0,7);cx.fill()}
   const L3=[-.55,.62,.56],ds=(set,size,al,c)=>{if(al<=0)return;const lit=[[],[],[]];
     for(let i=0;i<set.length;i++){const v=set[i],z=dot(v,f);if(z<.02)continue;const a=dot(v,e),b=dot(v,n),x=ox+a*r,y=oy-b*r;if(x<0||y<0||x>w||y>h)continue;
@@ -190,7 +189,7 @@ function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.2
     cx.fillStyle=c;lit.forEach((q,j)=>{cx.globalAlpha=op*al*[.3,.62,1][j];for(let i=0;i<q.length;i+=2)cx.fillRect(q[i]-size/2,q[i+1]-size/2,size,size)})};
   ds(DOT[0],mix(1.5,2.1,a)*M/760,1-sm(.5,.72)*.8,T.h0);ds(DOT[1],mix(.9,1.7,a)*M/760,sm(.02,.4),T.h0);ds(DOT[2],mix(1.2,1.8,b)*M/760,sm(.36,.5),T.ac);
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;
-  // satellite, and its beam down to a circle on the ground: the whole country first, then the one state
+  // satellite, and its beam down to a circle on the ground: the whole country first, then the Bay Area
   const k=sm(.1,.48),tl=mix(-97,-122.2,k),ta=mix(39,37.8,k),rho=mix(11,1.8,k),S0=vec(mix(-24,-72,k),47).map(c=>c*1.72),sx=ox+dot(S0,e)*r,sy=oy-dot(S0,n)*r,tc=vec(tl,ta);
   const te=[Math.cos(tl*D2R),0,-Math.sin(tl*D2R)],tn=[tc[1]*te[2],tc[2]*te[0]-tc[0]*te[2],-tc[1]*te[0]],circ=m=>Array.from({length:73},(_,i)=>{const g=i*5*D2R,c=Math.cos(rho*m*D2R),s=Math.sin(rho*m*D2R);return[0,1,2].map(j=>tc[j]*c+(te[j]*Math.cos(g)+tn[j]*Math.sin(g))*s)});
   const tx=+X(tc),ty=+Y(tc),ang=Math.atan2(ty-sy,tx-sx),side=v=>{let d=Math.atan2(+Y(v)-sy,+X(v)-sx)-ang;return d>Math.PI?d-6.283:d<-Math.PI?d+6.283:d},C=circ(1),hi=C.reduce((m,v)=>side(v)>side(m)?v:m),lw=C.reduce((m,v)=>side(v)<side(m)?v:m);
@@ -208,7 +207,7 @@ function globe(p){const sv=gb,q=p+1;sv.style.opacity=Math.min(1,Math.max(0,-p/.2
   <path id="g5" d="${path(UR)}" fill="var(--accent)" fill-opacity="${.2*(1-sm(.2,.48))}" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="${path(GR)}" fill="var(--accent)" fill-opacity=".3" stroke="var(--accent)" stroke-width="2.4" opacity="${sm(.3,.48)}"/></g>
   <g opacity="${fade}"><path d="M${sx} ${sy}L${X(hi)} ${Y(hi)}${path([C]).replace(/M/g,'L')}L${X(lw)} ${Y(lw)}Z" fill="url(#g3)" opacity=".75"/>
-  <g fill="none" stroke="var(--accent)">${T.glow?`<path d="${path([C])}" stroke-width="6" opacity=".6" filter="url(#g4)"/>`:''}<path d="${path([C])}" stroke-width="1.8"/><path d="${path([circ(1.35)])}" opacity=".45"/><path d="${path([circ(1.75)])}" opacity=".2"/><path d="M${sx} ${sy}L${tx} ${ty}" stroke-width="2.4"/></g><circle cx="${tx}" cy="${ty}" r="4.5" fill="var(--accent)"/></g>
+  <g fill="none" stroke="var(--accent)"><path d="${path([C])}" stroke-width="6" opacity=".6" filter="url(#g4)"/><path d="${path([C])}" stroke-width="1.8"/><path d="${path([circ(1.35)])}" opacity=".45"/><path d="${path([circ(1.75)])}" opacity=".2"/><path d="M${sx} ${sy}L${tx} ${ty}" stroke-width="2.4"/></g><circle cx="${tx}" cy="${ty}" r="4.5" fill="var(--accent)"/></g>
   <g transform="translate(${sx} ${sy}) rotate(${ang/D2R-90}) scale(${scl})" fill="var(--bg2)" stroke="var(--hi)" stroke-width="1.3">${panel(-98)}${panel(24)}<path d="M-24 0h48" stroke-width="3"/><rect x="-14" y="-22" width="28" height="38" rx="2" fill="var(--bg)"/><path d="M-14 -10h28M-14 4h28" stroke-width=".8"/><path d="M-13 28Q0 10 13 28Z" fill="var(--hi)"/><path d="M0 22v12" stroke="var(--accent)" stroke-width="2"/></g>
   ${tag(tx,ty,'United States',1-sm(.08,.2))}${tag(tx,ty,'Bay Area, California',Math.min(sm(.42,.5),fade))}`}
 
@@ -225,5 +224,4 @@ const wake=()=>{raf=raf||requestAnimationFrame(tick)},redo=()=>{if(!st||!st.offs
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',redo);document.fonts.ready.then(redo);
 return{redo,to:p=>st.offsetTop+(p+1)/6*(st.offsetHeight-innerHeight),mount(el){st=el;cv=el.querySelector('canvas');cx=cv.getContext('2d');gb=el.querySelector('.globe');
 
-  if(GL===undefined)GL=new URLSearchParams(location.search).has('nogl')?null:glInit();cur=goal();redo()},
-  at(p){cur=p;dirty=true;if(p>-.25)draw(Math.max(0,p));globe(p)},info:()=>({N,gl:!!GL,load,W,H,cur})}};
+  if(GL===undefined)GL=new URLSearchParams(location.search).has('nogl')?null:glInit();cur=goal();redo()}}};

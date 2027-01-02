@@ -69,10 +69,10 @@ export const steps: Step[] = [
     label: "Telecom: pole loading",
     text: "Every pole is checked for wind, wire tension and equipment before it carries new fiber.",
     chips: [
-      { label: "ISP", href: "/telecom/isp" },
-      { label: "OSP", href: "/telecom/fiber" },
-      { label: "PLA", from: 0.75, to: 1.12, href: "/telecom/pla" },
-      { label: "Permitting", href: "/telecom/row" },
+      { label: "ISP", href: "/telecom#isp" },
+      { label: "OSP", href: "/telecom#fiber" },
+      { label: "PLA", from: 0.75, to: 1.12, href: "/telecom#pla" },
+      { label: "Permitting", href: "/telecom#row" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
   },
@@ -81,10 +81,10 @@ export const steps: Step[] = [
     label: "Telecom: fiber",
     text: "The fiber route is designed end to end, from the central office to the home, on poles and underground.",
     chips: [
-      { label: "ISP", href: "/telecom/isp" },
-      { label: "OSP", from: 1.12, to: 1.6, href: "/telecom/fiber" },
-      { label: "PLA", href: "/telecom/pla" },
-      { label: "Permitting", from: 1.19, to: 1.335, href: "/telecom/row" },
+      { label: "ISP", href: "/telecom#isp" },
+      { label: "OSP", from: 1.12, to: 1.6, href: "/telecom#fiber" },
+      { label: "PLA", href: "/telecom#pla" },
+      { label: "Permitting", from: 1.19, to: 1.335, href: "/telecom#row" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
   },
@@ -97,11 +97,11 @@ export const steps: Step[] = [
         label: "4G / 5G Network Design",
         from: 1.6,
         to: 2,
-        href: "/telecom/wireless",
+        href: "/telecom#wireless",
       },
-      { label: "DAS", href: "/telecom/das" },
-      { label: "RF & Design", from: 2, to: 2.5, href: "/telecom/rf" },
-      { label: "As-Builts", href: "/telecom/ae" },
+      { label: "DAS", href: "/telecom#das" },
+      { label: "RF & Design", from: 2, to: 2.5, href: "/telecom#rf" },
+      { label: "SAED & As-Builts", href: "/telecom#ae" },
     ],
     button: { label: "Explore Telecom →", href: "/telecom" },
   },
@@ -121,22 +121,30 @@ export const steps: Step[] = [
   {
     topic: "AI Solutions",
     label: "AI Solutions",
-    text: "Any software your business needs, built from start to finish. Our people and AI agents handle every step, from the first idea to running it.",
+    text: "Custom software, AI, automation, cloud and mobile apps, built around your business by our people and AI agents.",
     chips: [
-      { label: "Discover", from: 3.74, to: 3.9 },
-      { label: "Plan", from: 3.9, to: 4 },
-      { label: "Design", from: 4, to: 4.1 },
-      { label: "Build", from: 4.1, to: 4.2 },
-      { label: "Test", from: 4.2, to: 4.3 },
-      { label: "Ship", from: 4.3, to: 4.4 },
-      { label: "Run", from: 4.4, to: 4.5 },
+      { label: "Custom Software", from: 3.84, to: 3.955, href: "/ai#software" },
+      {
+        label: "AI & Machine Learning",
+        from: 3.955,
+        to: 4.07,
+        href: "/ai#machine-learning",
+      },
+      { label: "Automation", from: 4.07, to: 4.185, href: "/ai#automation" },
+      { label: "Cloud Applications", from: 4.185, to: 4.3, href: "/ai#cloud" },
+      {
+        label: "Mobile Apps & Games",
+        from: 4.3,
+        to: 4.415,
+        href: "/ai#mobile",
+      },
     ],
     button: { label: "Explore AI Solutions →", href: "/ai" },
   },
   {
     topic: "Global reach",
     label: "Global reach",
-    text: "From the United States to Europe, India and Australia. 20M+ feet designed so far, across 150+ municipalities and 20+ states.",
+    text: "From the United States to Europe, India and Australia.",
     chips: [],
     button: { label: "Book a demo", href: "/demo", primary: true },
   },
@@ -174,15 +182,13 @@ export const topics = steps.reduce<{ name: string; steps: number[] }[]>(
   [],
 );
 
-// TODO: agent name tags by seat, the client must confirm which exist
+// the titles of the five screens in the AI hall, in the order of the AI chips above
 export const agents = [
-  "Discover",
-  "Build",
-  "Design",
-  "Plan",
-  "Test",
-  "Ship",
-  "Run",
+  "Custom software",
+  "Machine learning",
+  "Automation",
+  "Cloud",
+  "Mobile apps",
 ];
 
 export const cards: Card[] = [
@@ -416,7 +422,6 @@ export const assets: Asset[] = [
   },
 ];
 
-// the strip shows between positions from and to
 export const fiberParts = [
   {
     name: "OLT",
@@ -454,4 +459,5 @@ export const fiberSections = [
   { name: "Drop", parts: 2 },
   { name: "Subscriber", parts: 2 },
 ];
+// the strip shows between these positions
 export const fiberStrip = { from: 1.19, to: 1.5 };

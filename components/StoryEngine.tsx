@@ -19,8 +19,7 @@ import {
 
 // Loads the 3D scripts in public/story and syncs the words and panels with the scroll.
 // Without WebGL 2, or with ?nogl, the simpler story.js is used.
-// The scripts are patched: they check offsetParent, not isConnected, because Next keeps the hidden home page in the document.
-// story3d.js also has our own survey car, not the design's.
+// The scripts check offsetParent, not isConnected: Next keeps the hidden home page in the document.
 
 type Engine = {
   mount(el: HTMLElement): void;
@@ -46,17 +45,23 @@ const addScript = (name: string) =>
     document.head.append(script);
   });
 
-const files3d = ["three", "globe-data", "tree", "cabin-data", "story3d"];
+const files3d = ["three", "globe-data", "tree", "story3d"];
 let arrived = 0; // how many of them have loaded: the waiting globe fills in with it
 
 // one engine for the whole visit
 let engine: Promise<Engine> | undefined;
 async function loadEngine() {
-  const query = new URLSearchParams(location.search);
-  if (!query.has("nogl") && !query.has("points"))
+  if (!new URLSearchParams(location.search).has("nogl"))
     try {
       await Promise.all(
         files3d.map((name) => addScript(name).then(() => arrived++)),
+      );
+      // building the scene holds the page still for a moment: let the menu logo finish drawing first (Logo.css)
+      await Promise.allSettled(
+        document
+          .querySelector("nav .logo")!
+          .getAnimations({ subtree: true })
+          .map((animation) => animation.finished),
       );
       return storyEngine3D();
     } catch (error) {
@@ -167,15 +172,9 @@ function showStep(story: HTMLElement, position: number) {
   story.querySelectorAll(".wg").forEach((el, k) => {
     const on = topics[k].steps.includes(step);
     el.classList.toggle("on", on);
-    el.firstElementChild!.classList.toggle("on", on);
+    if (on) el.firstElementChild!.setAttribute("aria-current", "step");
+    else el.firstElementChild!.removeAttribute("aria-current");
   });
-  story
-    .querySelectorAll("[data-go]")
-    .forEach((el) =>
-      el.classList.contains("on")
-        ? el.setAttribute("aria-current", "step")
-        : el.removeAttribute("aria-current"),
-    );
 }
 
 export default function StoryEngine({ children }: { children: ReactNode }) {
@@ -228,13 +227,7 @@ export default function StoryEngine({ children }: { children: ReactNode }) {
       ?.dataset.k;
     event.currentTarget
       .querySelectorAll<HTMLElement>("[data-k]")
-      .forEach((el) => {
-        el.classList.toggle("hi", el.dataset.k === key);
-        el.classList.toggle(
-          "lo",
-          !!key && el.dataset.k !== key && el.classList.contains("tag"),
-        );
-      });
+      .forEach((el) => el.classList.toggle("hi", el.dataset.k === key));
   }
 
   return (

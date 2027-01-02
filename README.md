@@ -1,8 +1,7 @@
 # Algowin website
 
-The company website, built with Next.js (App Router, TypeScript). It is the approved design `final-mock.html`
-(one folder up) rebuilt as real pages: every page has its own address, the two forms send email, and the text lives
-in plain files.
+The company website, built with Next.js (App Router, TypeScript). Every page has its own address, the two forms send
+email, and the text lives in plain files.
 
 ## Run it
 
@@ -23,21 +22,22 @@ terminal instead of being sent.
 
 ## Where things are
 
-| You want to change                                                                        | File                  |
-| ----------------------------------------------------------------------------------------- | --------------------- |
-| Text of the home page, the numbers, the pipeline, social links, the two inbox addresses   | `content/site.ts`     |
-| Menu and footer links                                                                     | `content/nav.ts`      |
-| A telecom service (text, facts, tools, pictures)                                          | `content/telecom.ts`  |
-| GIS, BIM, AI Solutions                                                                    | `content/services.ts` |
-| Job openings                                                                              | `content/jobs.ts`     |
-| Words and panels of the home 3D story                                                     | `content/story.ts`    |
-| A picture                                                                                 | `public/images/`      |
-| Colours, text sizes, buttons, shared layout                                               | `app/styles/`         |
-| The styles of one page or component                                                       | the `.css` file next to it |
-| The font (Inter)                                                                          | `app/layout.tsx`      |
+| You want to change                                 | File                       |
+| -------------------------------------------------- | -------------------------- |
+| Text of the home page, the products, social links  | `content/site.ts`          |
+| Menu and footer links                              | `content/nav.ts`           |
+| A telecom service (text, pictures)                 | `content/telecom.ts`       |
+| GIS, BIM, AI Solutions                             | `content/services.ts`      |
+| Job openings                                       | `content/jobs.ts`          |
+| Words and panels of the home 3D story              | `content/story.ts`         |
+| A picture (one folder per page)                    | `public/images/`           |
+| The colour versions in the switch on the home page | `content/themes.ts`        |
+| The logo files to send to others                   | `brand/`                   |
+| Colours, text sizes, buttons, shared layout        | `app/styles/`              |
+| The styles of one page or component                | the `.css` file next to it |
+| The fonts (Manrope and Inter)                      | `app/layout.tsx`           |
 
-`app/` has one folder per page address. `components/` has the pieces the pages are built from; each file starts with
-a comment that says what it is.
+`app/` has one folder per page address. `components/` has the pieces the pages are built from.
 
 **Styles.** Each component has its styles beside it (`components/Nav.tsx` and `components/Nav.css`), and a page that has
 styles of its own has them in its folder (`app/careers/careers.css`). What every page shares is in `app/styles/`.
@@ -47,20 +47,24 @@ new class a name no other file uses.
 
 ### Common jobs
 
-- **Change a text.** Edit the content file. In a headline, words between two stars are shown in yellow:
+- **Change a text.** Edit the content file. In the headline at the top of a page, words between two stars start on a new line:
   `"Fiber design, from the street to the *doorstep.*"`
-- **Replace a picture.** Save the new picture over the old one in `public/images/`, same name, JPG.
-  `images/IMAGE-LIST.txt` (one folder up) says what each picture should show and its size.
+- **Replace a picture.** Save the new picture over the old one, same name, as WebP (quality 85 is enough). Each page has its own folder in `public/images/`:
+  `top.webp` is the wide picture at the top of the page, 1920 pixels wide or more, and a service picture has the name of its key, as in the address:
+  `/telecom#das` shows `telecom/das.webp`. The text beside each picture in the content files says what it shows.
+  Service pictures are 3:2 or 5:4 and 1100 pixels wide or more. Keep words and important things a little away from the edges: the frame cuts a thin strip there.
+  `images/share.jpg` (1200 x 630) is the picture people see when they share a link to the site. That one stays a JPG.
 - **Add a job.** Copy an entry in `content/jobs.ts`. Leave out `example: true` on a real opening.
   An empty list shows "There are no open roles right now."
-- **Add a telecom service.** Add its entry in `content/telecom.ts`, then copy `app/telecom/das/page.tsx` into
-  `app/telecom/<key>/page.tsx` and change the key inside. The test fails if the second step is forgotten.
+- **Add a telecom service.** Add its entry to one of the two blocks in `content/telecom.ts` and save its picture as `public/images/telecom/<key>.webp`.
+  Correct the count in words there too ("eight services", "four wireless services"). The menu and the footer follow by themselves.
 - **Add any other page.** Make `app/<address>/page.tsx`, end it with `<SiteEffects />`, and add the address to
   `lib/pages.ts` (the sitemap and the tests read that list).
-- **Change the font.** The site uses Inter everywhere. To change it, change the family in `app/layout.tsx`.
-- **Change the colour version.** The five versions are in `app/styles/colours.css`, under "Colour versions 2 to 5".
-  The site shows version 1, the colours above that line. Each other version is a block switched off by a line with `/*` above it and a line with `*/` below it: delete those
-  two lines to use that version, put them back to switch it off. Only one block may be open at a time.
+- **Change the font.** Headlines and names use Manrope, everything else uses Inter. To change one, change the family in `app/layout.tsx`.
+  The home story uses Inter for its large words too (`.story` in `components/Story.css`).
+- **Change the colour version.** There are four: Mixed (what a new visitor sees), Original, Version 1 and Version 2. Their colours are in
+  `app/styles/colours.css`, the 3D story's in `LOOK` in `public/story/story3d.js`. The first one in
+  `content/themes.ts` is what a new visitor sees. To show only one, leave only its line there and remove `<ThemeSwitch />` from `app/page.tsx`.
 
 ## House rules
 
@@ -68,7 +72,12 @@ new class a name no other file uses.
 2. Buttons are only `.btn` with `.btn-p` (yellow) or `.btn-g` (outline).
 3. Plain text: no middle dots between words, no labels in capital letters.
 4. Every page ends with `<SiteEffects />`. It makes the text and pictures appear while scrolling; without it they stay hidden.
-5. A component looks things up inside itself (a `ref`), never with `document.getElementById`. Next keeps the pages
+   The shared motion (scroll reveals, layers that slide over each other, page change) is in `components/SiteEffects.css`. A new folder that
+   holds several pages needs a `template.tsx` with `export { default } from "../template";` for the page change.
+   Put the text of an `h1` or `h2` in `<Em text="..." />`, so its words rise one after another.
+5. Every section starts with `<SectionHead />` (label, headline, sentence) and sits in the page's `<div className="hb">`.
+   The order is: blue top, light section, blue band (`.lite` or `<FactBand />`), light section, demo block. Never two blue parts in a row.
+6. A component looks things up inside itself (a `ref`), never with `document.getElementById`. Next keeps the pages
    you visited before in the document, hidden, so the same id can exist twice.
 
 ## The home 3D story
@@ -101,26 +110,13 @@ Both forms post to `app/api/`, which checks the fields (`lib/validate.ts`) and s
 
 The page tests use the Edge browser that comes with Windows. On another system change `channel` in `playwright.config.ts`.
 
-**Compare with the design.** After a change to styles or page markup, check that every page still looks like the approved design:
-
-```
-# in the folder above web
-python -m http.server 8765
-
-# in web (PowerShell)
-$env:MOCK_URL="http://localhost:8765/final-mock.html"; npx playwright test compare
-```
-
-It takes pictures of all pages at three screen widths in both and fails when more than 1% differs. The pictures are in `test-results/`.
-
 ## Before going live
 
-1. Host: create the project from this repository (Vercel is the simplest for Next.js; Netlify also works) and enter the three settings.
+1. Host: create the project from this repository (Vercel is the simplest for Next.js; Netlify also works) and enter the settings from `.env.example`.
 2. Resend: add the domain and its DNS records, so the emails are not marked as spam. `MAIL_FROM` must use that domain.
-3. Put the real inbox addresses in `content/site.ts`.
-4. Point the domain to the host and check that https works.
-5. Send one real demo request and one real application with a resume on the live address.
-6. Add the site and `https://<domain>/sitemap.xml` to Google Search Console.
+3. Point the domain to the host and check that https works.
+4. Send one real demo request and one real application with a resume on the live address.
+5. Add the site and `https://<domain>/sitemap.xml` to Google Search Console.
 
 Still needed from the client: the colour version, real photos, project names, confirmed numbers, product text,
-job openings, social links, the privacy policy text. The full list is in `IMPLEMENTATION-PLAN.md`, one folder up.
+job openings, social links, approval of the privacy policy and the terms (both are drafts).

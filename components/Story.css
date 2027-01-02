@@ -1,7 +1,7 @@
 /* Story.tsx and StoryEngine.tsx: the home story. The 3D script switches these class names by name, so keep them. */
 
-/* Home story: placement of the picture and the words */
 .story {
+  --head: var(--body); /* the story keeps Inter for its large words too */
   height: 1200vh; /* HOLD in public/story/story3d.js shares it out */
   position: relative;
 }
@@ -35,8 +35,7 @@
   top: 0;
   opacity: 0;
   pointer-events: none;
-  font: 500 var(--fs-micro)/1.25 var(--mono);
-  letter-spacing: normal;
+  font: 500 var(--fs-micro)/1.25 var(--body);
   white-space: nowrap;
 }
 .tag:before {
@@ -59,9 +58,8 @@
 .tag small {
   display: block;
   margin-top: 2px;
-  font: 500 var(--fs-small)/1.25 var(--mono);
-  letter-spacing: normal;
-  color: var(--accent);
+  font: 500 var(--fs-small)/1.25 var(--body);
+  color: var(--accent-txt);
 }
 .tag.l span {
   left: auto;
@@ -165,7 +163,7 @@
   top: 0;
   overflow: visible;
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--accent-txt);
   stroke-width: 1.5;
   stroke-dasharray: 300;
   stroke-dashoffset: 300;
@@ -212,14 +210,10 @@
   align-items: flex-start;
   gap: 14px;
 }
-.asset h3 {
-  font: 500 var(--fs-h3)/1.25 var(--head);
-  letter-spacing: var(--k-h3);
-}
 .asset header p {
   margin-top: 6px;
-  font: 500 var(--fs-micro)/1.25 var(--mono);
-  color: var(--accent);
+  font: 500 var(--fs-micro)/1.25 var(--body);
+  color: var(--accent-txt);
 }
 .asset header svg {
   flex: none;
@@ -351,7 +345,7 @@
 .asset em {
   display: block;
   margin-top: 9px;
-  font: normal var(--fs-micro)/1.25 var(--mono);
+  font: normal var(--fs-micro)/1.25 var(--body);
   color: var(--mut);
 }
 /* street step */
@@ -428,7 +422,7 @@
   height: 30px;
   margin: 0 auto 7px;
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--accent-txt);
   stroke-width: 1.6;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -441,14 +435,9 @@
   text-align: center;
   color: var(--mut);
 }
-@media (prefers-reduced-motion: reduce) {
-  .ftth div:after {
-    animation: none !important;
-  }
-}
 .hud h3 {
   font: 500 var(--fs-small)/1.25 var(--body);
-  color: var(--accent);
+  color: var(--accent-txt);
 }
 .hud b {
   display: block;
@@ -479,11 +468,14 @@
   border-top: 1px solid var(--line);
   font-size: var(--fs-small);
 }
+/* inherit: the row sets the size, not the site-wide dt and dd */
 .hud dt {
+  font: inherit;
   color: var(--mut);
 }
 .hud dd {
   margin: 0;
+  font: inherit;
   text-align: right;
 }
 .hud i {
@@ -509,8 +501,7 @@
 .hud em {
   display: block;
   margin-top: 8px;
-  font: normal var(--fs-micro)/1.25 var(--mono);
-  letter-spacing: normal;
+  font: normal var(--fs-micro)/1.25 var(--body);
   color: var(--mut);
 }
 @media (max-height: 760px) and (min-width: 800px) {
@@ -535,11 +526,9 @@
   .hud.pla dl div {
     padding-top: 2px;
     padding-bottom: 2px;
-    font-size: var(--fs-micro);
   }
   .hud b {
     margin-top: 8px;
-    font-size: var(--fs-h2);
   }
   .ftth {
     bottom: 72px;
@@ -550,7 +539,7 @@
   }
 }
 .globe text {
-  font: 500 var(--fs-micro)/1.25 var(--mono);
+  font: 500 var(--fs-micro)/1.25 var(--body);
   fill: var(--txt);
 }
 .stage:after {
@@ -564,6 +553,17 @@
     color-mix(in srgb, var(--bg) 70%, transparent) 26%,
     transparent 50%
   );
+}
+/* versions 1 and 2 have brighter scenes: a stronger ground behind the words */
+@media (min-width: 800px) {
+  :root:not([data-theme="midnight"]) .stage:after {
+    background: linear-gradient(
+      90deg,
+      var(--bg) 6%,
+      color-mix(in srgb, var(--bg) var(--fade), transparent) 28%,
+      transparent 54%
+    );
+  }
 }
 .st-copy {
   position: absolute;
@@ -581,7 +581,6 @@
   cursor: pointer;
   text-align: left;
   font: 500 20px/1.7 var(--head);
-  letter-spacing: normal;
   color: var(--txt);
   opacity: 0.6;
   transition:
@@ -592,7 +591,7 @@
 .words button:hover {
   opacity: 0.85;
 }
-.words button.on {
+.words .on button {
   font-size: max(28px, min(var(--fs-xl), 6.3vh));
   line-height: 1.25;
   opacity: 1;
@@ -615,7 +614,7 @@
 }
 .say small {
   font: 500 var(--fs-body)/1.25 var(--body);
-  color: var(--accent);
+  color: var(--accent-txt);
 }
 .say p {
   margin: 10px 0 16px;
@@ -644,7 +643,7 @@
     color 0.2s;
 }
 .cue:hover {
-  color: var(--accent);
+  color: var(--accent-txt);
 }
 .cue i {
   position: relative;
@@ -673,11 +672,6 @@ nav.cap ~ #app .cue {
   opacity: 0;
   visibility: hidden;
 }
-@media (prefers-reduced-motion: reduce) {
-  .cue i:after {
-    animation: none !important;
-  }
-}
 .st-del {
   display: flex;
   flex-wrap: wrap;
@@ -698,11 +692,19 @@ nav.cap ~ #app .cue {
 }
 .st-del a:not(.cur):hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-txt);
 }
 @media (max-width: 799px) {
   .stage:after {
     background: linear-gradient(transparent 35%, var(--bg) 64%);
+  }
+  /* dark words over the dark globe: the fade starts higher */
+  [data-theme="daylight"] .stage:after {
+    background: linear-gradient(
+      transparent 28%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 47%,
+      var(--bg) 62%
+    );
   }
   .st-copy {
     top: auto;
@@ -765,7 +767,6 @@ nav.cap ~ #app .cue {
     gap: 6px;
   }
   .asset.s header p {
-    font-size: var(--fs-micro);
     margin-top: 3px;
   }
   .asset.s header svg {
@@ -795,7 +796,6 @@ nav.cap ~ #app .cue {
   }
   .hud b {
     margin-top: 6px;
-    font-size: var(--fs-h2);
   }
   .hud b + span {
     margin-top: 2px;
@@ -810,7 +810,7 @@ nav.cap ~ #app .cue {
     display: block;
   }
   .words .wg > button {
-    font-size: var(--fs-display) !important;
+    font-size: var(--fs-xl);
   }
   .say p {
     font-size: var(--fs-body);

@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-// file: name in public/images, without ".jpg". top: loaded first. on: the one showing in a list.
+// file: folder and name in public/images, without ".webp": "telecom/top". top: loaded first. on: the one showing in a list.
 export default function Photo({
   file,
   alt,
   top,
   on,
-  sizes = "(max-width: 900px) 100vw, 50vw",
+  sizes = "(max-width: 900px) 100vw, (max-width: 1888px) 50vw, 944px", // half of the page, which stops growing
 }: {
   file: string;
   alt: string;
@@ -17,9 +17,10 @@ export default function Photo({
   return (
     <figure className={on ? "slot on" : "slot"}>
       <Image
-        src={`/images/${file}.jpg`}
+        src={`/images/${file}.webp`}
         alt={alt}
         fill
+        quality={90} // Next.js lowers this for AVIF (90 becomes 56): at its usual 75 the photos lose detail
         sizes={top ? "100vw" : sizes}
         preload={top}
         fetchPriority={top ? "high" : undefined}

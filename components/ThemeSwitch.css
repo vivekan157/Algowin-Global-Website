@@ -1,0 +1,37 @@
+/* ThemeSwitch.tsx: stays at the bottom of the home page. */
+
+.versions {
+  position: fixed;
+  z-index: 15;
+  left: 76px;
+  bottom: 20px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--rb);
+  background: var(--bg);
+  color: var(--txt);
+}
+.versions button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--rb);
+  background: none;
+  font: 500 var(--fs-micro)/1.25 var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (max-width: 500px) {
+  .versions {
+    left: 50%;
+    translate: -50%;
+  }
+  .versions button {
+    padding: 8px 12px;
+  }
+}
+.versions [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

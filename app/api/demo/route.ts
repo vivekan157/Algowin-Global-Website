@@ -7,7 +7,7 @@ export const POST = (request: Request) =>
     const { data, errors } = checkDemo(form);
     if (errors) return { errors };
     return {
-      to: company.salesEmail,
+      to: company.inbox,
       replyTo: data.email,
       subject: `Demo request: ${data.name}${data.company && `, ${data.company}`}`,
       text: [

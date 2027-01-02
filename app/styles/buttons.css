@@ -12,12 +12,15 @@
   border: 1px solid transparent;
   transition: 0.2s;
 }
+.btn:active {
+  transform: scale(0.97);
+}
 .btn-p {
   background: var(--accent);
   color: var(--on-accent);
 }
 .btn-p:hover {
-  box-shadow: 0 0 30px var(--glow);
+  background: color-mix(in srgb, var(--accent) 82%, #fff);
 }
 .btn-g {
   border-color: var(--line);

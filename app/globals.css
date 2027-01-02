@@ -1,4 +1,4 @@
-/* The styles of the site, from the approved design (final-mock.html). Each page and component has its own file next to it; this list loads them.
+/* The styles of the site. Each page and component has its own file next to it; this list loads them.
    Keep this order: a later file wins over an earlier one. Add a new file to this list.
    In every file: use the --fs- sizes (styles/text.css), .btn (styles/buttons.css) and the colour variables (styles/colours.css). */
 @import "./styles/colours.css";
@@ -9,18 +9,13 @@
 @import "../components/Nav.css";
 @import "../components/Photo.css";
 @import "../components/PageTop.css";
-@import "../components/Manifesto.css";
-@import "../components/BeforeAfter.css";
 @import "../components/Story.css";
+@import "../components/ThemeSwitch.css";
 @import "../components/BizList.css";
 @import "../components/Blocks.css";
-@import "./styles/stages.css";
 @import "../components/ServicePage.css";
-@import "../components/TelecomServicePage.css";
 @import "../components/Forms.css";
 @import "../components/Footer.css";
-@import "./home.css";
-@import "./technology/technology.css";
 @import "./demo/demo.css";
 @import "./careers/careers.css";
 @import "../components/SiteEffects.css";

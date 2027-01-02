@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import type { Errors } from "./validate";
 
-// settings: RESEND_API_KEY and MAIL_FROM, see .env.example
 type Mail = {
   to: string;
   subject: string;

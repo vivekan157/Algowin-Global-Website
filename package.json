@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test lib/validate.test.ts && playwright test smoke forms"
+    "test": "node --test lib/validate.test.ts && playwright test"
   },
   "dependencies": {
     "next": "16.5.3",

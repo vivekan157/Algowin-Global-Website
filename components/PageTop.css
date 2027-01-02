@@ -8,11 +8,31 @@
   align-items: center;
   padding: 110px 0 70px;
   overflow: hidden;
+  background: var(--bg);
 }
 .sv-top .slot {
   position: absolute;
   inset: 0;
-  animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: settle 2.4s var(--ease) both;
+}
+/* wide windows cut the photo at the bottom only, never the top of the subject */
+.sv-top .slot img {
+  object-position: 50% 0;
+}
+/* parallax: the photo scrolls slower than the text */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .sv-top .slot img {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 22%;
+  }
 }
 @keyframes settle {
   from {
@@ -36,16 +56,23 @@
   width: 100%;
 }
 .sv-top h1 {
-  font-size: var(--fs-display);
-  letter-spacing: var(--k-display);
-  max-width: 11em;
+  max-width: 12.5em;
   text-wrap: balance;
 }
 .sv-top h1 em {
   display: block;
 }
+.sv-top h1 .w > span {
+  animation: word 0.95s var(--ease) calc(0.15s + var(--w) * 55ms) both;
+}
+@keyframes word {
+  from {
+    transform: translateY(130%);
+  }
+}
 .sv-top .lead {
-  max-width: 500px;
+  max-width: 540px;
+  font-size: var(--fs-top);
   text-wrap: pretty;
 }
 @media (max-width: 900px) {
@@ -67,7 +94,4 @@
   .sv-top .wrap {
     margin-top: 30px;
   }
-}
-.sv-top .tp-k a {
-  border-bottom: 1px solid;
 }

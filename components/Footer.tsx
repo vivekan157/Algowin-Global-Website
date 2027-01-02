@@ -3,6 +3,7 @@ import { footerColumns } from "@/content/nav";
 import { company, socials } from "@/content/site";
 import Logo from "./Logo";
 import ScrollButton from "./ScrollButton";
+import TopicLink from "./TopicLink";
 
 const ICONS: Record<(typeof socials)[number]["name"], React.ReactNode> = {
   LinkedIn: <path d="M7 10v7M7 7v.01M11 10v7M11 13a2.5 2.5 0 0 1 5 0v4" />,
@@ -35,41 +36,45 @@ export default function Footer() {
             <p style={{ marginTop: 14, maxWidth: 300, lineHeight: 1.6 }}>
               {company.line}
             </p>
-            <div className="soc">
-              {socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={s.name}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {ICONS[s.name]}
-                  </svg>
-                </a>
-              ))}
-            </div>
           </div>
           <div className="ft-cols">
             {footerColumns.map((column) => (
               <div key={column.heading}>
                 <h6>{column.heading}</h6>
                 {column.links.map((link) => (
-                  <Link key={link.href} href={link.href}>
+                  <TopicLink key={link.href} href={link.href}>
                     {link.label}
-                  </Link>
+                  </TopicLink>
                 ))}
               </div>
             ))}
           </div>
         </div>
         <div className="ft-bar">
-          <span>{company.copyright}</span>
+          <p>
+            <span>{company.copyright}</span>
+            <Link href="/privacy">Privacy policy</Link>
+            <Link href="/terms">Terms and conditions</Link>
+          </p>
+          <div className="soc">
+            {socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={s.name}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {ICONS[s.name]}
+                </svg>
+              </a>
+            ))}
+          </div>
           <ScrollButton top>Back to top ↑</ScrollButton>
         </div>
         {/* reuses the logo word from the header by its id "wm" */}
-        <svg className="ft-mark" viewBox="770 62 1490 212" aria-hidden="true">
+        <svg className="ft-mark" viewBox="0 0 1352 200" aria-hidden="true">
           <use href="#wm" />
         </svg>
       </div>
